@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Principais Protocolos de Redes</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <style>
+:root {
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --surface-2: #f1f5f9;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --amber: #f59e0b;
+  --amber-bg: #fffbeb;
+  --amber-border: #f59e0b;
+  --ok-bg: #ecfdf5;
+  --ok-border: #10b981;
+  --ok-text: #065f46;
+  --err-bg: #fef2f2;
+  --err-border: #ef4444;
+  --err-text: #991b1b;
+  --code-bg: #f1f5f9;
+}
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-2: #1e293b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #1e293b;
+  --accent: #60a5fa;
+  --accent-soft: #172554;
+  --amber: #fbbf24;
+  --amber-bg: rgba(245, 158, 11, 0.14);
+  --amber-border: #f59e0b;
+  --ok-bg: #052e16;
+  --ok-border: #10b981;
+  --ok-text: #a7f3d0;
+  --err-bg: #450a0a;
+  --err-border: #ef4444;
+  --err-text: #fecaca;
+  --code-bg: #1e293b;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.68;
+  font-size: 16.5px;
+}
+.read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), #10b981);
+  z-index: 50;
+  transition: width 0.1s linear;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.topbar a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.icon-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.icon-btn.done-active {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-text);
+}
+.icon-btn.sync-ok {
+  border-color: var(--ok-border);
+}
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 18px 16px 88px;
+}
+.meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  text-decoration: none;
+}
+.pill.link { color: var(--accent); border-color: var(--accent); }
+.pill.espec { background: rgba(37, 99, 235, 0.14); color: var(--accent); border-color: rgba(37, 99, 235, 0.35); font-weight: 600; }
+.pill.gerais { background: rgba(16, 185, 129, 0.14); color: #10b981; border-color: rgba(16, 185, 129, 0.35); font-weight: 600; }
+.pill.done { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); font-weight: 700; }
+.pill.bm { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); font-weight: 600; }
+
+/* Banner de retomada de leitura */
+.resume-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  font-size: 13.5px;
+}
+.resume-banner.show { display: flex; }
+.resume-text { flex: 1; line-height: 1.35; }
+.resume-go {
+  border: 0;
+  background: var(--amber);
+  color: #0f172a;
+  font-weight: 700;
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.resume-clear {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+.doc-title { font-size: 1.65rem; line-height: 1.25; margin: 0 0 16px; }
+.content h1 { font-size: 1.65rem; line-height: 1.25; margin: 0 0 14px; }
+.content h2 {
+  font-size: 1.3rem;
+  line-height: 1.3;
+  margin: 28px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.content h3 { font-size: 1.1rem; margin: 20px 0 8px; }
+.content p { margin: 0 0 12px; }
+.content ul, .content ol { padding-left: 22px; margin: 0 0 14px; }
+.content li { margin-bottom: 6px; }
+.content a { color: var(--accent); word-break: break-word; }
+.content code {
+  background: var(--code-bg);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.content pre {
+  background: var(--code-bg);
+  padding: 12px 14px;
+  border-radius: 10px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+}
+.content pre code { background: none; padding: 0; }
+.content hr { border: 0; border-top: 1px solid var(--border); margin: 28px 0; }
+
+/* Marcador visual nas seções/parágrafos */
+.bm-anchor-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+  padding: 2px 7px;
+  font-size: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  cursor: pointer;
+  vertical-align: middle;
+  font-weight: 500;
+}
+.bm-marked {
+  position: relative;
+  padding: 8px 10px !important;
+  margin-left: -10px !important;
+  margin-right: -10px !important;
+  border-left: 4px solid var(--amber-border) !important;
+  background: var(--amber-bg) !important;
+  border-radius: 0 8px 8px 0;
+  transition: background 0.25s;
+}
+.bm-marked::before {
+  content: "🔖 Você parou aqui";
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--amber);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+/* Botão flutuante de marcar posição */
+.fab-bm {
+  position: fixed;
+  right: 14px;
+  bottom: 16px;
+  z-index: 35;
+  border: 1px solid var(--amber-border);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.fab-bm:active { transform: scale(0.97); }
+
+/* Card final de conclusão */
+.finish-card {
+  margin-top: 34px;
+  padding: 18px 16px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  text-align: center;
+}
+.finish-card.is-done {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+}
+.finish-title { font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+.finish-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+.finish-btn {
+  width: 100%;
+  max-width: 340px;
+  padding: 13px 18px;
+  border-radius: 10px;
+  border: 0;
+  background: #10b981;
+  color: #ffffff;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.finish-btn.done {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.sync-status {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Modal de configuração do Token GitHub */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.55);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop.show { display: flex; }
+.modal-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 16px;
+}
+.modal-card h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-card p { font-size: 13.5px; color: var(--muted); margin: 0 0 12px; line-height: 1.45; }
+.modal-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  min-width: 440px;
+}
+.content th, .content td {
+  padding: 9px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.content th { background: var(--surface-2); font-weight: 600; }
+.content tr:last-child td { border-bottom: 0; }
+
+.callout {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+}
+.callout-title {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.callout-body p:last-child { margin-bottom: 0; }
+.callout-warning, .callout-caution, .callout-attention {
+  border-left-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+}
+.callout-tip, .callout-hint {
+  border-left-color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+}
+.callout-danger, .callout-error, .callout-bug {
+  border-left-color: #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+}
+.callout-note, .callout-info {
+  border-left-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.12);
+}
+
+.mermaid-wrap {
+  margin: 16px 0;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow-x: auto;
+  text-align: center;
+}
+[data-theme="dark"] .mermaid-wrap {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.quiz-box {
+  margin: 18px 0;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.quiz-q { padding: 12px 0; border-top: 1px solid var(--border); }
+.quiz-q:first-of-type { border-top: 0; padding-top: 0; }
+.quiz-q-text { font-weight: 600; margin-bottom: 10px; }
+.quiz-options { display: flex; flex-direction: column; gap: 8px; }
+.quiz-opt {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  cursor: pointer;
+}
+.quiz-opt.correct {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-text);
+  font-weight: 600;
+}
+.quiz-opt.wrong {
+  background: var(--err-bg);
+  border-color: var(--err-border);
+  color: var(--err-text);
+}
+.quiz-comment {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--surface-2);
+  border-left: 3px solid var(--accent);
+  display: none;
+}
+.quiz-comment.show { display: block; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 72px;
+  transform: translateX(-50%);
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 70;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; }
+</style>
+  <script>
+    (function() {
+      const saved = localStorage.getItem("theme");
+      if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="read-progress" id="readProgress"></div>
+  <header class="topbar">
+    <a href="index.html">← Fila</a>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="topDoneBtn" type="button">✅ Estudei</button>
+      <button class="icon-btn" id="syncCfgBtn" type="button">⚙️ Sync</button>
+      <button class="icon-btn" id="themeBtn" type="button">🌗</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="resume-banner" id="resumeBanner">
+      <div class="resume-text" id="resumeText">🔖 Marcador salvo</div>
+      <button type="button" class="resume-go" id="resumeGoBtn">Continuar ↩️</button>
+      <button type="button" class="resume-clear" id="resumeClearBtn" title="Remover marcador">✕</button>
+    </div>
+
+    <div class="meta-bar"><span class="pill espec">Peso 2 · Específicos</span><span class="pill">🎯 ainda não lida · ciclo 28d</span><span class="pill">📚 TI - Redes de Computadores</span></div>
+    <h1 class="doc-title">Principais Protocolos de Redes</h1>
+    <article id="content" class="content">Carregando nota...</article>
+
+    <section class="finish-card" id="finishCard">
+      <div class="finish-title" id="finishTitle">Terminou de estudar esta nota?</div>
+      <div class="finish-sub" id="finishSub">
+        Marque abaixo para que na próxima verificação das 09:00 o Obsidian registre a data de hoje e traga a próxima matéria da fila.
+      </div>
+      <button type="button" class="finish-btn" id="bottomDoneBtn">✅ Marcar nota como estudada</button>
+      <div class="sync-status" id="syncStatus"></div>
+    </section>
+  </main>
+
+  <button type="button" class="fab-bm" id="fabBmBtn" title="Marcar onde parei na tela atual">
+    🔖 Marcar aqui
+  </button>
+  <div class="toast" id="toast"></div>
+  
+<div class="modal-backdrop" id="syncModal">
+  <div class="modal-card">
+    <h3>⚙️ Sincronizar com Obsidian (GitHub)</h3>
+    <p>
+      Cole uma única vez um <b>Fine-grained Personal Access Token</b> do GitHub com permissão
+      <b>Contents: Read and write</b> apenas no repositório <code>crlsnormando/estudos-mobile</code>.<br/><br/>
+      Ele fica salvo <b>somente neste celular</b> (localStorage) e permite que o botão
+      <b>✅ Estudei</b> avise seu Obsidian automaticamente às 09:00.
+    </p>
+    <input type="password" id="ghTokenInput" class="modal-input" placeholder="github_pat_..." autocomplete="off" />
+    <div class="modal-actions">
+      <button type="button" class="icon-btn" id="closeSyncBtn">Fechar</button>
+      <button type="button" class="icon-btn done-active" id="saveSyncBtn">Salvar Token</button>
+    </div>
+  </div>
+</div>
+
+
+  <script id="note-payload" type="application/json">{"nota_path": "TI - Redes de Computadores/05 - Transporte e Protocolos de Aplicação/Principais Protocolos de Redes.md", "publicado_em": "2026-12-23", "markdown": "\nDNS\nhttps://www.tecconcursos.com.br/questoes/2477939\n\n\n\n\n\n\nNTP\n\nhttps://www.tecconcursos.com.br/questoes/2477939\nhttps://www.tecconcursos.com.br/questoes/2635896\nhttps://www.tecconcursos.com.br/questoes/2635896\nhttps://www.tecconcursos.com.br/questoes/2583555\nhttps://www.tecconcursos.com.br/questoes/865271\nhttps://www.tecconcursos.com.br/questoes/1972760\nhttps://www.tecconcursos.com.br/questoes/342513\n\n\n\nPOP3, IMAP e SMTP\nhttps://www.tecconcursos.com.br/questoes/2026160\n\n\n\nDHCP \nhttps://www.tecconcursos.com.br/questoes/2229762\nhttps://www.tecconcursos.com.br/questoes/935828\n", "mermaids": [], "quizzes": []}</script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    
+const GH_REPO = "crlsnormando/estudos-mobile";
+const PROGRESS_PATH = "progresso.json";
+
+function todayLocalISO() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+function getGhToken() {
+  return (localStorage.getItem("trt8_gh_token") || "").trim();
+}
+
+function updateSyncButtonUI() {
+  const btn = document.getElementById("syncCfgBtn");
+  if (!btn) return;
+  if (getGhToken()) {
+    btn.textContent = "⚙️ Sync ✓";
+    btn.classList.add("sync-ok");
+  } else {
+    btn.textContent = "⚙️ Sync";
+    btn.classList.remove("sync-ok");
+  }
+}
+
+function setupSyncModal(onSaved) {
+  const modal = document.getElementById("syncModal");
+  const openBtn = document.getElementById("syncCfgBtn");
+  const closeBtn = document.getElementById("closeSyncBtn");
+  const saveBtn = document.getElementById("saveSyncBtn");
+  const inp = document.getElementById("ghTokenInput");
+  if (!modal) return;
+
+  updateSyncButtonUI();
+  if (openBtn) {
+    openBtn.addEventListener("click", () => {
+      inp.value = getGhToken();
+      modal.classList.add("show");
+    });
+  }
+  closeBtn.addEventListener("click", () => modal.classList.remove("show"));
+  modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("show"); });
+  saveBtn.addEventListener("click", () => {
+    const val = inp.value.trim();
+    if (val) localStorage.setItem("trt8_gh_token", val);
+    else localStorage.removeItem("trt8_gh_token");
+    modal.classList.remove("show");
+    updateSyncButtonUI();
+    if (onSaved && val) onSaved();
+  });
+}
+
+function b64EncodeUtf8(str) {
+  return btoa(unescape(encodeURIComponent(str)));
+}
+function b64DecodeUtf8(b64) {
+  return decodeURIComponent(escape(atob(b64.replace(/\s/g, ""))));
+}
+
+async function pushProgressToGitHub(notaPath, studiedDateOrNull, bookmarkObjOrNull) {
+  const token = getGhToken();
+  if (!token) return { ok: false, reason: "no_token" };
+
+  const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${PROGRESS_PATH}`;
+  const headers = {
+    "Accept": "application/vnd.github+json",
+    "Authorization": `Bearer ${token}`,
+    "X-GitHub-Api-Version": "2022-11-28"
+  };
+
+  let sha = null;
+  let data = { concluidas: {}, marcadores: {} };
+
+  const getResp = await fetch(apiUrl + "?t=" + Date.now(), { headers });
+  if (getResp.status === 200) {
+    const body = await getResp.json();
+    sha = body.sha;
+    try {
+      data = JSON.parse(b64DecodeUtf8(body.content));
+      if (!data.concluidas) data.concluidas = {};
+      if (!data.marcadores) data.marcadores = {};
+    } catch (e) {}
+  } else if (getResp.status !== 404) {
+    return { ok: false, reason: `HTTP ${getResp.status}` };
+  }
+
+  if (studiedDateOrNull !== undefined) {
+    if (studiedDateOrNull) data.concluidas[notaPath] = studiedDateOrNull;
+    else delete data.concluidas[notaPath];
+  }
+  if (bookmarkObjOrNull !== undefined) {
+    if (bookmarkObjOrNull) data.marcadores[notaPath] = bookmarkObjOrNull;
+    else delete data.marcadores[notaPath];
+  }
+  data.atualizado_em = new Date().toISOString();
+
+  const putBody = {
+    message: `Progresso mobile: ${notaPath.split("/").pop()}`,
+    content: b64EncodeUtf8(JSON.stringify(data, null, 2))
+  };
+  if (sha) putBody.sha = sha;
+
+  const putResp = await fetch(apiUrl, {
+    method: "PUT",
+    headers: { ...headers, "Content-Type": "application/json" },
+    body: JSON.stringify(putBody)
+  });
+  if (putResp.ok) return { ok: true };
+  return { ok: false, reason: `HTTP ${putResp.status}` };
+}
+
+async function fetchRemoteProgress() {
+  try {
+    const token = getGhToken();
+    if (token) {
+      const r = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${PROGRESS_PATH}?t=` + Date.now(), {
+        headers: { "Accept": "application/vnd.github+json", "Authorization": `Bearer ${token}` }
+      });
+      if (r.ok) {
+        const b = await r.json();
+        return JSON.parse(b64DecodeUtf8(b.content));
+      }
+    }
+    const rPub = await fetch(PROGRESS_PATH + "?t=" + Date.now());
+    if (rPub.ok) return await rPub.json();
+  } catch (e) {}
+  return null;
+}
+
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const next = isDark ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    });
+
+    const payload = JSON.parse(document.getElementById("note-payload").textContent);
+    const NOTA_KEY = payload.nota_path;
+    const BM_STORAGE_KEY = "trt8_bm::" + NOTA_KEY;
+    const SCROLL_STORAGE_KEY = "trt8_scroll::" + NOTA_KEY;
+    const DONE_STORAGE_KEY = "trt8_done::" + NOTA_KEY;
+
+    const contentEl = document.getElementById("content");
+    marked.setOptions({ gfm: true, breaks: false });
+    contentEl.innerHTML = marked.parse(payload.markdown);
+
+    contentEl.querySelectorAll("table").forEach((tbl) => {
+      const wrap = document.createElement("div");
+      wrap.className = "table-wrap";
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+    });
+
+    const calloutIcons = {
+      warning: "⚠️", caution: "⚠️", attention: "⚠️",
+      tip: "💡", hint: "💡",
+      note: "📝", info: "ℹ️",
+      danger: "🚨", error: "❌", bug: "🐛",
+      example: "📌", question: "❓", success: "✅"
+    };
+    const calloutLabels = {
+      warning: "Atenção", caution: "Cuidado", attention: "Atenção",
+      tip: "Dica de Prova", hint: "Dica",
+      note: "Nota", info: "Informação",
+      danger: "Perigo", error: "Erro", bug: "Detalhe",
+      example: "Exemplo", question: "Questão", success: "Resumo"
+    };
+    contentEl.querySelectorAll("blockquote").forEach((bq) => {
+      const firstP = bq.querySelector("p");
+      if (!firstP) return;
+      const m = firstP.innerHTML.match(/^\[!([a-zA-Z0-9_-]+)\][ \t]*([^\n<]*)(?:<br\s*\/?>|\r?\n)?([\s\S]*)$/i);
+      if (!m) return;
+      const type = m[1].toLowerCase();
+      const customTitle = (m[2] || "").trim() || calloutLabels[type] || type.toUpperCase();
+      const rest = (m[3] || "").trim();
+
+      const box = document.createElement("div");
+      box.className = `callout callout-${type}`;
+
+      const titleDiv = document.createElement("div");
+      titleDiv.className = "callout-title";
+      titleDiv.textContent = `${calloutIcons[type] || "📌"} ${customTitle}`;
+      box.appendChild(titleDiv);
+
+      const bodyDiv = document.createElement("div");
+      bodyDiv.className = "callout-body";
+      if (rest) firstP.innerHTML = rest;
+      else firstP.remove();
+      while (bq.firstChild) bodyDiv.appendChild(bq.firstChild);
+      box.appendChild(bodyDiv);
+      bq.replaceWith(box);
+    });
+
+    contentEl.querySelectorAll(".mermaid-slot").forEach((slot) => {
+      const idx = Number(slot.dataset.mermaidIdx);
+      const code = payload.mermaids[idx];
+      if (!code) return;
+      const wrap = document.createElement("div");
+      wrap.className = "mermaid-wrap";
+      const pre = document.createElement("pre");
+      pre.className = "mermaid";
+      pre.textContent = code;
+      wrap.appendChild(pre);
+      slot.replaceWith(wrap);
+    });
+
+    mermaid.initialize({ startOnLoad: false, theme: "default", securityLevel: "loose" });
+    mermaid.run({ querySelector: ".mermaid" });
+
+    contentEl.querySelectorAll(".quiz-slot").forEach((slot) => {
+      const idx = Number(slot.dataset.quizIdx);
+      const questions = payload.quizzes[idx];
+      if (!Array.isArray(questions) || !questions.length) return;
+
+      const box = document.createElement("section");
+      box.className = "quiz-box";
+      let hits = 0;
+
+      const header = document.createElement("div");
+      header.className = "quiz-header";
+      header.innerHTML = `<span>🎯 Quiz de Fixação</span><span class="quiz-score">0 / ${questions.length}</span>`;
+      box.appendChild(header);
+      const scoreEl = header.querySelector(".quiz-score");
+
+      questions.forEach((q, qIdx) => {
+        const qDiv = document.createElement("div");
+        qDiv.className = "quiz-q";
+        const qText = document.createElement("div");
+        qText.className = "quiz-q-text";
+        qText.textContent = `${qIdx + 1}. ${q.question}`;
+        qDiv.appendChild(qText);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "quiz-options";
+        const commentDiv = document.createElement("div");
+        commentDiv.className = "quiz-comment";
+        if (q.comment) commentDiv.textContent = "💡 " + q.comment;
+
+        let done = false;
+        const choices = q.type === "truefalse"
+          ? [{ label: "Certo (Verdadeiro)", val: true }, { label: "Errado (Falso)", val: false }]
+          : (q.options || []).map((opt) => {
+              const letter = opt.trim().charAt(0).toLowerCase();
+              return { label: opt, val: letter };
+            });
+
+        choices.forEach((ch) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-opt";
+          btn.textContent = ch.label;
+          btn.addEventListener("click", () => {
+            if (done) return;
+            done = true;
+            const isCorrect = ch.val === q.answer;
+            if (isCorrect) hits++;
+            btn.classList.add(isCorrect ? "correct" : "wrong");
+            if (!isCorrect) {
+              Array.from(optsDiv.children).forEach((other, i) => {
+                if (choices[i].val === q.answer) other.classList.add("correct");
+              });
+            }
+            scoreEl.textContent = `${hits} / ${questions.length}`;
+            if (q.comment) commentDiv.classList.add("show");
+          });
+          optsDiv.appendChild(btn);
+        });
+
+        qDiv.appendChild(optsDiv);
+        if (q.comment) qDiv.appendChild(commentDiv);
+        box.appendChild(qDiv);
+      });
+      slot.replaceWith(box);
+    });
+
+    // =========================================================
+    // 1. MARCADOR "ONDE PAREI" + BARRA DE PROGRESSO
+    // =========================================================
+    const blocks = Array.from(contentEl.children);
+    blocks.forEach((el, idx) => {
+      el.dataset.bmIdx = String(idx);
+      if (/^H[1-3]$/.test(el.tagName)) {
+        const labelText = el.textContent.trim();
+        el.dataset.sectionTitle = labelText;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bm-anchor-btn";
+        btn.textContent = "🔖";
+        btn.title = "Marcar que parei nesta seção";
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          saveManualBookmark(idx, labelText);
+        });
+        el.appendChild(btn);
+      }
+    });
+
+    function calcScrollPercent() {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      if (docH <= 0) return 100;
+      return Math.min(100, Math.max(0, Math.round((window.scrollY / docH) * 100)));
+    }
+
+    function findNearestHeadingTitle(upToIdx) {
+      for (let i = upToIdx; i >= 0; i--) {
+        if (blocks[i] && blocks[i].dataset.sectionTitle) return blocks[i].dataset.sectionTitle;
+      }
+      return "Início da nota";
+    }
+
+    function applyBookmarkHighlight(idx) {
+      blocks.forEach((b) => b.classList.remove("bm-marked"));
+      if (idx != null && blocks[idx]) blocks[idx].classList.add("bm-marked");
+    }
+
+    function saveManualBookmark(idx, labelOverride) {
+      const pct = calcScrollPercent();
+      const label = labelOverride || findNearestHeadingTitle(idx);
+      const bm = { idx, label, pct, ts: Date.now() };
+      localStorage.setItem(BM_STORAGE_KEY, JSON.stringify(bm));
+      applyBookmarkHighlight(idx);
+      refreshResumeBanner();
+      showToast(`🔖 Marcado em: ${label.slice(0, 32)} (${pct}%)`);
+      if (getGhToken()) {
+        pushProgressToGitHub(NOTA_KEY, undefined, bm).catch(() => {});
+      }
+    }
+
+    document.getElementById("fabBmBtn").addEventListener("click", () => {
+      const targetY = window.scrollY + 95;
+      let chosenIdx = 0;
+      for (let i = 0; i < blocks.length; i++) {
+        const rect = blocks[i].getBoundingClientRect();
+        const absTop = rect.top + window.scrollY;
+        if (absTop <= targetY) chosenIdx = i;
+        else break;
+      }
+      saveManualBookmark(chosenIdx);
+    });
+
+    const resumeBanner = document.getElementById("resumeBanner");
+    const resumeText = document.getElementById("resumeText");
+    let resumeTarget = null;
+
+    function refreshResumeBanner() {
+      const rawBm = localStorage.getItem(BM_STORAGE_KEY);
+      const rawSc = localStorage.getItem(SCROLL_STORAGE_KEY);
+      if (rawBm) {
+        try {
+          const bm = JSON.parse(rawBm);
+          applyBookmarkHighlight(bm.idx);
+          resumeTarget = { type: "bm", idx: bm.idx, y: null };
+          resumeText.innerHTML = `🔖 <b>Onde você parou:</b> ${bm.label} <span style="opacity:0.75">(${bm.pct || 0}%)</span>`;
+          resumeBanner.classList.add("show");
+          return;
+        } catch (e) {}
+      }
+      if (rawSc) {
+        try {
+          const sc = JSON.parse(rawSc);
+          if (sc.pct >= 6 && sc.pct < 96) {
+            resumeTarget = { type: "scroll", y: sc.y };
+            resumeText.innerHTML = `📖 <b>Leitura em andamento:</b> retomar em <b>${sc.pct}%</b> (${sc.label || "última posição"})`;
+            resumeBanner.classList.add("show");
+            return;
+          }
+        } catch (e) {}
+      }
+      resumeBanner.classList.remove("show");
+    }
+
+    document.getElementById("resumeGoBtn").addEventListener("click", () => {
+      if (!resumeTarget) return;
+      if (resumeTarget.type === "bm" && blocks[resumeTarget.idx]) {
+        const y = blocks[resumeTarget.idx].getBoundingClientRect().top + window.scrollY - 70;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      } else if (resumeTarget.y != null) {
+        window.scrollTo({ top: resumeTarget.y, behavior: "smooth" });
+      }
+    });
+
+    document.getElementById("resumeClearBtn").addEventListener("click", () => {
+      localStorage.removeItem(BM_STORAGE_KEY);
+      localStorage.removeItem(SCROLL_STORAGE_KEY);
+      applyBookmarkHighlight(null);
+      resumeBanner.classList.remove("show");
+      if (getGhToken()) pushProgressToGitHub(NOTA_KEY, undefined, null).catch(() => {});
+      showToast("Marcador removido");
+    });
+
+    const progressEl = document.getElementById("readProgress");
+    let scrollTimer = null;
+    window.addEventListener("scroll", () => {
+      const pct = calcScrollPercent();
+      progressEl.style.width = pct + "%";
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const targetY = window.scrollY + 95;
+        let idx = 0;
+        for (let i = 0; i < blocks.length; i++) {
+          if (blocks[i].getBoundingClientRect().top + window.scrollY <= targetY) idx = i;
+          else break;
+        }
+        localStorage.setItem(SCROLL_STORAGE_KEY, JSON.stringify({
+          y: Math.round(window.scrollY),
+          pct,
+          label: findNearestHeadingTitle(idx),
+          ts: Date.now()
+        }));
+      }, 400);
+    }, { passive: true });
+
+    // =========================================================
+    // 2. BOTÃO "✅ MARCAR COMO ESTUDADA" + SYNC GITHUB
+    // =========================================================
+    const topDoneBtn = document.getElementById("topDoneBtn");
+    const bottomDoneBtn = document.getElementById("bottomDoneBtn");
+    const finishCard = document.getElementById("finishCard");
+    const finishTitle = document.getElementById("finishTitle");
+    const syncStatus = document.getElementById("syncStatus");
+
+    function getDoneDate() {
+      const val = localStorage.getItem(DONE_STORAGE_KEY) || "";
+      if (val && payload.publicado_em && val < payload.publicado_em) return "";
+      return val;
+    }
+
+    function renderDoneState() {
+      const dt = getDoneDate();
+      if (dt) {
+        topDoneBtn.textContent = "✅ Estudada";
+        topDoneBtn.classList.add("done-active");
+        finishCard.classList.add("is-done");
+        finishTitle.textContent = `✅ Estudo concluído em ${dt}!`;
+        bottomDoneBtn.textContent = "↩️ Desmarcar conclusão";
+        bottomDoneBtn.classList.add("done");
+      } else {
+        topDoneBtn.textContent = "✅ Estudei";
+        topDoneBtn.classList.remove("done-active");
+        finishCard.classList.remove("is-done");
+        finishTitle.textContent = "Terminou de estudar esta nota?";
+        bottomDoneBtn.textContent = "✅ Marcar nota como estudada";
+        bottomDoneBtn.classList.remove("done");
+      }
+    }
+
+    async function syncDoneWithGitHub(newDateOrNull) {
+      if (!getGhToken()) {
+        syncStatus.textContent = "⚠️ Salvo neste aparelho. Toque em '⚙️ Sync' no topo para sincronizar com o Obsidian.";
+        document.getElementById("syncModal").classList.add("show");
+        return;
+      }
+      syncStatus.textContent = "⏳ Sincronizando com o GitHub...";
+      const res = await pushProgressToGitHub(NOTA_KEY, newDateOrNull, undefined);
+      if (res.ok) {
+        syncStatus.textContent = newDateOrNull
+          ? "☁️ Sincronizado com o GitHub! Às 09:00 o Obsidian atualizará automaticamente."
+          : "☁️ Desmarcado no GitHub.";
+        showToast(newDateOrNull ? "✅ Estudo sincronizado!" : "Conclusão removida");
+      } else {
+        syncStatus.textContent = `❌ Falha ao sincronizar (${res.reason}). Verifique o token em ⚙️ Sync.`;
+      }
+    }
+
+    async function toggleDone() {
+      const current = getDoneDate();
+      if (current) {
+        localStorage.removeItem(DONE_STORAGE_KEY);
+        renderDoneState();
+        await syncDoneWithGitHub(null);
+      } else {
+        const today = todayLocalISO();
+        localStorage.setItem(DONE_STORAGE_KEY, today);
+        renderDoneState();
+        await syncDoneWithGitHub(today);
+      }
+    }
+
+    topDoneBtn.addEventListener("click", toggleDone);
+    bottomDoneBtn.addEventListener("click", toggleDone);
+
+    setupSyncModal(async () => {
+      const dt = getDoneDate();
+      if (dt) await syncDoneWithGitHub(dt);
+    });
+
+    refreshResumeBanner();
+    renderDoneState();
+
+    // Carrega progresso remoto caso tenha sido marcado em outro navegador/aba
+    fetchRemoteProgress().then((rem) => {
+      if (!rem) return;
+      const rDone = rem.concluidas && rem.concluidas[NOTA_KEY];
+      if (rDone && (!payload.publicado_em || rDone >= payload.publicado_em)) {
+        localStorage.setItem(DONE_STORAGE_KEY, rDone);
+        renderDoneState();
+      }
+      const rBm = rem.marcadores && rem.marcadores[NOTA_KEY];
+      if (rBm && !localStorage.getItem(BM_STORAGE_KEY)) {
+        localStorage.setItem(BM_STORAGE_KEY, JSON.stringify(rBm));
+        refreshResumeBanner();
+      }
+    });
+
+    window.addEventListener("load", () => {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(contentEl, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

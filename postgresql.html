@@ -15,6 +15,9 @@
   --border: #e2e8f0;
   --accent: #2563eb;
   --accent-soft: #eff6ff;
+  --amber: #f59e0b;
+  --amber-bg: #fffbeb;
+  --amber-border: #f59e0b;
   --ok-bg: #ecfdf5;
   --ok-border: #10b981;
   --ok-text: #065f46;
@@ -32,6 +35,9 @@
   --border: #1e293b;
   --accent: #60a5fa;
   --accent-soft: #172554;
+  --amber: #fbbf24;
+  --amber-bg: rgba(245, 158, 11, 0.14);
+  --amber-border: #f59e0b;
   --ok-bg: #052e16;
   --ok-border: #10b981;
   --ok-text: #a7f3d0;
@@ -41,7 +47,7 @@
   --code-bg: #1e293b;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
@@ -50,15 +56,25 @@ body {
   line-height: 1.68;
   font-size: 16.5px;
 }
+.read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), #10b981);
+  z-index: 50;
+  transition: width 0.1s linear;
+}
 .topbar {
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 30;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 16px;
+  gap: 8px;
+  padding: 10px 14px;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   backdrop-filter: blur(8px);
@@ -70,34 +86,40 @@ body {
   font-size: 14px;
   white-space: nowrap;
 }
-.topbar-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
-.theme-btn {
+.icon-btn {
   border: 1px solid var(--border);
   background: var(--surface-2);
   color: var(--text);
   border-radius: 8px;
-  padding: 6px 10px;
+  padding: 6px 9px;
   font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+}
+.icon-btn.done-active {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-text);
+}
+.icon-btn.sync-ok {
+  border-color: var(--ok-border);
 }
 .container {
   max-width: 780px;
   margin: 0 auto;
-  padding: 20px 16px 64px;
+  padding: 18px 16px 88px;
 }
 .meta-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 18px;
+  gap: 7px;
+  margin-bottom: 14px;
 }
 .pill {
   display: inline-flex;
@@ -114,10 +136,48 @@ body {
 .pill.link { color: var(--accent); border-color: var(--accent); }
 .pill.espec { background: rgba(37, 99, 235, 0.14); color: var(--accent); border-color: rgba(37, 99, 235, 0.35); font-weight: 600; }
 .pill.gerais { background: rgba(16, 185, 129, 0.14); color: #10b981; border-color: rgba(16, 185, 129, 0.35); font-weight: 600; }
-.doc-title { font-size: 1.7rem; line-height: 1.25; margin: 0 0 16px; }
-.content h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 14px; }
+.pill.done { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); font-weight: 700; }
+.pill.bm { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); font-weight: 600; }
+
+/* Banner de retomada de leitura */
+.resume-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  font-size: 13.5px;
+}
+.resume-banner.show { display: flex; }
+.resume-text { flex: 1; line-height: 1.35; }
+.resume-go {
+  border: 0;
+  background: var(--amber);
+  color: #0f172a;
+  font-weight: 700;
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.resume-clear {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+.doc-title { font-size: 1.65rem; line-height: 1.25; margin: 0 0 16px; }
+.content h1 { font-size: 1.65rem; line-height: 1.25; margin: 0 0 14px; }
 .content h2 {
-  font-size: 1.32rem;
+  font-size: 1.3rem;
   line-height: 1.3;
   margin: 28px 0 10px;
   padding-bottom: 6px;
@@ -144,6 +204,137 @@ body {
 }
 .content pre code { background: none; padding: 0; }
 .content hr { border: 0; border-top: 1px solid var(--border); margin: 28px 0; }
+
+/* Marcador visual nas seções/parágrafos */
+.bm-anchor-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+  padding: 2px 7px;
+  font-size: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  cursor: pointer;
+  vertical-align: middle;
+  font-weight: 500;
+}
+.bm-marked {
+  position: relative;
+  padding: 8px 10px !important;
+  margin-left: -10px !important;
+  margin-right: -10px !important;
+  border-left: 4px solid var(--amber-border) !important;
+  background: var(--amber-bg) !important;
+  border-radius: 0 8px 8px 0;
+  transition: background 0.25s;
+}
+.bm-marked::before {
+  content: "🔖 Você parou aqui";
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--amber);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+/* Botão flutuante de marcar posição */
+.fab-bm {
+  position: fixed;
+  right: 14px;
+  bottom: 16px;
+  z-index: 35;
+  border: 1px solid var(--amber-border);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.fab-bm:active { transform: scale(0.97); }
+
+/* Card final de conclusão */
+.finish-card {
+  margin-top: 34px;
+  padding: 18px 16px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  text-align: center;
+}
+.finish-card.is-done {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+}
+.finish-title { font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+.finish-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+.finish-btn {
+  width: 100%;
+  max-width: 340px;
+  padding: 13px 18px;
+  border-radius: 10px;
+  border: 0;
+  background: #10b981;
+  color: #ffffff;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.finish-btn.done {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.sync-status {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Modal de configuração do Token GitHub */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.55);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop.show { display: flex; }
+.modal-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 16px;
+}
+.modal-card h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-card p { font-size: 13.5px; color: var(--muted); margin: 0 0 12px; line-height: 1.45; }
+.modal-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
 .table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -165,7 +356,6 @@ body {
 .content th { background: var(--surface-2); font-weight: 600; }
 .content tr:last-child td { border-bottom: 0; }
 
-/* Callouts estilo Obsidian */
 .callout {
   margin: 16px 0;
   padding: 12px 14px;
@@ -199,7 +389,6 @@ body {
   background: rgba(59, 130, 246, 0.12);
 }
 
-/* Mermaid */
 .mermaid-wrap {
   margin: 16px 0;
   padding: 12px;
@@ -214,7 +403,6 @@ body {
   color: #0f172a;
 }
 
-/* Quizzes interativos */
 .quiz-box {
   margin: 18px 0;
   padding: 14px;
@@ -233,20 +421,10 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
-.quiz-q {
-  padding: 12px 0;
-  border-top: 1px solid var(--border);
-}
+.quiz-q { padding: 12px 0; border-top: 1px solid var(--border); }
 .quiz-q:first-of-type { border-top: 0; padding-top: 0; }
-.quiz-q-text {
-  font-weight: 600;
-  margin-bottom: 10px;
-}
-.quiz-options {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+.quiz-q-text { font-weight: 600; margin-bottom: 10px; }
+.quiz-options { display: flex; flex-direction: column; gap: 8px; }
 .quiz-opt {
   width: 100%;
   text-align: left;
@@ -257,9 +435,7 @@ body {
   color: var(--text);
   font-size: 15px;
   cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
 }
-.quiz-opt:active { transform: scale(0.99); }
 .quiz-opt.correct {
   background: var(--ok-bg);
   border-color: var(--ok-border);
@@ -281,6 +457,25 @@ body {
   display: none;
 }
 .quiz-comment.show { display: block; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 72px;
+  transform: translateX(-50%);
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 70;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; }
 </style>
   <script>
     (function() {
@@ -292,26 +487,205 @@ body {
   </script>
 </head>
 <body>
+  <div class="read-progress" id="readProgress"></div>
   <header class="topbar">
-    <a href="index.html">← Fila do Dia</a>
-    <span class="topbar-title">TI - Banco de Dados/06 - SGBDs Relacionais</span>
-    <button class="theme-btn" id="themeBtn" type="button">🌗 Tema</button>
+    <a href="index.html">← Fila</a>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="topDoneBtn" type="button">✅ Estudei</button>
+      <button class="icon-btn" id="syncCfgBtn" type="button">⚙️ Sync</button>
+      <button class="icon-btn" id="themeBtn" type="button">🌗</button>
+    </div>
   </header>
 
   <main class="container">
+    <div class="resume-banner" id="resumeBanner">
+      <div class="resume-text" id="resumeText">🔖 Marcador salvo</div>
+      <button type="button" class="resume-go" id="resumeGoBtn">Continuar ↩️</button>
+      <button type="button" class="resume-clear" id="resumeClearBtn" title="Remover marcador">✕</button>
+    </div>
+
     <div class="meta-bar"><span class="pill espec">Peso 2 · Específicos</span><span class="pill">🎯 351d sem ver · ciclo 20d</span><span class="pill">📚 TI - Banco de Dados</span><span class="pill">📅 Últ. estudo: 2026-01-06</span></div>
     
     <article id="content" class="content">Carregando nota...</article>
+
+    <section class="finish-card" id="finishCard">
+      <div class="finish-title" id="finishTitle">Terminou de estudar esta nota?</div>
+      <div class="finish-sub" id="finishSub">
+        Marque abaixo para que na próxima verificação das 09:00 o Obsidian registre a data de hoje e traga a próxima matéria da fila.
+      </div>
+      <button type="button" class="finish-btn" id="bottomDoneBtn">✅ Marcar nota como estudada</button>
+      <div class="sync-status" id="syncStatus"></div>
+    </section>
   </main>
 
-  <script id="note-payload" type="application/json">{"markdown": "# Aula SQL\n\n\nComando para subir o postgres no docker no<font color=\"#ff0000\"> powershell<\/font>\n``` bash\ndocker run -p 5432:5432 -e POSTGRES_PASSWORD=1234 -v d:\\postgres_base:/var/lib/postgresql/data -d postgres\n```\n\n\nComando para subir o oracle:\n``` bash\ndocker run -d --name oracle-free-db -p 1521:1521 -e ORACLE_PWD=MinhaSenhaForte123 -v D:\\oracle_base:/opt/oracle/oradata container-registry.oracle.com/database/free:latest\n\n```\n\n## Entendendo o problema\n\nPrecisamos modelar o seguinte problema:\n\n> Acessar o seguinte  https://drive.google.com/file/d/1pWi79NN5r4L3m0CQhS4ezmtKqpsXmCWg/view?usp=drive_link\n\n- DOENÇA: nome, vacina?, data do primeiro caso\n- INFECÇÃO: pais, doença, total, ultima_atualização\n\nVamos precisa descobrir alguma informações relevantes, como:\n\n- Qual continente é o mais infectado?\n- Qual país mais infectado?\n- Qual país ainda tem Rubéola?\n\ne muitas outras perguntas!\n\n## Criando nosso banco\n\n- Entendo a diferença dos comandos DDL e DML\n\n**DDL** é a parte da SQL que lida com a definição e estrutura do banco de dados. Comandos DDL são usados para criar, alterar, e deletar estruturas de banco de dados, como tabelas, índices e esquemas.\n\n**DML** é a parte da SQL que lida com a manipulação dos dados dentro das estruturas definidas pelo DDL. Comandos DML permitem inserir, atualizar, deletar e consultar os dados armazenados no banco de dados.\n\n\n**Vamos criar nosso banco de dados!**\n\nPara criar:\n\n```sql\nCREATE DATABASE ESTRATEGIA;\n```\n\nPara lista a Base\n\n```sql\n\\list\n```\n\n\nPara excluir:\n\n```sql \n- DROP DATABASE ESTRATEGIA;\n\n```\n\n#### Crie a base pandemia\n\n```sql\nCREATE DATABASE PANDEMIA;\n```\n\n#### Criando as tabelas\nPara endenter mais sobre as contraints **Sublinguagens SQL (DDL, DML, DQL, DCL e DTL)**\n\n```sql\nCREATE TABLE CONTINENTE(\n    id serial not null,\n    nome varchar(50) not null,\n    primary key (id)\n);\n\n\nCREATE TABLE PAIS(\n    id serial not null,\n    nome varchar(50) not null,\n    total_populacao int,\n    continente_id bigint not null,\n    primary key (id),\n    CONSTRAINT fk_pais_continente FOREIGN KEY(continente_id) REFERENCES CONTINENTE(id)\n);\n\n\nCREATE TABLE LABORATORIO(\n    id serial not null,\n    nome varchar(30),\n    primary key (id)\n);\n\n\nCREATE TABLE DOENCA(\n    id serial not null,\n    nome varchar(100) not null,\n    data_primeiro_caso date,\n    laboratorio_responsavel_pela_vacina bigint,\n    primary key (id),\n    CONSTRAINT fk_doenca_labarotario FOREIGN KEY(laboratorio_responsavel_pela_vacina) REFERENCES LABORATORIO(id)\n);\n\n\nCREATE TABLE INFECCAO(\n    pais_id bigint not null,\n    doenca_id bigint not null,\n    total_infectados int,\n    primary key (pais_id, doenca_id),\n    CONSTRAINT fk_infeccao_pais FOREIGN KEY(pais_id) REFERENCES PAIS(id),\n    CONSTRAINT fk_infeccao_doenca FOREIGN KEY(doenca_id) REFERENCES DOENCA(id)\n);\n\n```\n\n> Perceba que a ordem de criação é IMPORTANTE!\n\n## Alterando estruturas\n\nE se quiséssemos saber a última atualização sobre a infecção de uma determinada doença no País?\n\nTeria que refazê-la novamente?\n\n```sql\nALTER TABLE INFECCAO ADD COLUMN data_ultima_atualizacao date;\n\n```\n\n## Populando nossa base\n\n```sql\n-- inserindo os continentes\n\nINSERT INTO CONTINENTE VALUES (1, 'América do Norte');\nINSERT INTO CONTINENTE VALUES (2, 'América do Sul');\nINSERT INTO CONTINENTE VALUES (3, 'Ásia');\nINSERT INTO CONTINENTE VALUES (4, 'Europa');\nINSERT INTO CONTINENTE VALUES (5, 'África');\nINSERT INTO CONTINENTE VALUES (6, 'Oceania');\nINSERT INTO CONTINENTE VALUES (7, 'Antártida');\n\n-- inserindo dados em país\n\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('brasil', 200, 2);\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('estados unidos', 300, 1);\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('uruguai', 11, 2);\n\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('italia', 60, 4);\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('alemanha', 80, 4);\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('espanha', 47, 4);\n\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('africa do sul', 57, 5);\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('angola', 30, 5);\n\n\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('japao', 126, 3);\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('russia', 144, 3);\n\n\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('australia', 25, 6);\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('nova zelandia', 5, 6);\n\n\n-- inserindo dados dos laborat[orio]\n\n-- nesse caso, expressamos os campos que queremos inserir, pois não condiz com a ordem da tabela\n\nINSERT INTO LABORATORIO (id, nome) values (1, 'FioCruz');\nINSERT INTO LABORATORIO (id, nome) values (2, 'Sanofi');\nINSERT INTO LABORATORIO (id, nome) values (3, 'Oxford');\nINSERT INTO LABORATORIO (id, nome) values (4, 'Sinopharm');\n\n-- inserindo dados das doenças\n\nINSERT INTO DOENCA (id, nome, data_primeiro_caso, laboratorio_responsavel_pela_vacina) values (1, 'sarampo', '1912-10-12', 1);\nINSERT INTO DOENCA (id, nome, data_primeiro_caso, laboratorio_responsavel_pela_vacina) values (2, 'gripe espanhola', '1929-04-1', 3);\nINSERT INTO DOENCA (id, nome, data_primeiro_caso, laboratorio_responsavel_pela_vacina) values (3, 'rubeola', '1940-12-12', 1);\nINSERT INTO DOENCA (id, nome, data_primeiro_caso, laboratorio_responsavel_pela_vacina) values (4, 'gripe', '1700-09-1', 2);\nINSERT INTO DOENCA (id, nome, data_primeiro_caso, laboratorio_responsavel_pela_vacina) values (5, 'covid', '2019-12-12', null);\nINSERT INTO DOENCA (id, nome, data_primeiro_caso, laboratorio_responsavel_pela_vacina) values (6, 'aids', '1990-1-1', null);\n\n-- inserindo dados das infecções\n\n-- dados do brasil\nINSERT INTO INFECCAO values (1, 1, 10, '2018-01-01');\nINSERT INTO INFECCAO values (1, 2, 0, '1960-01-01');\nINSERT INTO INFECCAO values (1, 5, 85000, '2020-01-01');\nINSERT INTO INFECCAO values (1, 6, 10000, '2020-01-01');\n\n-- dados dos EUA\nINSERT INTO INFECCAO values (2, 5, 300000, '2020-01-01');\nINSERT INTO INFECCAO values (2, 1, 100, '2018-01-01');\nINSERT INTO INFECCAO values (2, 6, 150000, '2018-01-01');\n\n-- dados do uruguai\nINSERT INTO INFECCAO values (3, 1, 20, '2020-01-01');\nINSERT INTO INFECCAO values (3, 2, 30, '2020-01-01');\nINSERT INTO INFECCAO values (3, 3, 40, '2020-01-01');\nINSERT INTO INFECCAO values (3, 4, 50, '2020-01-01');\nINSERT INTO INFECCAO values (3, 5, 60, '2020-01-01');\nINSERT INTO INFECCAO values (3, 6, 70, '2020-01-01');\n\n--dados da italia\nINSERT INTO INFECCAO values (4, 5, 500232, '2020-01-01');\nINSERT INTO INFECCAO values (4, 6, 100, '2018-01-01');\n\n--dados da alemanha\nINSERT INTO INFECCAO values (5, 5, 2340, '2020-01-01');\n\n--dados da espanha\nINSERT INTO INFECCAO values (6, 1, 1, '2020-01-01');\nINSERT INTO INFECCAO values (6, 2, 1, '2020-01-01');\nINSERT INTO INFECCAO values (6, 3, 1, '2020-01-01');\nINSERT INTO INFECCAO values (6, 4, 1, '2020-01-01');\nINSERT INTO INFECCAO values (6, 5, 400, '2020-01-01');\n\n\n--dados da africa do sul\nINSERT INTO INFECCAO values (7, 5, 1000, '2020-01-01');\nINSERT INTO INFECCAO values (7, 6, 900000, '2020-01-01');\n\n--dados da angola\nINSERT INTO INFECCAO values (8, 5, 2000, '2020-01-01');\nINSERT INTO INFECCAO values (8, 6, 800000, '2020-01-01');\n\n--dados do japao\nINSERT INTO INFECCAO values (9, 5, 200, '2020-01-01');\n\n--dados da russia\nINSERT INTO INFECCAO values (10, 1, 20, '2020-01-01');\nINSERT INTO INFECCAO values (10, 6, 10, '2020-01-01');\n\n--dados da da australia\nINSERT INTO INFECCAO values (11, 1, 123, '2020-01-01');\nINSERT INTO INFECCAO values (11, 2, 143, '2020-01-01');\nINSERT INTO INFECCAO values (11, 3, 154, '2020-01-01');\nINSERT INTO INFECCAO values (11, 4, 122, '2020-01-01');\nINSERT INTO INFECCAO values (11, 5, 400, '2020-01-01');\n\n--dados da nova zelandia\nINSERT INTO INFECCAO values (12, 1, 4, '2020-01-01');\n\n\n```\n\nVamos Conferir?\n\n```sql\nselect * from CONTINENTE\n```\n\n## Dados incompletos\n\n\nO que aconteceria se tentássemos inserir país com um código de continente que não existe?\n\n```sql\n--código de continente inexistente\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('argentina', 200, 20);\n```\n\n## Atualizando dados\n\n\nO que deveria ser feito caso em um país aumentasse o número total de infectados?\n\nQuantos casos de covid o Brasil possui?\n\n```sql\nSELECT * from INFECCAO;\n```\n\nMas queremos saber apenas do BRASIL e COVID!\n\n- cláusula **WHERE**\n\n```sql\nSELECT * from INFECCAO where pais_id = 1\n```\n\nMas queremos COVID!\n\n```sql\nSELECT * from INFECCAO where pais_id = 1 and doenca_id = 5\n```\n\nMas queremos apenas o TOTAL de infectados\n\n```sql\nSELECT total_infectados from INFECCAO where pais_id = 1 and doenca_id = 5\n```\n\nPrecisamos atualizar a tabela de INFECCAO!!\n\n> Brasil acaba de reportar um aumento do numero de casos de covid atingindo 100 mil casos\n\n```sql\nupdate INFECCAO set total_infectados = 100000, data_ultima_atualizacao = '2020-11-01' WHERE pais_id = 1 and doenca_id = 5;\n\nSELECT total_infectados from INFECCAO where pais_id = 1 and doenca_id = 5\n```\n\n## Removendo dados\n\n\nDROP: Remove completamente uma tabela. A sintaxe é:\n\n```sql\nDROP TABLE nome_da_tabela;\n```\n\nUruguai acaba de reportar que não possui mais casos de SARAMPO!\n\nDELETE: Remove todas as linhas ou linhas específicas, mas mantém a tabela no banco de dados (mesmo que vazia, caso todas as linhas sejam deletadas). A sintaxe para remover linhas específicas é:\n\n```sql\n  delete from INFECCAO where pais_id = 3 and doenca_id = 1;\n```\n\n**TRUNCATE:** Remove todas as linhas, mas mantém a tabela no banco de dados. Não é possível apagar apenas linhas específicas. Além disso, tem uma performance melhor que o comando DELETE. A sintaxe é:\n\n```sql\nTRUNCATE TABLE nome_da_tabela;\n```\n\n> O que seria melhor fazer nesse caso? Atualizar ou deletar! Não sabemos, é basicamente uma decisão negocial!\n\n- Curiosidade! Teria como Remover o continente EUROPEU?\n\n```sql\n  delete from CONTINENTE where id = 4;\n```\n\nExatamente! A integridade referencial mantém o banco **íntegro**\n\n# Consultas usando o SELECT\n\n\nComo fazer para pesquisar as doenças e países cadastrados?\n\n- Como trazer os países?\n\n```sql\nSELECT * FROM PAIS;\nSELECT * FROM PAIS ORDER BY NOME;\nSELECT * FROM PAIS ORDER BY total_populacao desc;\n```\n\n- Países com a população maior do que 100\n\n```sql\nSELECT * FROM PAIS WHERE total_populacao > 100;\n```\n\n- Mas como trazer o nome do país e o continente dele?\n\n```sql\nSELECT p.nome, p.continente_id FROM PAIS as p;\n```\n\n- Não fica legal, tá faltando o nome do continente\n\n```sql\nSELECT p.nome, c.nome FROM PAIS as p, CONTINENTE as c\n```\n\n> Por que gerou esse resultado estranho? Pois na verdade ele fez uma combinação baseada em um produto cartesiano\n> \n> [Entenda mais sobre clicando aqui](https://mundoeducacao.uol.com.br/matematica/produto-cartesiano.htm#:~:text=Produto%20cartesiano%20%C3%A9%20a%20multiplica%C3%A7%C3%A3o%20entre%20pares%20ordenados%20envolvendo%20conjuntos%20distintos.)\n\nBom, precisamos resolver nosso problema! Então o que nós queremos?\n\nQueremos trazer os países mas mostrar somente o seu continente associado, sem combinação\n\n- Precisamos fazer a restrição usando o WHERE\n\n```sql\nSELECT p.nome, c.nome FROM PAIS as p, CONTINENTE as c WHERE p.continente_id = c.id \n\nSELECT p.nome, c.nome FROM PAIS as p \nINNER JOIN CONTINENTE c ON p.continente_id = c.id \n\n```\n\nPodemos Executar essa Consulta de forma mais elegante utilizando os Famosos **Inner Joins**, há uma variação dos inners joins composta por: left join, right join, \n\n- Vamos trazer todos os laboratórios que produziram vacinas\n\n```sql\nSELECT l.nome, d.nome FROM LABORATORIO as l \nINNER JOIN DOENCA as d\n  on d.laboratorio_responsavel_pela_vacina = l.id\n```\n\nTem laboratório faltando né?\n\n- apenas por curiosidade, vamos trazer ele também\n\n```sql\nSELECT l.nome, d.nome FROM LABORATORIO as l LEFT JOIN DOENCA as d\n  on d.laboratorio_responsavel_pela_vacina = l.id\n```\n\ne tem doença faltando né?\n\n- apenas por curiosidade, vamos trazer ela também\n\n```sql\nSELECT l.nome, d.nome FROM LABORATORIO as l RIGHT JOIN DOENCA as d\n  on d.laboratorio_responsavel_pela_vacina = l.id\n```\n\nE se a gente quisesse trazer tudo?\n\n- apenas por\n\n```sql\nSELECT l.nome, d.nome FROM LABORATORIO as l FULL OUTER JOIN DOENCA as d\n  on d.laboratorio_responsavel_pela_vacina = l.id\n```\n\n- Esquema de JOINS!\n\n![[Pasted image 20240812182255.png]]\n\n\nFizemos poucos desafios com Inner Join , mais você pode pedir para IA cirar desafios para vc.\n## Mais sobre operadores lógicos\n\n- E se quisemos listar somente os países da América e Oceania?\n\njá vimos o operador **AND** no UPDATE, agora vamos ver o **OR**\n\n```sql\nselect * from PAIS as p INNER JOIN CONTINENTE as c ON p.continente_id = c.id where c.nome = 'Europa' or c.nome = 'Oceania';\n```\n\n- Quais doenças já possuem vacinas?\n\n```sql\nselect * from DOENCA where laboratorio_responsavel_pela_vacina is not null;\n```\n\n## LIKE\n\n- vamos trazer somente os países que começam com a letra A?\n\n```sql\nselect * from PAIS where nome like 'a%';\n```\n\n- vamos trazer somente os países que terminam com a letra A?\n\n```sql\nselect * from PAIS where nome like '%a';\n```\n\n- vamos trazer somente os países que possuem a letra A na terceira letra?\n\n```sql\nselect * from PAIS where nome like '__a%';\n```\n\n## DISTINCT\n\nPrecisamos descobrir agora todos os países que possuem alguma infecção\n\n```sql\nselect p.nome from INFECCAO as i, PAIS as p where p.id = i.pais_id;\n```\n\nO que há de errado com nossa consulta?\n\n```sql\nselect DISTINCT p.nome from INFECCAO as i, PAIS as p where p.id = i.pais_id order by p.nome\n```\n\n## Funções de agregação\n\n\nSão funções existentes no SQL com a finalidade de trazer informações resumidas\n\n[Saiba mais em](https://www.devmedia.com.br/sql-funcoes-de-agregacao/38463)\n\n- quantas doenças existem?\n\n```sql\nselect count(*) from DOENCA\n```\n\n- Qual país tem a maior população\n\n**max()** || **min()**\n\n```sql\nselect max(total_populacao) from PAIS\n```\n\nMas como descobrir os dados do País?\n\n```sql\nSELECT * from PAIS\n  where total_populacao = (select max(total_populacao) from PAIS)\n```\n\n> Subselect também pode ser um conceito mais avançado, mas dá pra entender bem como funciona\n\n- Qual é o total da população mundial?\n\n```sql\nSELECT sum(total_populacao) from PAIS\n```\n\n- Qual é o total da população da América do Sul\n\n```sql\nSELECT sum(total_populacao) from PAIS\n  where continente_id = 2\n```\n\n- Qual a quantidade de infectados no mundo por covid?\n\n```sql\nSELECT sum(total_infectados) from INFECCAO\n  where doenca_id = 5\n```\n\n- Qual é a média da população mundial?\n\n```sql\nSELECT avg(total_populacao) from PAIS\n```\n\n- Qual país está mais infectados com covid?\n\n```sql\nselect p.nome, i.total_infectados as total from PAIS as p \n\tleft join INFECCAO as i\n\ton p.id = i.pais_id\n\twhere doenca_id = 5 order by total desc\n```\n\n- Qual pais está menos infectados com covid?\n\n```sql\nselect p.nome from PAIS as p \n\tinner join INFECCAO as i\n\ton p.id = i.pais_id\n\twhere i.total_infectados = (select min(total_infectados) from INFECCAO where doenca_id = 5)\n```\n\n- Qual país ainda tem Rubéola?\n\n```sql\nselect p.nome\n\tfrom PAIS as p INNER JOIN INFECCAO as i\n\tON p.id = i.pais_id\n\twhere i.doenca_id = 3\n\n```\n\n## GROUP BY\n\n\n- Qual é o total da população agrupada por continente?\n\n```sql\n-- aqui vai gerar um erro! pois é necessário a função de agregação\nSELECT continente_id, sum(total_populacao) from PAIS\n\n-- essa vai funcionar\nSELECT continente_id, sum(total_populacao) from PAIS\n\tgroup by continente_id order by continente_id\n```\n\nMas e se a gente quisesse mostrar o nome do continente?\n\n```sql\nSELECT c.nome, sum(p.total_populacao) \n  from PAIS as p inner join CONTINENTE as c\n\ton p.continente_id = c.id\n\tgroup by c.nome order by c.nome\n```\n\nVamos ver se vc entendeu!!!\n\n- Vamos tentar descobrir agora qual é o país mais infectado!\n\n```sql\nselect p.nome, sum(i.total_infectados) as total \n  from PAIS as p \n\tinner join INFECCAO as i\n\ton p.id = i.pais_id\n\tgroup by p.nome order by total desc\n\t\n```\n\n- Qual o continente mais afetado pelo Covid?\n\n```sql\nselect c.nome, sum(i.total_infectados) as total from PAIS as p \n\tinner join INFECCAO as i\n\ton p.id = i.pais_id\n\tinner join CONTINENTE as c\n\ton p.continente_id = c.id\n  where i.doenca_id = 5\n\tgroup by c.nome order by total desc\n\t\n```\n\n> Eita! Que medo! tá duvidando que está certo?\n> \n> Conta aí! Faz um select na tabela INFECÇÃO e conta aí!\n\nE se a gente quisesse mostrar só os continentes > 500 mil?\n\n```sql\nselect c.nome, sum(i.total_infectados) as total from PAIS as p \n\tinner join INFECCAO as i\n\ton p.id = i.pais_id\n\tinner join CONTINENTE as c\n\ton p.continente_id = c.id\n\tgroup by c.nome having sum(i.total_infectados) > 500000 order by total desc\n\n```\n\n- Quantos vacinas cada laboratório já produziu?\n\n```sql\nselect l.nome, count(laboratorio_responsavel_pela_vacina) as total\n\tfrom LABORATORIO as l INNER JOIN DOENCA as d\n\tON l.id = d.laboratorio_responsavel_pela_vacina\n\tgroup by l.nome order by total desc\n\t\n```\n\n- Quantos países tem cada continente?\n\n```sql\nselect c.nome, count(*) \n\tfrom PAIS as p INNER JOIN CONTINENTE as c \n\tON p.continente_id = c.id\n\tgroup by c.nome\n```\n\n- Qual país possui a maior quantidade de doenças?\n\n```sql\nselect p.nome, count(*) as total\n\tfrom PAIS as p INNER JOIN INFECCAO as i\n\tON p.id = i.pais_id\n\tgroup by p.nome order by total desc\n```\n\n\n\n**Perguntas Agrupadas**\nQuantos casos de covid o Brasil possui?\nBrasil acaba de reportar um aumento do numero de casos de covid atingindo 154 mil casos\nliste os paises que tem a população maior primeiro\nPaíses com a população maior do que 100\nMas como trazer o nome do país e o continente dele?\nVamos trazer todos os laboratórios que produziram vacinas\nE se quisemos listar somente os países da América e Oceania?\n vamos trazer somente os países que começam com a letra A?\nvamos trazer somente os países que terminam com a letra A?\nvamos trazer somente os países que possuem a letra A na terceira letra?\nPrecisamos descobrir agora todos os países que possuem alguma infecção\nquantas doenças existem?\nQual país tem a maior população\nQual país ainda tem Rubéola?\nQual é o total da população agrupada por continente?\nQual o continente mais afetado pelo Covid?\nQual é o total da população mundial?\nQual é o total da população da América do Sul\nQual a quantidade de infectados no mundo por covid?\nQual é a média da população mundial?\nQual país está mais infectados com covid?\nQual pais está menos infectados com covid?", "mermaids": [], "quizzes": []}</script>
+  <button type="button" class="fab-bm" id="fabBmBtn" title="Marcar onde parei na tela atual">
+    🔖 Marcar aqui
+  </button>
+  <div class="toast" id="toast"></div>
+  
+<div class="modal-backdrop" id="syncModal">
+  <div class="modal-card">
+    <h3>⚙️ Sincronizar com Obsidian (GitHub)</h3>
+    <p>
+      Cole uma única vez um <b>Fine-grained Personal Access Token</b> do GitHub com permissão
+      <b>Contents: Read and write</b> apenas no repositório <code>crlsnormando/estudos-mobile</code>.<br/><br/>
+      Ele fica salvo <b>somente neste celular</b> (localStorage) e permite que o botão
+      <b>✅ Estudei</b> avise seu Obsidian automaticamente às 09:00.
+    </p>
+    <input type="password" id="ghTokenInput" class="modal-input" placeholder="github_pat_..." autocomplete="off" />
+    <div class="modal-actions">
+      <button type="button" class="icon-btn" id="closeSyncBtn">Fechar</button>
+      <button type="button" class="icon-btn done-active" id="saveSyncBtn">Salvar Token</button>
+    </div>
+  </div>
+</div>
+
+
+  <script id="note-payload" type="application/json">{"nota_path": "TI - Banco de Dados/06 - SGBDs Relacionais/PostgreSQL.md", "publicado_em": "2026-12-23", "markdown": "# Aula SQL\n\n\nComando para subir o postgres no docker no<font color=\"#ff0000\"> powershell<\/font>\n``` bash\ndocker run -p 5432:5432 -e POSTGRES_PASSWORD=1234 -v d:\\postgres_base:/var/lib/postgresql/data -d postgres\n```\n\n\nComando para subir o oracle:\n``` bash\ndocker run -d --name oracle-free-db -p 1521:1521 -e ORACLE_PWD=MinhaSenhaForte123 -v D:\\oracle_base:/opt/oracle/oradata container-registry.oracle.com/database/free:latest\n\n```\n\n## Entendendo o problema\n\nPrecisamos modelar o seguinte problema:\n\n> Acessar o seguinte  https://drive.google.com/file/d/1pWi79NN5r4L3m0CQhS4ezmtKqpsXmCWg/view?usp=drive_link\n\n- DOENÇA: nome, vacina?, data do primeiro caso\n- INFECÇÃO: pais, doença, total, ultima_atualização\n\nVamos precisa descobrir alguma informações relevantes, como:\n\n- Qual continente é o mais infectado?\n- Qual país mais infectado?\n- Qual país ainda tem Rubéola?\n\ne muitas outras perguntas!\n\n## Criando nosso banco\n\n- Entendo a diferença dos comandos DDL e DML\n\n**DDL** é a parte da SQL que lida com a definição e estrutura do banco de dados. Comandos DDL são usados para criar, alterar, e deletar estruturas de banco de dados, como tabelas, índices e esquemas.\n\n**DML** é a parte da SQL que lida com a manipulação dos dados dentro das estruturas definidas pelo DDL. Comandos DML permitem inserir, atualizar, deletar e consultar os dados armazenados no banco de dados.\n\n\n**Vamos criar nosso banco de dados!**\n\nPara criar:\n\n```sql\nCREATE DATABASE ESTRATEGIA;\n```\n\nPara lista a Base\n\n```sql\n\\list\n```\n\n\nPara excluir:\n\n```sql \n- DROP DATABASE ESTRATEGIA;\n\n```\n\n#### Crie a base pandemia\n\n```sql\nCREATE DATABASE PANDEMIA;\n```\n\n#### Criando as tabelas\nPara endenter mais sobre as contraints **Sublinguagens SQL (DDL, DML, DQL, DCL e DTL)**\n\n```sql\nCREATE TABLE CONTINENTE(\n    id serial not null,\n    nome varchar(50) not null,\n    primary key (id)\n);\n\n\nCREATE TABLE PAIS(\n    id serial not null,\n    nome varchar(50) not null,\n    total_populacao int,\n    continente_id bigint not null,\n    primary key (id),\n    CONSTRAINT fk_pais_continente FOREIGN KEY(continente_id) REFERENCES CONTINENTE(id)\n);\n\n\nCREATE TABLE LABORATORIO(\n    id serial not null,\n    nome varchar(30),\n    primary key (id)\n);\n\n\nCREATE TABLE DOENCA(\n    id serial not null,\n    nome varchar(100) not null,\n    data_primeiro_caso date,\n    laboratorio_responsavel_pela_vacina bigint,\n    primary key (id),\n    CONSTRAINT fk_doenca_labarotario FOREIGN KEY(laboratorio_responsavel_pela_vacina) REFERENCES LABORATORIO(id)\n);\n\n\nCREATE TABLE INFECCAO(\n    pais_id bigint not null,\n    doenca_id bigint not null,\n    total_infectados int,\n    primary key (pais_id, doenca_id),\n    CONSTRAINT fk_infeccao_pais FOREIGN KEY(pais_id) REFERENCES PAIS(id),\n    CONSTRAINT fk_infeccao_doenca FOREIGN KEY(doenca_id) REFERENCES DOENCA(id)\n);\n\n```\n\n> Perceba que a ordem de criação é IMPORTANTE!\n\n## Alterando estruturas\n\nE se quiséssemos saber a última atualização sobre a infecção de uma determinada doença no País?\n\nTeria que refazê-la novamente?\n\n```sql\nALTER TABLE INFECCAO ADD COLUMN data_ultima_atualizacao date;\n\n```\n\n## Populando nossa base\n\n```sql\n-- inserindo os continentes\n\nINSERT INTO CONTINENTE VALUES (1, 'América do Norte');\nINSERT INTO CONTINENTE VALUES (2, 'América do Sul');\nINSERT INTO CONTINENTE VALUES (3, 'Ásia');\nINSERT INTO CONTINENTE VALUES (4, 'Europa');\nINSERT INTO CONTINENTE VALUES (5, 'África');\nINSERT INTO CONTINENTE VALUES (6, 'Oceania');\nINSERT INTO CONTINENTE VALUES (7, 'Antártida');\n\n-- inserindo dados em país\n\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('brasil', 200, 2);\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('estados unidos', 300, 1);\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('uruguai', 11, 2);\n\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('italia', 60, 4);\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('alemanha', 80, 4);\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('espanha', 47, 4);\n\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('africa do sul', 57, 5);\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('angola', 30, 5);\n\n\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('japao', 126, 3);\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('russia', 144, 3);\n\n\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('australia', 25, 6);\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('nova zelandia', 5, 6);\n\n\n-- inserindo dados dos laborat[orio]\n\n-- nesse caso, expressamos os campos que queremos inserir, pois não condiz com a ordem da tabela\n\nINSERT INTO LABORATORIO (id, nome) values (1, 'FioCruz');\nINSERT INTO LABORATORIO (id, nome) values (2, 'Sanofi');\nINSERT INTO LABORATORIO (id, nome) values (3, 'Oxford');\nINSERT INTO LABORATORIO (id, nome) values (4, 'Sinopharm');\n\n-- inserindo dados das doenças\n\nINSERT INTO DOENCA (id, nome, data_primeiro_caso, laboratorio_responsavel_pela_vacina) values (1, 'sarampo', '1912-10-12', 1);\nINSERT INTO DOENCA (id, nome, data_primeiro_caso, laboratorio_responsavel_pela_vacina) values (2, 'gripe espanhola', '1929-04-1', 3);\nINSERT INTO DOENCA (id, nome, data_primeiro_caso, laboratorio_responsavel_pela_vacina) values (3, 'rubeola', '1940-12-12', 1);\nINSERT INTO DOENCA (id, nome, data_primeiro_caso, laboratorio_responsavel_pela_vacina) values (4, 'gripe', '1700-09-1', 2);\nINSERT INTO DOENCA (id, nome, data_primeiro_caso, laboratorio_responsavel_pela_vacina) values (5, 'covid', '2019-12-12', null);\nINSERT INTO DOENCA (id, nome, data_primeiro_caso, laboratorio_responsavel_pela_vacina) values (6, 'aids', '1990-1-1', null);\n\n-- inserindo dados das infecções\n\n-- dados do brasil\nINSERT INTO INFECCAO values (1, 1, 10, '2018-01-01');\nINSERT INTO INFECCAO values (1, 2, 0, '1960-01-01');\nINSERT INTO INFECCAO values (1, 5, 85000, '2020-01-01');\nINSERT INTO INFECCAO values (1, 6, 10000, '2020-01-01');\n\n-- dados dos EUA\nINSERT INTO INFECCAO values (2, 5, 300000, '2020-01-01');\nINSERT INTO INFECCAO values (2, 1, 100, '2018-01-01');\nINSERT INTO INFECCAO values (2, 6, 150000, '2018-01-01');\n\n-- dados do uruguai\nINSERT INTO INFECCAO values (3, 1, 20, '2020-01-01');\nINSERT INTO INFECCAO values (3, 2, 30, '2020-01-01');\nINSERT INTO INFECCAO values (3, 3, 40, '2020-01-01');\nINSERT INTO INFECCAO values (3, 4, 50, '2020-01-01');\nINSERT INTO INFECCAO values (3, 5, 60, '2020-01-01');\nINSERT INTO INFECCAO values (3, 6, 70, '2020-01-01');\n\n--dados da italia\nINSERT INTO INFECCAO values (4, 5, 500232, '2020-01-01');\nINSERT INTO INFECCAO values (4, 6, 100, '2018-01-01');\n\n--dados da alemanha\nINSERT INTO INFECCAO values (5, 5, 2340, '2020-01-01');\n\n--dados da espanha\nINSERT INTO INFECCAO values (6, 1, 1, '2020-01-01');\nINSERT INTO INFECCAO values (6, 2, 1, '2020-01-01');\nINSERT INTO INFECCAO values (6, 3, 1, '2020-01-01');\nINSERT INTO INFECCAO values (6, 4, 1, '2020-01-01');\nINSERT INTO INFECCAO values (6, 5, 400, '2020-01-01');\n\n\n--dados da africa do sul\nINSERT INTO INFECCAO values (7, 5, 1000, '2020-01-01');\nINSERT INTO INFECCAO values (7, 6, 900000, '2020-01-01');\n\n--dados da angola\nINSERT INTO INFECCAO values (8, 5, 2000, '2020-01-01');\nINSERT INTO INFECCAO values (8, 6, 800000, '2020-01-01');\n\n--dados do japao\nINSERT INTO INFECCAO values (9, 5, 200, '2020-01-01');\n\n--dados da russia\nINSERT INTO INFECCAO values (10, 1, 20, '2020-01-01');\nINSERT INTO INFECCAO values (10, 6, 10, '2020-01-01');\n\n--dados da da australia\nINSERT INTO INFECCAO values (11, 1, 123, '2020-01-01');\nINSERT INTO INFECCAO values (11, 2, 143, '2020-01-01');\nINSERT INTO INFECCAO values (11, 3, 154, '2020-01-01');\nINSERT INTO INFECCAO values (11, 4, 122, '2020-01-01');\nINSERT INTO INFECCAO values (11, 5, 400, '2020-01-01');\n\n--dados da nova zelandia\nINSERT INTO INFECCAO values (12, 1, 4, '2020-01-01');\n\n\n```\n\nVamos Conferir?\n\n```sql\nselect * from CONTINENTE\n```\n\n## Dados incompletos\n\n\nO que aconteceria se tentássemos inserir país com um código de continente que não existe?\n\n```sql\n--código de continente inexistente\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('argentina', 200, 20);\n```\n\n## Atualizando dados\n\n\nO que deveria ser feito caso em um país aumentasse o número total de infectados?\n\nQuantos casos de covid o Brasil possui?\n\n```sql\nSELECT * from INFECCAO;\n```\n\nMas queremos saber apenas do BRASIL e COVID!\n\n- cláusula **WHERE**\n\n```sql\nSELECT * from INFECCAO where pais_id = 1\n```\n\nMas queremos COVID!\n\n```sql\nSELECT * from INFECCAO where pais_id = 1 and doenca_id = 5\n```\n\nMas queremos apenas o TOTAL de infectados\n\n```sql\nSELECT total_infectados from INFECCAO where pais_id = 1 and doenca_id = 5\n```\n\nPrecisamos atualizar a tabela de INFECCAO!!\n\n> Brasil acaba de reportar um aumento do numero de casos de covid atingindo 100 mil casos\n\n```sql\nupdate INFECCAO set total_infectados = 100000, data_ultima_atualizacao = '2020-11-01' WHERE pais_id = 1 and doenca_id = 5;\n\nSELECT total_infectados from INFECCAO where pais_id = 1 and doenca_id = 5\n```\n\n## Removendo dados\n\n\nDROP: Remove completamente uma tabela. A sintaxe é:\n\n```sql\nDROP TABLE nome_da_tabela;\n```\n\nUruguai acaba de reportar que não possui mais casos de SARAMPO!\n\nDELETE: Remove todas as linhas ou linhas específicas, mas mantém a tabela no banco de dados (mesmo que vazia, caso todas as linhas sejam deletadas). A sintaxe para remover linhas específicas é:\n\n```sql\n  delete from INFECCAO where pais_id = 3 and doenca_id = 1;\n```\n\n**TRUNCATE:** Remove todas as linhas, mas mantém a tabela no banco de dados. Não é possível apagar apenas linhas específicas. Além disso, tem uma performance melhor que o comando DELETE. A sintaxe é:\n\n```sql\nTRUNCATE TABLE nome_da_tabela;\n```\n\n> O que seria melhor fazer nesse caso? Atualizar ou deletar! Não sabemos, é basicamente uma decisão negocial!\n\n- Curiosidade! Teria como Remover o continente EUROPEU?\n\n```sql\n  delete from CONTINENTE where id = 4;\n```\n\nExatamente! A integridade referencial mantém o banco **íntegro**\n\n# Consultas usando o SELECT\n\n\nComo fazer para pesquisar as doenças e países cadastrados?\n\n- Como trazer os países?\n\n```sql\nSELECT * FROM PAIS;\nSELECT * FROM PAIS ORDER BY NOME;\nSELECT * FROM PAIS ORDER BY total_populacao desc;\n```\n\n- Países com a população maior do que 100\n\n```sql\nSELECT * FROM PAIS WHERE total_populacao > 100;\n```\n\n- Mas como trazer o nome do país e o continente dele?\n\n```sql\nSELECT p.nome, p.continente_id FROM PAIS as p;\n```\n\n- Não fica legal, tá faltando o nome do continente\n\n```sql\nSELECT p.nome, c.nome FROM PAIS as p, CONTINENTE as c\n```\n\n> Por que gerou esse resultado estranho? Pois na verdade ele fez uma combinação baseada em um produto cartesiano\n> \n> [Entenda mais sobre clicando aqui](https://mundoeducacao.uol.com.br/matematica/produto-cartesiano.htm#:~:text=Produto%20cartesiano%20%C3%A9%20a%20multiplica%C3%A7%C3%A3o%20entre%20pares%20ordenados%20envolvendo%20conjuntos%20distintos.)\n\nBom, precisamos resolver nosso problema! Então o que nós queremos?\n\nQueremos trazer os países mas mostrar somente o seu continente associado, sem combinação\n\n- Precisamos fazer a restrição usando o WHERE\n\n```sql\nSELECT p.nome, c.nome FROM PAIS as p, CONTINENTE as c WHERE p.continente_id = c.id \n\nSELECT p.nome, c.nome FROM PAIS as p \nINNER JOIN CONTINENTE c ON p.continente_id = c.id \n\n```\n\nPodemos Executar essa Consulta de forma mais elegante utilizando os Famosos **Inner Joins**, há uma variação dos inners joins composta por: left join, right join, \n\n- Vamos trazer todos os laboratórios que produziram vacinas\n\n```sql\nSELECT l.nome, d.nome FROM LABORATORIO as l \nINNER JOIN DOENCA as d\n  on d.laboratorio_responsavel_pela_vacina = l.id\n```\n\nTem laboratório faltando né?\n\n- apenas por curiosidade, vamos trazer ele também\n\n```sql\nSELECT l.nome, d.nome FROM LABORATORIO as l LEFT JOIN DOENCA as d\n  on d.laboratorio_responsavel_pela_vacina = l.id\n```\n\ne tem doença faltando né?\n\n- apenas por curiosidade, vamos trazer ela também\n\n```sql\nSELECT l.nome, d.nome FROM LABORATORIO as l RIGHT JOIN DOENCA as d\n  on d.laboratorio_responsavel_pela_vacina = l.id\n```\n\nE se a gente quisesse trazer tudo?\n\n- apenas por\n\n```sql\nSELECT l.nome, d.nome FROM LABORATORIO as l FULL OUTER JOIN DOENCA as d\n  on d.laboratorio_responsavel_pela_vacina = l.id\n```\n\n- Esquema de JOINS!\n\n![[Pasted image 20240812182255.png]]\n\n\nFizemos poucos desafios com Inner Join , mais você pode pedir para IA cirar desafios para vc.\n## Mais sobre operadores lógicos\n\n- E se quisemos listar somente os países da América e Oceania?\n\njá vimos o operador **AND** no UPDATE, agora vamos ver o **OR**\n\n```sql\nselect * from PAIS as p INNER JOIN CONTINENTE as c ON p.continente_id = c.id where c.nome = 'Europa' or c.nome = 'Oceania';\n```\n\n- Quais doenças já possuem vacinas?\n\n```sql\nselect * from DOENCA where laboratorio_responsavel_pela_vacina is not null;\n```\n\n## LIKE\n\n- vamos trazer somente os países que começam com a letra A?\n\n```sql\nselect * from PAIS where nome like 'a%';\n```\n\n- vamos trazer somente os países que terminam com a letra A?\n\n```sql\nselect * from PAIS where nome like '%a';\n```\n\n- vamos trazer somente os países que possuem a letra A na terceira letra?\n\n```sql\nselect * from PAIS where nome like '__a%';\n```\n\n## DISTINCT\n\nPrecisamos descobrir agora todos os países que possuem alguma infecção\n\n```sql\nselect p.nome from INFECCAO as i, PAIS as p where p.id = i.pais_id;\n```\n\nO que há de errado com nossa consulta?\n\n```sql\nselect DISTINCT p.nome from INFECCAO as i, PAIS as p where p.id = i.pais_id order by p.nome\n```\n\n## Funções de agregação\n\n\nSão funções existentes no SQL com a finalidade de trazer informações resumidas\n\n[Saiba mais em](https://www.devmedia.com.br/sql-funcoes-de-agregacao/38463)\n\n- quantas doenças existem?\n\n```sql\nselect count(*) from DOENCA\n```\n\n- Qual país tem a maior população\n\n**max()** || **min()**\n\n```sql\nselect max(total_populacao) from PAIS\n```\n\nMas como descobrir os dados do País?\n\n```sql\nSELECT * from PAIS\n  where total_populacao = (select max(total_populacao) from PAIS)\n```\n\n> Subselect também pode ser um conceito mais avançado, mas dá pra entender bem como funciona\n\n- Qual é o total da população mundial?\n\n```sql\nSELECT sum(total_populacao) from PAIS\n```\n\n- Qual é o total da população da América do Sul\n\n```sql\nSELECT sum(total_populacao) from PAIS\n  where continente_id = 2\n```\n\n- Qual a quantidade de infectados no mundo por covid?\n\n```sql\nSELECT sum(total_infectados) from INFECCAO\n  where doenca_id = 5\n```\n\n- Qual é a média da população mundial?\n\n```sql\nSELECT avg(total_populacao) from PAIS\n```\n\n- Qual país está mais infectados com covid?\n\n```sql\nselect p.nome, i.total_infectados as total from PAIS as p \n\tleft join INFECCAO as i\n\ton p.id = i.pais_id\n\twhere doenca_id = 5 order by total desc\n```\n\n- Qual pais está menos infectados com covid?\n\n```sql\nselect p.nome from PAIS as p \n\tinner join INFECCAO as i\n\ton p.id = i.pais_id\n\twhere i.total_infectados = (select min(total_infectados) from INFECCAO where doenca_id = 5)\n```\n\n- Qual país ainda tem Rubéola?\n\n```sql\nselect p.nome\n\tfrom PAIS as p INNER JOIN INFECCAO as i\n\tON p.id = i.pais_id\n\twhere i.doenca_id = 3\n\n```\n\n## GROUP BY\n\n\n- Qual é o total da população agrupada por continente?\n\n```sql\n-- aqui vai gerar um erro! pois é necessário a função de agregação\nSELECT continente_id, sum(total_populacao) from PAIS\n\n-- essa vai funcionar\nSELECT continente_id, sum(total_populacao) from PAIS\n\tgroup by continente_id order by continente_id\n```\n\nMas e se a gente quisesse mostrar o nome do continente?\n\n```sql\nSELECT c.nome, sum(p.total_populacao) \n  from PAIS as p inner join CONTINENTE as c\n\ton p.continente_id = c.id\n\tgroup by c.nome order by c.nome\n```\n\nVamos ver se vc entendeu!!!\n\n- Vamos tentar descobrir agora qual é o país mais infectado!\n\n```sql\nselect p.nome, sum(i.total_infectados) as total \n  from PAIS as p \n\tinner join INFECCAO as i\n\ton p.id = i.pais_id\n\tgroup by p.nome order by total desc\n\t\n```\n\n- Qual o continente mais afetado pelo Covid?\n\n```sql\nselect c.nome, sum(i.total_infectados) as total from PAIS as p \n\tinner join INFECCAO as i\n\ton p.id = i.pais_id\n\tinner join CONTINENTE as c\n\ton p.continente_id = c.id\n  where i.doenca_id = 5\n\tgroup by c.nome order by total desc\n\t\n```\n\n> Eita! Que medo! tá duvidando que está certo?\n> \n> Conta aí! Faz um select na tabela INFECÇÃO e conta aí!\n\nE se a gente quisesse mostrar só os continentes > 500 mil?\n\n```sql\nselect c.nome, sum(i.total_infectados) as total from PAIS as p \n\tinner join INFECCAO as i\n\ton p.id = i.pais_id\n\tinner join CONTINENTE as c\n\ton p.continente_id = c.id\n\tgroup by c.nome having sum(i.total_infectados) > 500000 order by total desc\n\n```\n\n- Quantos vacinas cada laboratório já produziu?\n\n```sql\nselect l.nome, count(laboratorio_responsavel_pela_vacina) as total\n\tfrom LABORATORIO as l INNER JOIN DOENCA as d\n\tON l.id = d.laboratorio_responsavel_pela_vacina\n\tgroup by l.nome order by total desc\n\t\n```\n\n- Quantos países tem cada continente?\n\n```sql\nselect c.nome, count(*) \n\tfrom PAIS as p INNER JOIN CONTINENTE as c \n\tON p.continente_id = c.id\n\tgroup by c.nome\n```\n\n- Qual país possui a maior quantidade de doenças?\n\n```sql\nselect p.nome, count(*) as total\n\tfrom PAIS as p INNER JOIN INFECCAO as i\n\tON p.id = i.pais_id\n\tgroup by p.nome order by total desc\n```\n\n\n\n**Perguntas Agrupadas**\nQuantos casos de covid o Brasil possui?\nBrasil acaba de reportar um aumento do numero de casos de covid atingindo 154 mil casos\nliste os paises que tem a população maior primeiro\nPaíses com a população maior do que 100\nMas como trazer o nome do país e o continente dele?\nVamos trazer todos os laboratórios que produziram vacinas\nE se quisemos listar somente os países da América e Oceania?\n vamos trazer somente os países que começam com a letra A?\nvamos trazer somente os países que terminam com a letra A?\nvamos trazer somente os países que possuem a letra A na terceira letra?\nPrecisamos descobrir agora todos os países que possuem alguma infecção\nquantas doenças existem?\nQual país tem a maior população\nQual país ainda tem Rubéola?\nQual é o total da população agrupada por continente?\nQual o continente mais afetado pelo Covid?\nQual é o total da população mundial?\nQual é o total da população da América do Sul\nQual a quantidade de infectados no mundo por covid?\nQual é a média da população mundial?\nQual país está mais infectados com covid?\nQual pais está menos infectados com covid?", "mermaids": [], "quizzes": []}</script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script>
-    const themeBtn = document.getElementById("themeBtn");
-    themeBtn.addEventListener("click", () => {
+    
+const GH_REPO = "crlsnormando/estudos-mobile";
+const PROGRESS_PATH = "progresso.json";
+
+function todayLocalISO() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+function getGhToken() {
+  return (localStorage.getItem("trt8_gh_token") || "").trim();
+}
+
+function updateSyncButtonUI() {
+  const btn = document.getElementById("syncCfgBtn");
+  if (!btn) return;
+  if (getGhToken()) {
+    btn.textContent = "⚙️ Sync ✓";
+    btn.classList.add("sync-ok");
+  } else {
+    btn.textContent = "⚙️ Sync";
+    btn.classList.remove("sync-ok");
+  }
+}
+
+function setupSyncModal(onSaved) {
+  const modal = document.getElementById("syncModal");
+  const openBtn = document.getElementById("syncCfgBtn");
+  const closeBtn = document.getElementById("closeSyncBtn");
+  const saveBtn = document.getElementById("saveSyncBtn");
+  const inp = document.getElementById("ghTokenInput");
+  if (!modal) return;
+
+  updateSyncButtonUI();
+  if (openBtn) {
+    openBtn.addEventListener("click", () => {
+      inp.value = getGhToken();
+      modal.classList.add("show");
+    });
+  }
+  closeBtn.addEventListener("click", () => modal.classList.remove("show"));
+  modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("show"); });
+  saveBtn.addEventListener("click", () => {
+    const val = inp.value.trim();
+    if (val) localStorage.setItem("trt8_gh_token", val);
+    else localStorage.removeItem("trt8_gh_token");
+    modal.classList.remove("show");
+    updateSyncButtonUI();
+    if (onSaved && val) onSaved();
+  });
+}
+
+function b64EncodeUtf8(str) {
+  return btoa(unescape(encodeURIComponent(str)));
+}
+function b64DecodeUtf8(b64) {
+  return decodeURIComponent(escape(atob(b64.replace(/\s/g, ""))));
+}
+
+async function pushProgressToGitHub(notaPath, studiedDateOrNull, bookmarkObjOrNull) {
+  const token = getGhToken();
+  if (!token) return { ok: false, reason: "no_token" };
+
+  const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${PROGRESS_PATH}`;
+  const headers = {
+    "Accept": "application/vnd.github+json",
+    "Authorization": `Bearer ${token}`,
+    "X-GitHub-Api-Version": "2022-11-28"
+  };
+
+  let sha = null;
+  let data = { concluidas: {}, marcadores: {} };
+
+  const getResp = await fetch(apiUrl + "?t=" + Date.now(), { headers });
+  if (getResp.status === 200) {
+    const body = await getResp.json();
+    sha = body.sha;
+    try {
+      data = JSON.parse(b64DecodeUtf8(body.content));
+      if (!data.concluidas) data.concluidas = {};
+      if (!data.marcadores) data.marcadores = {};
+    } catch (e) {}
+  } else if (getResp.status !== 404) {
+    return { ok: false, reason: `HTTP ${getResp.status}` };
+  }
+
+  if (studiedDateOrNull !== undefined) {
+    if (studiedDateOrNull) data.concluidas[notaPath] = studiedDateOrNull;
+    else delete data.concluidas[notaPath];
+  }
+  if (bookmarkObjOrNull !== undefined) {
+    if (bookmarkObjOrNull) data.marcadores[notaPath] = bookmarkObjOrNull;
+    else delete data.marcadores[notaPath];
+  }
+  data.atualizado_em = new Date().toISOString();
+
+  const putBody = {
+    message: `Progresso mobile: ${notaPath.split("/").pop()}`,
+    content: b64EncodeUtf8(JSON.stringify(data, null, 2))
+  };
+  if (sha) putBody.sha = sha;
+
+  const putResp = await fetch(apiUrl, {
+    method: "PUT",
+    headers: { ...headers, "Content-Type": "application/json" },
+    body: JSON.stringify(putBody)
+  });
+  if (putResp.ok) return { ok: true };
+  return { ok: false, reason: `HTTP ${putResp.status}` };
+}
+
+async function fetchRemoteProgress() {
+  try {
+    const token = getGhToken();
+    if (token) {
+      const r = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${PROGRESS_PATH}?t=` + Date.now(), {
+        headers: { "Accept": "application/vnd.github+json", "Authorization": `Bearer ${token}` }
+      });
+      if (r.ok) {
+        const b = await r.json();
+        return JSON.parse(b64DecodeUtf8(b.content));
+      }
+    }
+    const rPub = await fetch(PROGRESS_PATH + "?t=" + Date.now());
+    if (rPub.ok) return await rPub.json();
+  } catch (e) {}
+  return null;
+}
+
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
       const next = isDark ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
@@ -319,8 +693,12 @@ body {
     });
 
     const payload = JSON.parse(document.getElementById("note-payload").textContent);
-    const contentEl = document.getElementById("content");
+    const NOTA_KEY = payload.nota_path;
+    const BM_STORAGE_KEY = "trt8_bm::" + NOTA_KEY;
+    const SCROLL_STORAGE_KEY = "trt8_scroll::" + NOTA_KEY;
+    const DONE_STORAGE_KEY = "trt8_done::" + NOTA_KEY;
 
+    const contentEl = document.getElementById("content");
     marked.setOptions({ gfm: true, breaks: false });
     contentEl.innerHTML = marked.parse(payload.markdown);
 
@@ -364,11 +742,8 @@ body {
 
       const bodyDiv = document.createElement("div");
       bodyDiv.className = "callout-body";
-      if (rest) {
-        firstP.innerHTML = rest;
-      } else {
-        firstP.remove();
-      }
+      if (rest) firstP.innerHTML = rest;
+      else firstP.remove();
       while (bq.firstChild) bodyDiv.appendChild(bq.firstChild);
       box.appendChild(bodyDiv);
       bq.replaceWith(box);
@@ -408,7 +783,6 @@ body {
       questions.forEach((q, qIdx) => {
         const qDiv = document.createElement("div");
         qDiv.className = "quiz-q";
-
         const qText = document.createElement("div");
         qText.className = "quiz-q-text";
         qText.textContent = `${qIdx + 1}. ${q.question}`;
@@ -416,7 +790,6 @@ body {
 
         const optsDiv = document.createElement("div");
         optsDiv.className = "quiz-options";
-
         const commentDiv = document.createElement("div");
         commentDiv.className = "quiz-comment";
         if (q.comment) commentDiv.textContent = "💡 " + q.comment;
@@ -455,8 +828,236 @@ body {
         if (q.comment) qDiv.appendChild(commentDiv);
         box.appendChild(qDiv);
       });
-
       slot.replaceWith(box);
+    });
+
+    // =========================================================
+    // 1. MARCADOR "ONDE PAREI" + BARRA DE PROGRESSO
+    // =========================================================
+    const blocks = Array.from(contentEl.children);
+    blocks.forEach((el, idx) => {
+      el.dataset.bmIdx = String(idx);
+      if (/^H[1-3]$/.test(el.tagName)) {
+        const labelText = el.textContent.trim();
+        el.dataset.sectionTitle = labelText;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bm-anchor-btn";
+        btn.textContent = "🔖";
+        btn.title = "Marcar que parei nesta seção";
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          saveManualBookmark(idx, labelText);
+        });
+        el.appendChild(btn);
+      }
+    });
+
+    function calcScrollPercent() {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      if (docH <= 0) return 100;
+      return Math.min(100, Math.max(0, Math.round((window.scrollY / docH) * 100)));
+    }
+
+    function findNearestHeadingTitle(upToIdx) {
+      for (let i = upToIdx; i >= 0; i--) {
+        if (blocks[i] && blocks[i].dataset.sectionTitle) return blocks[i].dataset.sectionTitle;
+      }
+      return "Início da nota";
+    }
+
+    function applyBookmarkHighlight(idx) {
+      blocks.forEach((b) => b.classList.remove("bm-marked"));
+      if (idx != null && blocks[idx]) blocks[idx].classList.add("bm-marked");
+    }
+
+    function saveManualBookmark(idx, labelOverride) {
+      const pct = calcScrollPercent();
+      const label = labelOverride || findNearestHeadingTitle(idx);
+      const bm = { idx, label, pct, ts: Date.now() };
+      localStorage.setItem(BM_STORAGE_KEY, JSON.stringify(bm));
+      applyBookmarkHighlight(idx);
+      refreshResumeBanner();
+      showToast(`🔖 Marcado em: ${label.slice(0, 32)} (${pct}%)`);
+      if (getGhToken()) {
+        pushProgressToGitHub(NOTA_KEY, undefined, bm).catch(() => {});
+      }
+    }
+
+    document.getElementById("fabBmBtn").addEventListener("click", () => {
+      const targetY = window.scrollY + 95;
+      let chosenIdx = 0;
+      for (let i = 0; i < blocks.length; i++) {
+        const rect = blocks[i].getBoundingClientRect();
+        const absTop = rect.top + window.scrollY;
+        if (absTop <= targetY) chosenIdx = i;
+        else break;
+      }
+      saveManualBookmark(chosenIdx);
+    });
+
+    const resumeBanner = document.getElementById("resumeBanner");
+    const resumeText = document.getElementById("resumeText");
+    let resumeTarget = null;
+
+    function refreshResumeBanner() {
+      const rawBm = localStorage.getItem(BM_STORAGE_KEY);
+      const rawSc = localStorage.getItem(SCROLL_STORAGE_KEY);
+      if (rawBm) {
+        try {
+          const bm = JSON.parse(rawBm);
+          applyBookmarkHighlight(bm.idx);
+          resumeTarget = { type: "bm", idx: bm.idx, y: null };
+          resumeText.innerHTML = `🔖 <b>Onde você parou:</b> ${bm.label} <span style="opacity:0.75">(${bm.pct || 0}%)</span>`;
+          resumeBanner.classList.add("show");
+          return;
+        } catch (e) {}
+      }
+      if (rawSc) {
+        try {
+          const sc = JSON.parse(rawSc);
+          if (sc.pct >= 6 && sc.pct < 96) {
+            resumeTarget = { type: "scroll", y: sc.y };
+            resumeText.innerHTML = `📖 <b>Leitura em andamento:</b> retomar em <b>${sc.pct}%</b> (${sc.label || "última posição"})`;
+            resumeBanner.classList.add("show");
+            return;
+          }
+        } catch (e) {}
+      }
+      resumeBanner.classList.remove("show");
+    }
+
+    document.getElementById("resumeGoBtn").addEventListener("click", () => {
+      if (!resumeTarget) return;
+      if (resumeTarget.type === "bm" && blocks[resumeTarget.idx]) {
+        const y = blocks[resumeTarget.idx].getBoundingClientRect().top + window.scrollY - 70;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      } else if (resumeTarget.y != null) {
+        window.scrollTo({ top: resumeTarget.y, behavior: "smooth" });
+      }
+    });
+
+    document.getElementById("resumeClearBtn").addEventListener("click", () => {
+      localStorage.removeItem(BM_STORAGE_KEY);
+      localStorage.removeItem(SCROLL_STORAGE_KEY);
+      applyBookmarkHighlight(null);
+      resumeBanner.classList.remove("show");
+      if (getGhToken()) pushProgressToGitHub(NOTA_KEY, undefined, null).catch(() => {});
+      showToast("Marcador removido");
+    });
+
+    const progressEl = document.getElementById("readProgress");
+    let scrollTimer = null;
+    window.addEventListener("scroll", () => {
+      const pct = calcScrollPercent();
+      progressEl.style.width = pct + "%";
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const targetY = window.scrollY + 95;
+        let idx = 0;
+        for (let i = 0; i < blocks.length; i++) {
+          if (blocks[i].getBoundingClientRect().top + window.scrollY <= targetY) idx = i;
+          else break;
+        }
+        localStorage.setItem(SCROLL_STORAGE_KEY, JSON.stringify({
+          y: Math.round(window.scrollY),
+          pct,
+          label: findNearestHeadingTitle(idx),
+          ts: Date.now()
+        }));
+      }, 400);
+    }, { passive: true });
+
+    // =========================================================
+    // 2. BOTÃO "✅ MARCAR COMO ESTUDADA" + SYNC GITHUB
+    // =========================================================
+    const topDoneBtn = document.getElementById("topDoneBtn");
+    const bottomDoneBtn = document.getElementById("bottomDoneBtn");
+    const finishCard = document.getElementById("finishCard");
+    const finishTitle = document.getElementById("finishTitle");
+    const syncStatus = document.getElementById("syncStatus");
+
+    function getDoneDate() {
+      const val = localStorage.getItem(DONE_STORAGE_KEY) || "";
+      if (val && payload.publicado_em && val < payload.publicado_em) return "";
+      return val;
+    }
+
+    function renderDoneState() {
+      const dt = getDoneDate();
+      if (dt) {
+        topDoneBtn.textContent = "✅ Estudada";
+        topDoneBtn.classList.add("done-active");
+        finishCard.classList.add("is-done");
+        finishTitle.textContent = `✅ Estudo concluído em ${dt}!`;
+        bottomDoneBtn.textContent = "↩️ Desmarcar conclusão";
+        bottomDoneBtn.classList.add("done");
+      } else {
+        topDoneBtn.textContent = "✅ Estudei";
+        topDoneBtn.classList.remove("done-active");
+        finishCard.classList.remove("is-done");
+        finishTitle.textContent = "Terminou de estudar esta nota?";
+        bottomDoneBtn.textContent = "✅ Marcar nota como estudada";
+        bottomDoneBtn.classList.remove("done");
+      }
+    }
+
+    async function syncDoneWithGitHub(newDateOrNull) {
+      if (!getGhToken()) {
+        syncStatus.textContent = "⚠️ Salvo neste aparelho. Toque em '⚙️ Sync' no topo para sincronizar com o Obsidian.";
+        document.getElementById("syncModal").classList.add("show");
+        return;
+      }
+      syncStatus.textContent = "⏳ Sincronizando com o GitHub...";
+      const res = await pushProgressToGitHub(NOTA_KEY, newDateOrNull, undefined);
+      if (res.ok) {
+        syncStatus.textContent = newDateOrNull
+          ? "☁️ Sincronizado com o GitHub! Às 09:00 o Obsidian atualizará automaticamente."
+          : "☁️ Desmarcado no GitHub.";
+        showToast(newDateOrNull ? "✅ Estudo sincronizado!" : "Conclusão removida");
+      } else {
+        syncStatus.textContent = `❌ Falha ao sincronizar (${res.reason}). Verifique o token em ⚙️ Sync.`;
+      }
+    }
+
+    async function toggleDone() {
+      const current = getDoneDate();
+      if (current) {
+        localStorage.removeItem(DONE_STORAGE_KEY);
+        renderDoneState();
+        await syncDoneWithGitHub(null);
+      } else {
+        const today = todayLocalISO();
+        localStorage.setItem(DONE_STORAGE_KEY, today);
+        renderDoneState();
+        await syncDoneWithGitHub(today);
+      }
+    }
+
+    topDoneBtn.addEventListener("click", toggleDone);
+    bottomDoneBtn.addEventListener("click", toggleDone);
+
+    setupSyncModal(async () => {
+      const dt = getDoneDate();
+      if (dt) await syncDoneWithGitHub(dt);
+    });
+
+    refreshResumeBanner();
+    renderDoneState();
+
+    // Carrega progresso remoto caso tenha sido marcado em outro navegador/aba
+    fetchRemoteProgress().then((rem) => {
+      if (!rem) return;
+      const rDone = rem.concluidas && rem.concluidas[NOTA_KEY];
+      if (rDone && (!payload.publicado_em || rDone >= payload.publicado_em)) {
+        localStorage.setItem(DONE_STORAGE_KEY, rDone);
+        renderDoneState();
+      }
+      const rBm = rem.marcadores && rem.marcadores[NOTA_KEY];
+      if (rBm && !localStorage.getItem(BM_STORAGE_KEY)) {
+        localStorage.setItem(BM_STORAGE_KEY, JSON.stringify(rBm));
+        refreshResumeBanner();
+      }
     });
 
     window.addEventListener("load", () => {

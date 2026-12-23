@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aula SQL</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <style>
+:root {
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --surface-2: #f1f5f9;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --ok-bg: #ecfdf5;
+  --ok-border: #10b981;
+  --ok-text: #065f46;
+  --err-bg: #fef2f2;
+  --err-border: #ef4444;
+  --err-text: #991b1b;
+  --code-bg: #f1f5f9;
+}
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-2: #1e293b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #1e293b;
+  --accent: #60a5fa;
+  --accent-soft: #172554;
+  --ok-bg: #052e16;
+  --ok-border: #10b981;
+  --ok-text: #a7f3d0;
+  --err-bg: #450a0a;
+  --err-border: #ef4444;
+  --err-text: #fecaca;
+  --code-bg: #1e293b;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.68;
+  font-size: 16.5px;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.topbar a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.topbar-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 20px 16px 64px;
+}
+.meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  text-decoration: none;
+}
+.pill.link { color: var(--accent); border-color: var(--accent); }
+.pill.espec { background: rgba(37, 99, 235, 0.14); color: var(--accent); border-color: rgba(37, 99, 235, 0.35); font-weight: 600; }
+.pill.gerais { background: rgba(16, 185, 129, 0.14); color: #10b981; border-color: rgba(16, 185, 129, 0.35); font-weight: 600; }
+.doc-title { font-size: 1.7rem; line-height: 1.25; margin: 0 0 16px; }
+.content h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 14px; }
+.content h2 {
+  font-size: 1.32rem;
+  line-height: 1.3;
+  margin: 28px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.content h3 { font-size: 1.1rem; margin: 20px 0 8px; }
+.content p { margin: 0 0 12px; }
+.content ul, .content ol { padding-left: 22px; margin: 0 0 14px; }
+.content li { margin-bottom: 6px; }
+.content a { color: var(--accent); word-break: break-word; }
+.content code {
+  background: var(--code-bg);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.content pre {
+  background: var(--code-bg);
+  padding: 12px 14px;
+  border-radius: 10px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+}
+.content pre code { background: none; padding: 0; }
+.content hr { border: 0; border-top: 1px solid var(--border); margin: 28px 0; }
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  min-width: 440px;
+}
+.content th, .content td {
+  padding: 9px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.content th { background: var(--surface-2); font-weight: 600; }
+.content tr:last-child td { border-bottom: 0; }
+
+/* Callouts estilo Obsidian */
+.callout {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+}
+.callout-title {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.callout-body p:last-child { margin-bottom: 0; }
+.callout-warning, .callout-caution, .callout-attention {
+  border-left-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+}
+.callout-tip, .callout-hint {
+  border-left-color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+}
+.callout-danger, .callout-error, .callout-bug {
+  border-left-color: #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+}
+.callout-note, .callout-info {
+  border-left-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.12);
+}
+
+/* Mermaid */
+.mermaid-wrap {
+  margin: 16px 0;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow-x: auto;
+  text-align: center;
+}
+[data-theme="dark"] .mermaid-wrap {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+/* Quizzes interativos */
+.quiz-box {
+  margin: 18px 0;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.quiz-q {
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.quiz-q:first-of-type { border-top: 0; padding-top: 0; }
+.quiz-q-text {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.quiz-opt {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.quiz-opt:active { transform: scale(0.99); }
+.quiz-opt.correct {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-text);
+  font-weight: 600;
+}
+.quiz-opt.wrong {
+  background: var(--err-bg);
+  border-color: var(--err-border);
+  color: var(--err-text);
+}
+.quiz-comment {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--surface-2);
+  border-left: 3px solid var(--accent);
+  display: none;
+}
+.quiz-comment.show { display: block; }
+</style>
+  <script>
+    (function() {
+      const saved = localStorage.getItem("theme");
+      if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Fila do Dia</a>
+    <span class="topbar-title">TI - Banco de Dados/06 - SGBDs Relacionais</span>
+    <button class="theme-btn" id="themeBtn" type="button">🌗 Tema</button>
+  </header>
+
+  <main class="container">
+    <div class="meta-bar"><span class="pill espec">Peso 2 · Específicos</span><span class="pill">🎯 351d sem ver · ciclo 20d</span><span class="pill">📚 TI - Banco de Dados</span><span class="pill">📅 Últ. estudo: 2026-01-06</span></div>
+    
+    <article id="content" class="content">Carregando nota...</article>
+  </main>
+
+  <script id="note-payload" type="application/json">{"markdown": "# Aula SQL\n\n\nComando para subir o postgres no docker no<font color=\"#ff0000\"> powershell<\/font>\n``` bash\ndocker run -p 5432:5432 -e POSTGRES_PASSWORD=1234 -v d:\\postgres_base:/var/lib/postgresql/data -d postgres\n```\n\n\nComando para subir o oracle:\n``` bash\ndocker run -d --name oracle-free-db -p 1521:1521 -e ORACLE_PWD=MinhaSenhaForte123 -v D:\\oracle_base:/opt/oracle/oradata container-registry.oracle.com/database/free:latest\n\n```\n\n## Entendendo o problema\n\nPrecisamos modelar o seguinte problema:\n\n> Acessar o seguinte  https://drive.google.com/file/d/1pWi79NN5r4L3m0CQhS4ezmtKqpsXmCWg/view?usp=drive_link\n\n- DOENÇA: nome, vacina?, data do primeiro caso\n- INFECÇÃO: pais, doença, total, ultima_atualização\n\nVamos precisa descobrir alguma informações relevantes, como:\n\n- Qual continente é o mais infectado?\n- Qual país mais infectado?\n- Qual país ainda tem Rubéola?\n\ne muitas outras perguntas!\n\n## Criando nosso banco\n\n- Entendo a diferença dos comandos DDL e DML\n\n**DDL** é a parte da SQL que lida com a definição e estrutura do banco de dados. Comandos DDL são usados para criar, alterar, e deletar estruturas de banco de dados, como tabelas, índices e esquemas.\n\n**DML** é a parte da SQL que lida com a manipulação dos dados dentro das estruturas definidas pelo DDL. Comandos DML permitem inserir, atualizar, deletar e consultar os dados armazenados no banco de dados.\n\n\n**Vamos criar nosso banco de dados!**\n\nPara criar:\n\n```sql\nCREATE DATABASE ESTRATEGIA;\n```\n\nPara lista a Base\n\n```sql\n\\list\n```\n\n\nPara excluir:\n\n```sql \n- DROP DATABASE ESTRATEGIA;\n\n```\n\n#### Crie a base pandemia\n\n```sql\nCREATE DATABASE PANDEMIA;\n```\n\n#### Criando as tabelas\nPara endenter mais sobre as contraints **Sublinguagens SQL (DDL, DML, DQL, DCL e DTL)**\n\n```sql\nCREATE TABLE CONTINENTE(\n    id serial not null,\n    nome varchar(50) not null,\n    primary key (id)\n);\n\n\nCREATE TABLE PAIS(\n    id serial not null,\n    nome varchar(50) not null,\n    total_populacao int,\n    continente_id bigint not null,\n    primary key (id),\n    CONSTRAINT fk_pais_continente FOREIGN KEY(continente_id) REFERENCES CONTINENTE(id)\n);\n\n\nCREATE TABLE LABORATORIO(\n    id serial not null,\n    nome varchar(30),\n    primary key (id)\n);\n\n\nCREATE TABLE DOENCA(\n    id serial not null,\n    nome varchar(100) not null,\n    data_primeiro_caso date,\n    laboratorio_responsavel_pela_vacina bigint,\n    primary key (id),\n    CONSTRAINT fk_doenca_labarotario FOREIGN KEY(laboratorio_responsavel_pela_vacina) REFERENCES LABORATORIO(id)\n);\n\n\nCREATE TABLE INFECCAO(\n    pais_id bigint not null,\n    doenca_id bigint not null,\n    total_infectados int,\n    primary key (pais_id, doenca_id),\n    CONSTRAINT fk_infeccao_pais FOREIGN KEY(pais_id) REFERENCES PAIS(id),\n    CONSTRAINT fk_infeccao_doenca FOREIGN KEY(doenca_id) REFERENCES DOENCA(id)\n);\n\n```\n\n> Perceba que a ordem de criação é IMPORTANTE!\n\n## Alterando estruturas\n\nE se quiséssemos saber a última atualização sobre a infecção de uma determinada doença no País?\n\nTeria que refazê-la novamente?\n\n```sql\nALTER TABLE INFECCAO ADD COLUMN data_ultima_atualizacao date;\n\n```\n\n## Populando nossa base\n\n```sql\n-- inserindo os continentes\n\nINSERT INTO CONTINENTE VALUES (1, 'América do Norte');\nINSERT INTO CONTINENTE VALUES (2, 'América do Sul');\nINSERT INTO CONTINENTE VALUES (3, 'Ásia');\nINSERT INTO CONTINENTE VALUES (4, 'Europa');\nINSERT INTO CONTINENTE VALUES (5, 'África');\nINSERT INTO CONTINENTE VALUES (6, 'Oceania');\nINSERT INTO CONTINENTE VALUES (7, 'Antártida');\n\n-- inserindo dados em país\n\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('brasil', 200, 2);\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('estados unidos', 300, 1);\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('uruguai', 11, 2);\n\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('italia', 60, 4);\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('alemanha', 80, 4);\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('espanha', 47, 4);\n\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('africa do sul', 57, 5);\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('angola', 30, 5);\n\n\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('japao', 126, 3);\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('russia', 144, 3);\n\n\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('australia', 25, 6);\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('nova zelandia', 5, 6);\n\n\n-- inserindo dados dos laborat[orio]\n\n-- nesse caso, expressamos os campos que queremos inserir, pois não condiz com a ordem da tabela\n\nINSERT INTO LABORATORIO (id, nome) values (1, 'FioCruz');\nINSERT INTO LABORATORIO (id, nome) values (2, 'Sanofi');\nINSERT INTO LABORATORIO (id, nome) values (3, 'Oxford');\nINSERT INTO LABORATORIO (id, nome) values (4, 'Sinopharm');\n\n-- inserindo dados das doenças\n\nINSERT INTO DOENCA (id, nome, data_primeiro_caso, laboratorio_responsavel_pela_vacina) values (1, 'sarampo', '1912-10-12', 1);\nINSERT INTO DOENCA (id, nome, data_primeiro_caso, laboratorio_responsavel_pela_vacina) values (2, 'gripe espanhola', '1929-04-1', 3);\nINSERT INTO DOENCA (id, nome, data_primeiro_caso, laboratorio_responsavel_pela_vacina) values (3, 'rubeola', '1940-12-12', 1);\nINSERT INTO DOENCA (id, nome, data_primeiro_caso, laboratorio_responsavel_pela_vacina) values (4, 'gripe', '1700-09-1', 2);\nINSERT INTO DOENCA (id, nome, data_primeiro_caso, laboratorio_responsavel_pela_vacina) values (5, 'covid', '2019-12-12', null);\nINSERT INTO DOENCA (id, nome, data_primeiro_caso, laboratorio_responsavel_pela_vacina) values (6, 'aids', '1990-1-1', null);\n\n-- inserindo dados das infecções\n\n-- dados do brasil\nINSERT INTO INFECCAO values (1, 1, 10, '2018-01-01');\nINSERT INTO INFECCAO values (1, 2, 0, '1960-01-01');\nINSERT INTO INFECCAO values (1, 5, 85000, '2020-01-01');\nINSERT INTO INFECCAO values (1, 6, 10000, '2020-01-01');\n\n-- dados dos EUA\nINSERT INTO INFECCAO values (2, 5, 300000, '2020-01-01');\nINSERT INTO INFECCAO values (2, 1, 100, '2018-01-01');\nINSERT INTO INFECCAO values (2, 6, 150000, '2018-01-01');\n\n-- dados do uruguai\nINSERT INTO INFECCAO values (3, 1, 20, '2020-01-01');\nINSERT INTO INFECCAO values (3, 2, 30, '2020-01-01');\nINSERT INTO INFECCAO values (3, 3, 40, '2020-01-01');\nINSERT INTO INFECCAO values (3, 4, 50, '2020-01-01');\nINSERT INTO INFECCAO values (3, 5, 60, '2020-01-01');\nINSERT INTO INFECCAO values (3, 6, 70, '2020-01-01');\n\n--dados da italia\nINSERT INTO INFECCAO values (4, 5, 500232, '2020-01-01');\nINSERT INTO INFECCAO values (4, 6, 100, '2018-01-01');\n\n--dados da alemanha\nINSERT INTO INFECCAO values (5, 5, 2340, '2020-01-01');\n\n--dados da espanha\nINSERT INTO INFECCAO values (6, 1, 1, '2020-01-01');\nINSERT INTO INFECCAO values (6, 2, 1, '2020-01-01');\nINSERT INTO INFECCAO values (6, 3, 1, '2020-01-01');\nINSERT INTO INFECCAO values (6, 4, 1, '2020-01-01');\nINSERT INTO INFECCAO values (6, 5, 400, '2020-01-01');\n\n\n--dados da africa do sul\nINSERT INTO INFECCAO values (7, 5, 1000, '2020-01-01');\nINSERT INTO INFECCAO values (7, 6, 900000, '2020-01-01');\n\n--dados da angola\nINSERT INTO INFECCAO values (8, 5, 2000, '2020-01-01');\nINSERT INTO INFECCAO values (8, 6, 800000, '2020-01-01');\n\n--dados do japao\nINSERT INTO INFECCAO values (9, 5, 200, '2020-01-01');\n\n--dados da russia\nINSERT INTO INFECCAO values (10, 1, 20, '2020-01-01');\nINSERT INTO INFECCAO values (10, 6, 10, '2020-01-01');\n\n--dados da da australia\nINSERT INTO INFECCAO values (11, 1, 123, '2020-01-01');\nINSERT INTO INFECCAO values (11, 2, 143, '2020-01-01');\nINSERT INTO INFECCAO values (11, 3, 154, '2020-01-01');\nINSERT INTO INFECCAO values (11, 4, 122, '2020-01-01');\nINSERT INTO INFECCAO values (11, 5, 400, '2020-01-01');\n\n--dados da nova zelandia\nINSERT INTO INFECCAO values (12, 1, 4, '2020-01-01');\n\n\n```\n\nVamos Conferir?\n\n```sql\nselect * from CONTINENTE\n```\n\n## Dados incompletos\n\n\nO que aconteceria se tentássemos inserir país com um código de continente que não existe?\n\n```sql\n--código de continente inexistente\nINSERT INTO PAIS (nome, total_populacao, continente_id) values ('argentina', 200, 20);\n```\n\n## Atualizando dados\n\n\nO que deveria ser feito caso em um país aumentasse o número total de infectados?\n\nQuantos casos de covid o Brasil possui?\n\n```sql\nSELECT * from INFECCAO;\n```\n\nMas queremos saber apenas do BRASIL e COVID!\n\n- cláusula **WHERE**\n\n```sql\nSELECT * from INFECCAO where pais_id = 1\n```\n\nMas queremos COVID!\n\n```sql\nSELECT * from INFECCAO where pais_id = 1 and doenca_id = 5\n```\n\nMas queremos apenas o TOTAL de infectados\n\n```sql\nSELECT total_infectados from INFECCAO where pais_id = 1 and doenca_id = 5\n```\n\nPrecisamos atualizar a tabela de INFECCAO!!\n\n> Brasil acaba de reportar um aumento do numero de casos de covid atingindo 100 mil casos\n\n```sql\nupdate INFECCAO set total_infectados = 100000, data_ultima_atualizacao = '2020-11-01' WHERE pais_id = 1 and doenca_id = 5;\n\nSELECT total_infectados from INFECCAO where pais_id = 1 and doenca_id = 5\n```\n\n## Removendo dados\n\n\nDROP: Remove completamente uma tabela. A sintaxe é:\n\n```sql\nDROP TABLE nome_da_tabela;\n```\n\nUruguai acaba de reportar que não possui mais casos de SARAMPO!\n\nDELETE: Remove todas as linhas ou linhas específicas, mas mantém a tabela no banco de dados (mesmo que vazia, caso todas as linhas sejam deletadas). A sintaxe para remover linhas específicas é:\n\n```sql\n  delete from INFECCAO where pais_id = 3 and doenca_id = 1;\n```\n\n**TRUNCATE:** Remove todas as linhas, mas mantém a tabela no banco de dados. Não é possível apagar apenas linhas específicas. Além disso, tem uma performance melhor que o comando DELETE. A sintaxe é:\n\n```sql\nTRUNCATE TABLE nome_da_tabela;\n```\n\n> O que seria melhor fazer nesse caso? Atualizar ou deletar! Não sabemos, é basicamente uma decisão negocial!\n\n- Curiosidade! Teria como Remover o continente EUROPEU?\n\n```sql\n  delete from CONTINENTE where id = 4;\n```\n\nExatamente! A integridade referencial mantém o banco **íntegro**\n\n# Consultas usando o SELECT\n\n\nComo fazer para pesquisar as doenças e países cadastrados?\n\n- Como trazer os países?\n\n```sql\nSELECT * FROM PAIS;\nSELECT * FROM PAIS ORDER BY NOME;\nSELECT * FROM PAIS ORDER BY total_populacao desc;\n```\n\n- Países com a população maior do que 100\n\n```sql\nSELECT * FROM PAIS WHERE total_populacao > 100;\n```\n\n- Mas como trazer o nome do país e o continente dele?\n\n```sql\nSELECT p.nome, p.continente_id FROM PAIS as p;\n```\n\n- Não fica legal, tá faltando o nome do continente\n\n```sql\nSELECT p.nome, c.nome FROM PAIS as p, CONTINENTE as c\n```\n\n> Por que gerou esse resultado estranho? Pois na verdade ele fez uma combinação baseada em um produto cartesiano\n> \n> [Entenda mais sobre clicando aqui](https://mundoeducacao.uol.com.br/matematica/produto-cartesiano.htm#:~:text=Produto%20cartesiano%20%C3%A9%20a%20multiplica%C3%A7%C3%A3o%20entre%20pares%20ordenados%20envolvendo%20conjuntos%20distintos.)\n\nBom, precisamos resolver nosso problema! Então o que nós queremos?\n\nQueremos trazer os países mas mostrar somente o seu continente associado, sem combinação\n\n- Precisamos fazer a restrição usando o WHERE\n\n```sql\nSELECT p.nome, c.nome FROM PAIS as p, CONTINENTE as c WHERE p.continente_id = c.id \n\nSELECT p.nome, c.nome FROM PAIS as p \nINNER JOIN CONTINENTE c ON p.continente_id = c.id \n\n```\n\nPodemos Executar essa Consulta de forma mais elegante utilizando os Famosos **Inner Joins**, há uma variação dos inners joins composta por: left join, right join, \n\n- Vamos trazer todos os laboratórios que produziram vacinas\n\n```sql\nSELECT l.nome, d.nome FROM LABORATORIO as l \nINNER JOIN DOENCA as d\n  on d.laboratorio_responsavel_pela_vacina = l.id\n```\n\nTem laboratório faltando né?\n\n- apenas por curiosidade, vamos trazer ele também\n\n```sql\nSELECT l.nome, d.nome FROM LABORATORIO as l LEFT JOIN DOENCA as d\n  on d.laboratorio_responsavel_pela_vacina = l.id\n```\n\ne tem doença faltando né?\n\n- apenas por curiosidade, vamos trazer ela também\n\n```sql\nSELECT l.nome, d.nome FROM LABORATORIO as l RIGHT JOIN DOENCA as d\n  on d.laboratorio_responsavel_pela_vacina = l.id\n```\n\nE se a gente quisesse trazer tudo?\n\n- apenas por\n\n```sql\nSELECT l.nome, d.nome FROM LABORATORIO as l FULL OUTER JOIN DOENCA as d\n  on d.laboratorio_responsavel_pela_vacina = l.id\n```\n\n- Esquema de JOINS!\n\n![[Pasted image 20240812182255.png]]\n\n\nFizemos poucos desafios com Inner Join , mais você pode pedir para IA cirar desafios para vc.\n## Mais sobre operadores lógicos\n\n- E se quisemos listar somente os países da América e Oceania?\n\njá vimos o operador **AND** no UPDATE, agora vamos ver o **OR**\n\n```sql\nselect * from PAIS as p INNER JOIN CONTINENTE as c ON p.continente_id = c.id where c.nome = 'Europa' or c.nome = 'Oceania';\n```\n\n- Quais doenças já possuem vacinas?\n\n```sql\nselect * from DOENCA where laboratorio_responsavel_pela_vacina is not null;\n```\n\n## LIKE\n\n- vamos trazer somente os países que começam com a letra A?\n\n```sql\nselect * from PAIS where nome like 'a%';\n```\n\n- vamos trazer somente os países que terminam com a letra A?\n\n```sql\nselect * from PAIS where nome like '%a';\n```\n\n- vamos trazer somente os países que possuem a letra A na terceira letra?\n\n```sql\nselect * from PAIS where nome like '__a%';\n```\n\n## DISTINCT\n\nPrecisamos descobrir agora todos os países que possuem alguma infecção\n\n```sql\nselect p.nome from INFECCAO as i, PAIS as p where p.id = i.pais_id;\n```\n\nO que há de errado com nossa consulta?\n\n```sql\nselect DISTINCT p.nome from INFECCAO as i, PAIS as p where p.id = i.pais_id order by p.nome\n```\n\n## Funções de agregação\n\n\nSão funções existentes no SQL com a finalidade de trazer informações resumidas\n\n[Saiba mais em](https://www.devmedia.com.br/sql-funcoes-de-agregacao/38463)\n\n- quantas doenças existem?\n\n```sql\nselect count(*) from DOENCA\n```\n\n- Qual país tem a maior população\n\n**max()** || **min()**\n\n```sql\nselect max(total_populacao) from PAIS\n```\n\nMas como descobrir os dados do País?\n\n```sql\nSELECT * from PAIS\n  where total_populacao = (select max(total_populacao) from PAIS)\n```\n\n> Subselect também pode ser um conceito mais avançado, mas dá pra entender bem como funciona\n\n- Qual é o total da população mundial?\n\n```sql\nSELECT sum(total_populacao) from PAIS\n```\n\n- Qual é o total da população da América do Sul\n\n```sql\nSELECT sum(total_populacao) from PAIS\n  where continente_id = 2\n```\n\n- Qual a quantidade de infectados no mundo por covid?\n\n```sql\nSELECT sum(total_infectados) from INFECCAO\n  where doenca_id = 5\n```\n\n- Qual é a média da população mundial?\n\n```sql\nSELECT avg(total_populacao) from PAIS\n```\n\n- Qual país está mais infectados com covid?\n\n```sql\nselect p.nome, i.total_infectados as total from PAIS as p \n\tleft join INFECCAO as i\n\ton p.id = i.pais_id\n\twhere doenca_id = 5 order by total desc\n```\n\n- Qual pais está menos infectados com covid?\n\n```sql\nselect p.nome from PAIS as p \n\tinner join INFECCAO as i\n\ton p.id = i.pais_id\n\twhere i.total_infectados = (select min(total_infectados) from INFECCAO where doenca_id = 5)\n```\n\n- Qual país ainda tem Rubéola?\n\n```sql\nselect p.nome\n\tfrom PAIS as p INNER JOIN INFECCAO as i\n\tON p.id = i.pais_id\n\twhere i.doenca_id = 3\n\n```\n\n## GROUP BY\n\n\n- Qual é o total da população agrupada por continente?\n\n```sql\n-- aqui vai gerar um erro! pois é necessário a função de agregação\nSELECT continente_id, sum(total_populacao) from PAIS\n\n-- essa vai funcionar\nSELECT continente_id, sum(total_populacao) from PAIS\n\tgroup by continente_id order by continente_id\n```\n\nMas e se a gente quisesse mostrar o nome do continente?\n\n```sql\nSELECT c.nome, sum(p.total_populacao) \n  from PAIS as p inner join CONTINENTE as c\n\ton p.continente_id = c.id\n\tgroup by c.nome order by c.nome\n```\n\nVamos ver se vc entendeu!!!\n\n- Vamos tentar descobrir agora qual é o país mais infectado!\n\n```sql\nselect p.nome, sum(i.total_infectados) as total \n  from PAIS as p \n\tinner join INFECCAO as i\n\ton p.id = i.pais_id\n\tgroup by p.nome order by total desc\n\t\n```\n\n- Qual o continente mais afetado pelo Covid?\n\n```sql\nselect c.nome, sum(i.total_infectados) as total from PAIS as p \n\tinner join INFECCAO as i\n\ton p.id = i.pais_id\n\tinner join CONTINENTE as c\n\ton p.continente_id = c.id\n  where i.doenca_id = 5\n\tgroup by c.nome order by total desc\n\t\n```\n\n> Eita! Que medo! tá duvidando que está certo?\n> \n> Conta aí! Faz um select na tabela INFECÇÃO e conta aí!\n\nE se a gente quisesse mostrar só os continentes > 500 mil?\n\n```sql\nselect c.nome, sum(i.total_infectados) as total from PAIS as p \n\tinner join INFECCAO as i\n\ton p.id = i.pais_id\n\tinner join CONTINENTE as c\n\ton p.continente_id = c.id\n\tgroup by c.nome having sum(i.total_infectados) > 500000 order by total desc\n\n```\n\n- Quantos vacinas cada laboratório já produziu?\n\n```sql\nselect l.nome, count(laboratorio_responsavel_pela_vacina) as total\n\tfrom LABORATORIO as l INNER JOIN DOENCA as d\n\tON l.id = d.laboratorio_responsavel_pela_vacina\n\tgroup by l.nome order by total desc\n\t\n```\n\n- Quantos países tem cada continente?\n\n```sql\nselect c.nome, count(*) \n\tfrom PAIS as p INNER JOIN CONTINENTE as c \n\tON p.continente_id = c.id\n\tgroup by c.nome\n```\n\n- Qual país possui a maior quantidade de doenças?\n\n```sql\nselect p.nome, count(*) as total\n\tfrom PAIS as p INNER JOIN INFECCAO as i\n\tON p.id = i.pais_id\n\tgroup by p.nome order by total desc\n```\n\n\n\n**Perguntas Agrupadas**\nQuantos casos de covid o Brasil possui?\nBrasil acaba de reportar um aumento do numero de casos de covid atingindo 154 mil casos\nliste os paises que tem a população maior primeiro\nPaíses com a população maior do que 100\nMas como trazer o nome do país e o continente dele?\nVamos trazer todos os laboratórios que produziram vacinas\nE se quisemos listar somente os países da América e Oceania?\n vamos trazer somente os países que começam com a letra A?\nvamos trazer somente os países que terminam com a letra A?\nvamos trazer somente os países que possuem a letra A na terceira letra?\nPrecisamos descobrir agora todos os países que possuem alguma infecção\nquantas doenças existem?\nQual país tem a maior população\nQual país ainda tem Rubéola?\nQual é o total da população agrupada por continente?\nQual o continente mais afetado pelo Covid?\nQual é o total da população mundial?\nQual é o total da população da América do Sul\nQual a quantidade de infectados no mundo por covid?\nQual é a média da população mundial?\nQual país está mais infectados com covid?\nQual pais está menos infectados com covid?", "mermaids": [], "quizzes": []}</script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const next = isDark ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    });
+
+    const payload = JSON.parse(document.getElementById("note-payload").textContent);
+    const contentEl = document.getElementById("content");
+
+    marked.setOptions({ gfm: true, breaks: false });
+    contentEl.innerHTML = marked.parse(payload.markdown);
+
+    contentEl.querySelectorAll("table").forEach((tbl) => {
+      const wrap = document.createElement("div");
+      wrap.className = "table-wrap";
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+    });
+
+    const calloutIcons = {
+      warning: "⚠️", caution: "⚠️", attention: "⚠️",
+      tip: "💡", hint: "💡",
+      note: "📝", info: "ℹ️",
+      danger: "🚨", error: "❌", bug: "🐛",
+      example: "📌", question: "❓", success: "✅"
+    };
+    const calloutLabels = {
+      warning: "Atenção", caution: "Cuidado", attention: "Atenção",
+      tip: "Dica de Prova", hint: "Dica",
+      note: "Nota", info: "Informação",
+      danger: "Perigo", error: "Erro", bug: "Detalhe",
+      example: "Exemplo", question: "Questão", success: "Resumo"
+    };
+    contentEl.querySelectorAll("blockquote").forEach((bq) => {
+      const firstP = bq.querySelector("p");
+      if (!firstP) return;
+      const m = firstP.innerHTML.match(/^\[!([a-zA-Z0-9_-]+)\][ \t]*([^\n<]*)(?:<br\s*\/?>|\r?\n)?([\s\S]*)$/i);
+      if (!m) return;
+      const type = m[1].toLowerCase();
+      const customTitle = (m[2] || "").trim() || calloutLabels[type] || type.toUpperCase();
+      const rest = (m[3] || "").trim();
+
+      const box = document.createElement("div");
+      box.className = `callout callout-${type}`;
+
+      const titleDiv = document.createElement("div");
+      titleDiv.className = "callout-title";
+      titleDiv.textContent = `${calloutIcons[type] || "📌"} ${customTitle}`;
+      box.appendChild(titleDiv);
+
+      const bodyDiv = document.createElement("div");
+      bodyDiv.className = "callout-body";
+      if (rest) {
+        firstP.innerHTML = rest;
+      } else {
+        firstP.remove();
+      }
+      while (bq.firstChild) bodyDiv.appendChild(bq.firstChild);
+      box.appendChild(bodyDiv);
+      bq.replaceWith(box);
+    });
+
+    contentEl.querySelectorAll(".mermaid-slot").forEach((slot) => {
+      const idx = Number(slot.dataset.mermaidIdx);
+      const code = payload.mermaids[idx];
+      if (!code) return;
+      const wrap = document.createElement("div");
+      wrap.className = "mermaid-wrap";
+      const pre = document.createElement("pre");
+      pre.className = "mermaid";
+      pre.textContent = code;
+      wrap.appendChild(pre);
+      slot.replaceWith(wrap);
+    });
+
+    mermaid.initialize({ startOnLoad: false, theme: "default", securityLevel: "loose" });
+    mermaid.run({ querySelector: ".mermaid" });
+
+    contentEl.querySelectorAll(".quiz-slot").forEach((slot) => {
+      const idx = Number(slot.dataset.quizIdx);
+      const questions = payload.quizzes[idx];
+      if (!Array.isArray(questions) || !questions.length) return;
+
+      const box = document.createElement("section");
+      box.className = "quiz-box";
+      let hits = 0;
+
+      const header = document.createElement("div");
+      header.className = "quiz-header";
+      header.innerHTML = `<span>🎯 Quiz de Fixação</span><span class="quiz-score">0 / ${questions.length}</span>`;
+      box.appendChild(header);
+      const scoreEl = header.querySelector(".quiz-score");
+
+      questions.forEach((q, qIdx) => {
+        const qDiv = document.createElement("div");
+        qDiv.className = "quiz-q";
+
+        const qText = document.createElement("div");
+        qText.className = "quiz-q-text";
+        qText.textContent = `${qIdx + 1}. ${q.question}`;
+        qDiv.appendChild(qText);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "quiz-options";
+
+        const commentDiv = document.createElement("div");
+        commentDiv.className = "quiz-comment";
+        if (q.comment) commentDiv.textContent = "💡 " + q.comment;
+
+        let done = false;
+        const choices = q.type === "truefalse"
+          ? [{ label: "Certo (Verdadeiro)", val: true }, { label: "Errado (Falso)", val: false }]
+          : (q.options || []).map((opt) => {
+              const letter = opt.trim().charAt(0).toLowerCase();
+              return { label: opt, val: letter };
+            });
+
+        choices.forEach((ch) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-opt";
+          btn.textContent = ch.label;
+          btn.addEventListener("click", () => {
+            if (done) return;
+            done = true;
+            const isCorrect = ch.val === q.answer;
+            if (isCorrect) hits++;
+            btn.classList.add(isCorrect ? "correct" : "wrong");
+            if (!isCorrect) {
+              Array.from(optsDiv.children).forEach((other, i) => {
+                if (choices[i].val === q.answer) other.classList.add("correct");
+              });
+            }
+            scoreEl.textContent = `${hits} / ${questions.length}`;
+            if (q.comment) commentDiv.classList.add("show");
+          });
+          optsDiv.appendChild(btn);
+        });
+
+        qDiv.appendChild(optsDiv);
+        if (q.comment) qDiv.appendChild(commentDiv);
+        box.appendChild(qDiv);
+      });
+
+      slot.replaceWith(box);
+    });
+
+    window.addEventListener("load", () => {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(contentEl, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

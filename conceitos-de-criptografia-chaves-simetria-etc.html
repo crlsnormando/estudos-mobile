@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conceitos de Criptografia (Chaves, Simetria, etc.)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <style>
+:root {
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --surface-2: #f1f5f9;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --ok-bg: #ecfdf5;
+  --ok-border: #10b981;
+  --ok-text: #065f46;
+  --err-bg: #fef2f2;
+  --err-border: #ef4444;
+  --err-text: #991b1b;
+  --code-bg: #f1f5f9;
+}
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-2: #1e293b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #1e293b;
+  --accent: #60a5fa;
+  --accent-soft: #172554;
+  --ok-bg: #052e16;
+  --ok-border: #10b981;
+  --ok-text: #a7f3d0;
+  --err-bg: #450a0a;
+  --err-border: #ef4444;
+  --err-text: #fecaca;
+  --code-bg: #1e293b;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.68;
+  font-size: 16.5px;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.topbar a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.topbar-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 20px 16px 64px;
+}
+.meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  text-decoration: none;
+}
+.pill.link { color: var(--accent); border-color: var(--accent); }
+.pill.espec { background: rgba(37, 99, 235, 0.14); color: var(--accent); border-color: rgba(37, 99, 235, 0.35); font-weight: 600; }
+.pill.gerais { background: rgba(16, 185, 129, 0.14); color: #10b981; border-color: rgba(16, 185, 129, 0.35); font-weight: 600; }
+.doc-title { font-size: 1.7rem; line-height: 1.25; margin: 0 0 16px; }
+.content h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 14px; }
+.content h2 {
+  font-size: 1.32rem;
+  line-height: 1.3;
+  margin: 28px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.content h3 { font-size: 1.1rem; margin: 20px 0 8px; }
+.content p { margin: 0 0 12px; }
+.content ul, .content ol { padding-left: 22px; margin: 0 0 14px; }
+.content li { margin-bottom: 6px; }
+.content a { color: var(--accent); word-break: break-word; }
+.content code {
+  background: var(--code-bg);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.content pre {
+  background: var(--code-bg);
+  padding: 12px 14px;
+  border-radius: 10px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+}
+.content pre code { background: none; padding: 0; }
+.content hr { border: 0; border-top: 1px solid var(--border); margin: 28px 0; }
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  min-width: 440px;
+}
+.content th, .content td {
+  padding: 9px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.content th { background: var(--surface-2); font-weight: 600; }
+.content tr:last-child td { border-bottom: 0; }
+
+/* Callouts estilo Obsidian */
+.callout {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+}
+.callout-title {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.callout-body p:last-child { margin-bottom: 0; }
+.callout-warning, .callout-caution, .callout-attention {
+  border-left-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+}
+.callout-tip, .callout-hint {
+  border-left-color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+}
+.callout-danger, .callout-error, .callout-bug {
+  border-left-color: #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+}
+.callout-note, .callout-info {
+  border-left-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.12);
+}
+
+/* Mermaid */
+.mermaid-wrap {
+  margin: 16px 0;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow-x: auto;
+  text-align: center;
+}
+[data-theme="dark"] .mermaid-wrap {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+/* Quizzes interativos */
+.quiz-box {
+  margin: 18px 0;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.quiz-q {
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.quiz-q:first-of-type { border-top: 0; padding-top: 0; }
+.quiz-q-text {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.quiz-opt {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.quiz-opt:active { transform: scale(0.99); }
+.quiz-opt.correct {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-text);
+  font-weight: 600;
+}
+.quiz-opt.wrong {
+  background: var(--err-bg);
+  border-color: var(--err-border);
+  color: var(--err-text);
+}
+.quiz-comment {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--surface-2);
+  border-left: 3px solid var(--accent);
+  display: none;
+}
+.quiz-comment.show { display: block; }
+</style>
+  <script>
+    (function() {
+      const saved = localStorage.getItem("theme");
+      if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Fila do Dia</a>
+    <span class="topbar-title">TI - Segurança da Informação/02 - Criptografia, Hashes e Certificação Digital</span>
+    <button class="theme-btn" id="themeBtn" type="button">🌗 Tema</button>
+  </header>
+
+  <main class="container">
+    <div class="meta-bar"><span class="pill espec">Peso 2 · Específicos</span><span class="pill">🎯 ainda não lida · ciclo 31d</span><span class="pill">📚 TI - Segurança da Informação</span></div>
+    <h1 class="doc-title">Conceitos de Criptografia (Chaves, Simetria, etc.)</h1>
+    <article id="content" class="content">Carregando nota...</article>
+  </main>
+
+  <script id="note-payload" type="application/json">{"markdown": "", "mermaids": [], "quizzes": []}</script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const next = isDark ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    });
+
+    const payload = JSON.parse(document.getElementById("note-payload").textContent);
+    const contentEl = document.getElementById("content");
+
+    marked.setOptions({ gfm: true, breaks: false });
+    contentEl.innerHTML = marked.parse(payload.markdown);
+
+    contentEl.querySelectorAll("table").forEach((tbl) => {
+      const wrap = document.createElement("div");
+      wrap.className = "table-wrap";
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+    });
+
+    const calloutIcons = {
+      warning: "⚠️", caution: "⚠️", attention: "⚠️",
+      tip: "💡", hint: "💡",
+      note: "📝", info: "ℹ️",
+      danger: "🚨", error: "❌", bug: "🐛",
+      example: "📌", question: "❓", success: "✅"
+    };
+    const calloutLabels = {
+      warning: "Atenção", caution: "Cuidado", attention: "Atenção",
+      tip: "Dica de Prova", hint: "Dica",
+      note: "Nota", info: "Informação",
+      danger: "Perigo", error: "Erro", bug: "Detalhe",
+      example: "Exemplo", question: "Questão", success: "Resumo"
+    };
+    contentEl.querySelectorAll("blockquote").forEach((bq) => {
+      const firstP = bq.querySelector("p");
+      if (!firstP) return;
+      const m = firstP.innerHTML.match(/^\[!([a-zA-Z0-9_-]+)\][ \t]*([^\n<]*)(?:<br\s*\/?>|\r?\n)?([\s\S]*)$/i);
+      if (!m) return;
+      const type = m[1].toLowerCase();
+      const customTitle = (m[2] || "").trim() || calloutLabels[type] || type.toUpperCase();
+      const rest = (m[3] || "").trim();
+
+      const box = document.createElement("div");
+      box.className = `callout callout-${type}`;
+
+      const titleDiv = document.createElement("div");
+      titleDiv.className = "callout-title";
+      titleDiv.textContent = `${calloutIcons[type] || "📌"} ${customTitle}`;
+      box.appendChild(titleDiv);
+
+      const bodyDiv = document.createElement("div");
+      bodyDiv.className = "callout-body";
+      if (rest) {
+        firstP.innerHTML = rest;
+      } else {
+        firstP.remove();
+      }
+      while (bq.firstChild) bodyDiv.appendChild(bq.firstChild);
+      box.appendChild(bodyDiv);
+      bq.replaceWith(box);
+    });
+
+    contentEl.querySelectorAll(".mermaid-slot").forEach((slot) => {
+      const idx = Number(slot.dataset.mermaidIdx);
+      const code = payload.mermaids[idx];
+      if (!code) return;
+      const wrap = document.createElement("div");
+      wrap.className = "mermaid-wrap";
+      const pre = document.createElement("pre");
+      pre.className = "mermaid";
+      pre.textContent = code;
+      wrap.appendChild(pre);
+      slot.replaceWith(wrap);
+    });
+
+    mermaid.initialize({ startOnLoad: false, theme: "default", securityLevel: "loose" });
+    mermaid.run({ querySelector: ".mermaid" });
+
+    contentEl.querySelectorAll(".quiz-slot").forEach((slot) => {
+      const idx = Number(slot.dataset.quizIdx);
+      const questions = payload.quizzes[idx];
+      if (!Array.isArray(questions) || !questions.length) return;
+
+      const box = document.createElement("section");
+      box.className = "quiz-box";
+      let hits = 0;
+
+      const header = document.createElement("div");
+      header.className = "quiz-header";
+      header.innerHTML = `<span>🎯 Quiz de Fixação</span><span class="quiz-score">0 / ${questions.length}</span>`;
+      box.appendChild(header);
+      const scoreEl = header.querySelector(".quiz-score");
+
+      questions.forEach((q, qIdx) => {
+        const qDiv = document.createElement("div");
+        qDiv.className = "quiz-q";
+
+        const qText = document.createElement("div");
+        qText.className = "quiz-q-text";
+        qText.textContent = `${qIdx + 1}. ${q.question}`;
+        qDiv.appendChild(qText);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "quiz-options";
+
+        const commentDiv = document.createElement("div");
+        commentDiv.className = "quiz-comment";
+        if (q.comment) commentDiv.textContent = "💡 " + q.comment;
+
+        let done = false;
+        const choices = q.type === "truefalse"
+          ? [{ label: "Certo (Verdadeiro)", val: true }, { label: "Errado (Falso)", val: false }]
+          : (q.options || []).map((opt) => {
+              const letter = opt.trim().charAt(0).toLowerCase();
+              return { label: opt, val: letter };
+            });
+
+        choices.forEach((ch) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-opt";
+          btn.textContent = ch.label;
+          btn.addEventListener("click", () => {
+            if (done) return;
+            done = true;
+            const isCorrect = ch.val === q.answer;
+            if (isCorrect) hits++;
+            btn.classList.add(isCorrect ? "correct" : "wrong");
+            if (!isCorrect) {
+              Array.from(optsDiv.children).forEach((other, i) => {
+                if (choices[i].val === q.answer) other.classList.add("correct");
+              });
+            }
+            scoreEl.textContent = `${hits} / ${questions.length}`;
+            if (q.comment) commentDiv.classList.add("show");
+          });
+          optsDiv.appendChild(btn);
+        });
+
+        qDiv.appendChild(optsDiv);
+        if (q.comment) qDiv.appendChild(commentDiv);
+        box.appendChild(qDiv);
+      });
+
+      slot.replaceWith(box);
+    });
+
+    window.addEventListener("load", () => {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(contentEl, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

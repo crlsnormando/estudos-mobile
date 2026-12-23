@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DHCP – Dynamic Host Configuration Protocol</title>
+  <style>
+:root {
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --surface-2: #f1f5f9;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --ok-bg: #ecfdf5;
+  --ok-border: #10b981;
+  --ok-text: #065f46;
+  --err-bg: #fef2f2;
+  --err-border: #ef4444;
+  --err-text: #991b1b;
+  --code-bg: #f1f5f9;
+}
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-2: #1e293b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #1e293b;
+  --accent: #60a5fa;
+  --accent-soft: #172554;
+  --ok-bg: #052e16;
+  --ok-border: #10b981;
+  --ok-text: #a7f3d0;
+  --err-bg: #450a0a;
+  --err-border: #ef4444;
+  --err-text: #fecaca;
+  --code-bg: #1e293b;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.68;
+  font-size: 16.5px;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.topbar a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.topbar-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 20px 16px 64px;
+}
+.meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  text-decoration: none;
+}
+.pill.link { color: var(--accent); border-color: var(--accent); }
+.content h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 14px; }
+.content h2 {
+  font-size: 1.32rem;
+  line-height: 1.3;
+  margin: 28px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.content h3 { font-size: 1.1rem; margin: 20px 0 8px; }
+.content p { margin: 0 0 12px; }
+.content ul, .content ol { padding-left: 22px; margin: 0 0 14px; }
+.content li { margin-bottom: 6px; }
+.content a { color: var(--accent); word-break: break-word; }
+.content code {
+  background: var(--code-bg);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.content pre {
+  background: var(--code-bg);
+  padding: 12px 14px;
+  border-radius: 10px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+}
+.content pre code { background: none; padding: 0; }
+.content hr { border: 0; border-top: 1px solid var(--border); margin: 28px 0; }
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  min-width: 440px;
+}
+.content th, .content td {
+  padding: 9px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.content th { background: var(--surface-2); font-weight: 600; }
+.content tr:last-child td { border-bottom: 0; }
+
+/* Callouts estilo Obsidian */
+.callout {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+}
+.callout-title {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.callout-body p:last-child { margin-bottom: 0; }
+.callout-warning, .callout-caution, .callout-attention {
+  border-left-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+}
+.callout-tip, .callout-hint {
+  border-left-color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+}
+.callout-danger, .callout-error, .callout-bug {
+  border-left-color: #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+}
+.callout-note, .callout-info {
+  border-left-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.12);
+}
+
+/* Mermaid */
+.mermaid-wrap {
+  margin: 16px 0;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow-x: auto;
+  text-align: center;
+}
+[data-theme="dark"] .mermaid-wrap {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+/* Quizzes interativos */
+.quiz-box {
+  margin: 18px 0;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.quiz-q {
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.quiz-q:first-of-type { border-top: 0; padding-top: 0; }
+.quiz-q-text {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.quiz-opt {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.quiz-opt:active { transform: scale(0.99); }
+.quiz-opt.correct {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-text);
+  font-weight: 600;
+}
+.quiz-opt.wrong {
+  background: var(--err-bg);
+  border-color: var(--err-border);
+  color: var(--err-text);
+}
+.quiz-comment {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--surface-2);
+  border-left: 3px solid var(--accent);
+  display: none;
+}
+.quiz-comment.show { display: block; }
+</style>
+  <script>
+    (function() {
+      const saved = localStorage.getItem("theme");
+      if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Notas</a>
+    <span class="topbar-title">TI - Redes de Computadores/05 - Transporte e Protocolos de Aplicação</span>
+    <button class="theme-btn" id="themeBtn" type="button">🌗 Tema</button>
+  </header>
+
+  <main class="container">
+    <div class="meta-bar"><span class="pill">📚 TI - Redes</span><span class="pill">📅 2026-07-20</span><span class="pill">#TI</span><span class="pill">#TRT8</span><a class="pill link" href="https://www.tecconcursos.com.br/s/Q6RXzP" target="_blank" rel="noopener">📝 Caderno TEC</a></div>
+    <article id="content" class="content">Carregando nota...</article>
+  </main>
+
+  <script id="note-payload" type="application/json">{"markdown": "# DHCP – Dynamic Host Configuration Protocol\n\n## Fundamentos do DHCP\n\nO DHCP automatiza a atribuição de endereços IP e parâmetros de rede (máscara, gateway, DNS). Opera na camada de **Aplicação** (modelo TCP/IP e OSI), usando **UDP** (porta 67 no servidor, porta 68 no cliente). Funciona no modelo **cliente/servidor**. Elimina configuração manual e evita conflitos de IP.\n\n\n<div class=\"mermaid-slot\" data-mermaid-idx=\"0\"><\/div>\n\n\n### Pontos-Chave\n\n- **Camada:** Aplicação (TCP/IP e OSI)\n- **Transporte:** UDP – Porta **67** (servidor) / Porta **68** (cliente)\n- **Parâmetros fornecidos:** IP, máscara de sub-rede, gateway padrão, servidor DNS\n- **Modelo:** Cliente/Servidor\n- **APIPA:** Se o DHCP falhar → Windows gera IP `169.254.x.x` (inválido para internet)\n- **Baseado no BOOTP:** Protocolo predecessor (bootstrap)\n- **Não confundir:** DHCP = atribui IP | DNS = traduz nome → IP | NAT = traduz IP interno → externo\n\n> [!warning] Pegadinha de Banca (FGV, QUADRIX, CEBRASPE)\n> Bancas frequentemente trocam DHCP por DNS ou afirmam que DHCP opera na camada de enlace/rede. **ERRADO.** DHCP = camada de **Aplicação**, transporte **UDP**. Outra pegadinha: IP `169.254.x.x` (APIPA) indica **falha no DHCP**, não IP estático. A solução é `ipconfig /release` + `ipconfig /renew`.\n\n### Exemplo Resolvido\n\n**Cenário (FACAPE 2026):** Técnico roda `ipconfig` e vê: IP `169.254.75.101`, máscara `255.255.0.0`, gateway vazio.\n\n**Resolução:**\n1. IP inicia com `169.254` → faixa do **APIPA** (Automatic Private IP Addressing).\n2. Cliente tentou contato com DHCP e **falhou**.\n3. Gerou IP local **inválido** para comunicação externa.\n4. **Causa:** Servidor DHCP inacessível ou inativo.\n5. **Ação:** Verificar servidor DHCP → `ipconfig /release` → `ipconfig /renew`.\n\n\n<div class=\"quiz-slot\" data-quiz-idx=\"0\"><\/div>\n\n\n[1](https://www.tecconcursos.com.br/questoes/3846715) | [2](https://www.tecconcursos.com.br/questoes/3089769) | [3](https://www.tecconcursos.com.br/questoes/3768109)\n\n---\n\n## Processo DORA – Mensagens DHCP\n\nO processo de obtenção de IP segue 4 passos: **D**iscover → **O**ffer → **R**equest → **A**CK. O cliente inicia com **broadcast** (não sabe quem é o servidor). Após a oferta, o cliente aceita via broadcast e o servidor confirma. Mensagens auxiliares: NAK, RELEASE, DECLINE, INFORM.\n\n\n<div class=\"mermaid-slot\" data-mermaid-idx=\"1\"><\/div>\n\n\n### Pontos-Chave\n\n| Mensagem | Origem | Destino | Função |\n|----------|--------|---------|--------|\n| DHCPDISCOVER | Cliente | Broadcast | Localizar servidores DHCP |\n| DHCPOFFER | Servidor | Cliente | Oferecer IP + parâmetros |\n| DHCPREQUEST | Cliente | **Broadcast** | Aceitar oferta (avisa outros servidores) |\n| DHCPACK | Servidor | Cliente | Confirmar concessão |\n| DHCPNAK | Servidor | Cliente | Negar pedido (IP já em uso) |\n| DHCPRELEASE | Cliente | Servidor | Liberar IP voluntariamente |\n| DHCPDECLINE | Cliente | Servidor | Avisar que IP oferecido já está em uso |\n| DHCPINFORM | Cliente | Servidor | Solicitar parâmetros sem pedir IP |\n\n- **DHCPDISCOVER:** IP origem `0.0.0.0`, destino `255.255.255.255`, MAC destino `ff:ff:ff:ff:ff:ff`, porta UDP 68→67.\n- **DHCPREQUEST é BROADCAST** (não unicast) → informa a todos os servidores qual oferta foi aceita.\n- **Campo OP:** Indica se a mensagem é requisição (1) ou resposta (2).\n\n> [!tip] Armadilha de Mensagens (VUNESP, FCC, FGV)\n> Bancas afirmam que o **servidor** envia o DHCPREQUEST. **ERRADO.** REQUEST é **sempre do CLIENTE**. O servidor envia apenas OFFER e ACK. Outra pegadinha: DHCPREQUEST é enviado em **broadcast** (não unicast). A VUNESP já cobrou: \"DHCPREQUEST serve para o cliente confirmar a oferta de um servidor específico\" → **CERTO**.\n\n### Exemplo Resolvido\n\n**Cenário (FCC 2025):** Após receber uma oferta de IP (DHCPOFFER), qual mensagem o cliente envia?\n\n**Resolução:**\n1. Cliente recebeu DHCPOFFER do servidor.\n2. Para aceitar → envia **DHCPREQUEST** em **broadcast**.\n3. O broadcast informa a outros servidores DHCP que a oferta foi aceita.\n4. Servidor que ofertou responde com **DHCPACK** → processo finalizado.\n\n**Cenário 2 (FUNDATEC 2026):** Preencher lacunas: \"O host envia ___ por difusão. O servidor responde com ___, contendo o IP e o tempo de ___.\"\n\n**Resolução:** DISCOVER → OFFER → concessão (lease). Além do IP, fornece máscara, gateway e **DNS**.\n\n\n<div class=\"quiz-slot\" data-quiz-idx=\"1\"><\/div>\n\n\n[1](https://www.tecconcursos.com.br/questoes/3983321) | [2](https://www.tecconcursos.com.br/questoes/3257328) | [3](https://www.tecconcursos.com.br/questoes/2812672)\n\n---\n\n## Tipos de Alocação e Concessão (Leasing)\n\nO DHCP possui **3 métodos** de alocação: **Dinâmica** (IP temporário com lease), **Automática** (IP permanente sem expiração) e **Manual/Reserva** (IP fixado por MAC). O **leasing** é a técnica que resolve o problema de perda eventual de endereço IP atribuído a um host, exigindo renovação periódica.\n\n\n<div class=\"mermaid-slot\" data-mermaid-idx=\"2\"><\/div>\n\n\n### Pontos-Chave\n\n- **Dinâmica:** IP emprestado por tempo determinado (lease). **Mais comum.** Exige renovação antes de expirar.\n- **Automática:** IP atribuído permanentemente, sem expiração. Permite reutilização se o cliente liberar.\n- **Manual (Reserva):** Administrador vincula IP a um MAC específico. DHCP apenas transmite.\n- **Lease Time:** **Totalmente configurável** pelo administrador. NÃO é fixo.\n- **Técnica de leasing :** Resolve o problema de **perda eventual de endereço IP** atribuído a um host.\n- **Renovação:** Se negada ou não solicitada → host perde o IP.\n- **Coexistência:** Dispositivos com IP dinâmico, estático e misto podem coexistir na mesma rede (FUNCERN).\n\n> [!important] Pegadinha de Lease (FGV, CEBRASPE)\n> O tempo de concessão **NÃO é fixo** em 30 minutos nem em 12 horas. É **totalmente configurável**. A FGV (2024) cobrou: \"A duração da concessão é fixada pelo protocolo em 30 minutos\" → **ERRADO**. O CEBRASPE (2024) cobrou: \"garante por período máximo de 12 horas\" → **ERRADO**.\n\n### Exemplo Resolvido\n\n**Cenário (CONSULPAM 2025):** No `dhcpd.conf`: `default-lease-time 600;` e `max-lease-time 7200;`. Qual o tempo máximo em minutos?\n\n**Resolução:**\n1. `max-lease-time` = 7200 **segundos**.\n2. Conversão: 7200 ÷ 60 = **120 minutos**.\n3. `default-lease-time` (600s = 10 min) → tempo padrão se o cliente não solicitar outro.\n\n**Cenário 2 (FGV 2024):** \"Na alocação manual, o endereço IP é atribuído pelo administrador e o DHCP é usado simplesmente para transmiti-lo ao cliente.\" → **CERTO.**\n\n\n<div class=\"quiz-slot\" data-quiz-idx=\"2\"><\/div>\n\n\n[1](https://www.tecconcursos.com.br/questoes/3580437) | [2](https://www.tecconcursos.com.br/questoes/2787927) | [3](https://www.tecconcursos.com.br/questoes/3172105)\n\n---\n\n## Escopos, Reservas e Configuração\n\nO **escopo** é o intervalo consecutivo completo de IPs possíveis em uma rede/sub-rede. O **pool** são os IPs disponíveis após as exclusões. **Reservas** fixam IP via MAC. A configuração no Linux é via `/etc/dhcp/dhcpd.conf` e no Windows via Console DHCP, Netsh ou PowerShell.\n\n\n<div class=\"mermaid-slot\" data-mermaid-idx=\"3\"><\/div>\n\n\n### Pontos-Chave\n\n- **Escopo:** Intervalo consecutivo **completo** dos endereços IP possíveis para uma rede.\n- **Exclusões:** IPs dentro do escopo que NÃO serão distribuídos (servidores, roteadores, gateway).\n- **Pool :** Conjunto de endereços disponíveis para atribuição → o que sobra após exclusões.\n- **Reserva:** IP fixo atrelado a um MAC (dentro do escopo, fora do pool dinâmico).\n- **Linux:** Arquivo principal → `/etc/dhcp/dhcpd.conf` (serviço ISC DHCP).\n- **Windows Server:** Console DHCP (GUI), `Netsh dhcp` (CLI), PowerShell (`Add-DhcpServerInDC`, `Get-DhcpServerInDC`).\n- **Opções DHCP :** Código **3** = Roteador/Gateway | Código **6** = DNS | Código **7** = Servidor de Log.\n- **Ordem de precedência :** Cliente reservado > Escopo > Servidor > Classe.\n- **Configuração essencial :** Definir escopo que **não conflite** com IPs estáticos.\n\n> [!warning] Configuração Crítica (FCC, QUADRIX, FUNCERN)\n> É **essencial** excluir do escopo os IPs estáticos (gateway, servidores). Se não excluir → DHCP distribui IP do gateway → **conflito de IP**. Dois servidores DHCP no mesmo escopo **sem Failover** causam conflitos graves e podem **interromper a comunicação de toda a empresa** (FUNCERN 2025). O DHCP **NÃO faz balanceamento automático** (QUADRIX 2026).\n\n### Exemplo Resolvido\n\n**Cenário (VUNESP 2025):** Servidor DHCP distribui de `192.168.1.100` a `192.168.1.150` em rede `192.168.1.0/24`. Qual IP fixo seguro?\n\n**Resolução:**\n1. Faixa de distribuição (pool): `.100` a `.150`.\n2. `192.168.1.10` → **fora** da faixa → **seguro** para uso estático. ✓\n3. `.100` e `.150` → dentro da faixa → risco de conflito.\n4. `192.168.2.1` → rede diferente, não se comunica na mesma sub-rede.\n\n**Cenário 2 (CONSULPAM 2025):** No `dhcpd.conf`, `range 192.168.1.1 192.168.1.254` com `option routers 192.168.1.254`. Um dispositivo pode receber qualquer IP da rede, **exceto** o do roteador e DNS? → **NÃO.** A alternativa correta é que pode receber **qualquer IP válido** da rede (o range define o pool, as options apenas informam parâmetros).\n\n\n<div class=\"quiz-slot\" data-quiz-idx=\"3\"><\/div>\n\n\n[1](https://www.tecconcursos.com.br/questoes/3331683) | [2](https://www.tecconcursos.com.br/questoes/3952722) | [3](https://www.tecconcursos.com.br/questoes/3377951)\n\n---\n\n## DHCP Relay e Sub-redes\n\nMensagens DHCP são **broadcast** e roteadores **bloqueiam** broadcasts (limite de domínio de broadcast). Para clientes em sub-redes diferentes do servidor, usa-se o **DHCP Relay Agent** (IP Helper Address) no roteador. Ele intercepta o broadcast e encaminha como **unicast** para o servidor DHCP.\n\n\n<div class=\"mermaid-slot\" data-mermaid-idx=\"4\"><\/div>\n\n\n### Pontos-Chave\n\n- **Problema:** Broadcast **não atravessa** roteadores.\n- **Solução:** DHCP Relay Agent (também chamado **IP Helper Address**).\n- **Função:** Interceptar broadcast do cliente → encaminhar como **unicast** ao servidor DHCP.\n- **Localização:** Configurado no **roteador** (ou switch L3) entre as sub-redes.\n- **Vantagem:** Centraliza **um único** servidor DHCP para múltiplas VLANs/sub-redes.\n- **Windows Server (CEBRASPE 2025):** Agente de retransmissão DHCP funciona como intermediário entre cliente e servidor em sub-redes diferentes.\n- **Sem Relay:** Cliente envia DISCOVER → servidor em outra sub-rede **nunca recebe** → sem DHCPOFFER.\n\n> [!tip] Pegadinha de Sub-rede (FCC, QUADRIX)\n> Se a questão descreve clientes enviando DHCPDISCOVER corretamente, mas o servidor **não responde** (sem DHCPOFFER), e estão em **redes diferentes** → a resposta é **SEMPRE**: configurar **DHCP Relay / IP Helper** no roteador. Não é firewall, não é pool esgotado, não é serviço inativo (FCC MPE SE 2026, QUADRIX 2026).\n\n### Exemplo Resolvido\n\n**Cenário (FCC 2026):** Clientes em sub-redes diferentes não recebem IP. Servidor DHCP ativo na sub-rede principal. DHCPDISCOVER enviado corretamente, mas sem DHCPOFFER.\n\n**Resolução:**\n1. DHCPDISCOVER é broadcast → **não cruza roteador**.\n2. Servidor em outra sub-rede **nunca recebe** o DISCOVER.\n3. **Solução:** Configurar roteador como **DHCP Relay Agent**.\n4. Apontar o Relay para o IP do servidor DHCP.\n5. Relay converte broadcast → unicast → encaminha ao servidor.\n\n**Cenário 2 (FCC MPE PI 2025):** Rede `192.168.10.0/24` dividida em 4 sub-redes /26. Servidor na 1ª sub-rede, hosts na 3ª. Função e intervalo?\n\n**Resolução:** 3ª sub-rede /26 = `192.168.10.128/26`. IPs válidos: `.129` a `.190`. Função: **DHCP RELAY**.\n\n\n<div class=\"quiz-slot\" data-quiz-idx=\"4\"><\/div>\n\n\n[1](https://www.tecconcursos.com.br/questoes/3810967) | [2](https://www.tecconcursos.com.br/questoes/3952725) | [3](https://www.tecconcursos.com.br/questoes/3555059)\n\n---\n\n## DHCPv6 e Segurança\n\nO IPv6 reduz a dependência do DHCP usando **SLAAC** (autoconfiguração sem estado via Router Advertisement). Quando se usa DHCPv6, as mensagens mudam: **S**olicit, **A**dvertise, **R**equest, **R**eply (**SARR**). Na segurança, o principal ataque é o **DHCP Spoofing** (servidor falso), combatido com **DHCP Snooping** nos switches.\n\n\n<div class=\"mermaid-slot\" data-mermaid-idx=\"5\"><\/div>\n\n\n### Pontos-Chave\n\n- **SLAAC (CEBRASPE 2025):** Stateless Address Autoconfiguration. Host cria IP sozinho a partir do prefixo do roteador (RA). **Reduz dependência do DHCP.**\n- **DHCPv6 Stateful:** Servidor controla tudo (IP + parâmetros). Similar ao DHCPv4.\n- **DHCPv6 Stateless:** Servidor fornece apenas parâmetros extras (DNS, domínio). IP via SLAAC.\n- **Mensagens DHCPv6:** SOLICIT, ADVERTISE, REQUEST, REPLY (**SARR** ≠ DORA do v4).\n- **DUID (FCC 2024):** Identificador único do DHCPv6 (similar ao Client-ID). **DUID-LL** = baseado no endereço da camada de **link** (MAC).\n- **DHCPv6 Stateful (FCC TRF4 2025):** IPv4 via DHCPDISCOVER, IPv6 via DHCPSOLICIT após receber RA.\n- **DHCP Spoofing (FUNDATEC 2025):** Ataque – invasor configura servidor DHCP falso (gateway malicioso).\n- **DHCP Snooping:** **Defesa** – switch filtra portas, bloqueando servidores DHCP não autorizados.\n- **DHCP Starvation:** Ataque – esgota o pool com múltiplos DISCOVER com MACs falsos.\n- **Rogue DHCP (COPSUEL 2024):** Dispositivo não autorizado fornecendo IPs errados → identificar e remover.\n\n> [!warning] Diferença v4 x v6 (FCPC, FCC, FGV)\n> No DHCPv4: **DORA** (Discover, Offer, Request, Ack). No DHCPv6: **SARR** (Solicit, Advertise, Request, Reply). Bancas **misturam** as nomenclaturas. No IPv6, o host **pode obter IP sem DHCP** via SLAAC – isso **não existe** no IPv4. A FCPC (2026) cobrou: \"DHCPRELEASE e RENEW\" como mensagens de v4 e v6 respectivamente → **CERTO** (RENEW é mensagem DHCPv6).\n\n### Exemplo Resolvido\n\n**Cenário (CEBRASPE 2025):** \"O IPv6 pode reduzir a dependência do DHCP, substituindo-o pela configuração automática sem estado (SLAAC).\" → **CERTO.**\n\n**Resolução:**\n1. Roteador envia **Router Advertisement (RA)** com prefixo da rede.\n2. Host usa **SLAAC** para montar seu próprio IPv6.\n3. Combina prefixo + identificador da interface (derivado do MAC).\n4. **Não há servidor DHCP envolvido** → stateless.\n\n**Cenário 2 (FUNDATEC 2025):** Invasor se passa por servidor DHCP legítimo e responde às solicitações. Qual ataque?\n\n**Resolução:** **DHCP Spoofing.** O invasor fornece gateway falso ou DNS malicioso. Defesa: DHCP Snooping no switch.\n\n\n<div class=\"quiz-slot\" data-quiz-idx=\"5\"><\/div>\n\n\n[1](https://www.tecconcursos.com.br/questoes/3345873) | [2](https://www.tecconcursos.com.br/questoes/3868670) | [3](https://www.tecconcursos.com.br/questoes/3171302)\n\n---\n\n## Gerenciamento DHCP – Windows e Linux\n\nA administração do DHCP no Windows pode ser feita via **Console DHCP** (GUI), **Netsh** (CLI) ou **PowerShell** (cmdlets). No Linux, a configuração central está no `/etc/dhcp/dhcpd.conf` e o cliente usa `dhclient`. O Netsh permite gerenciar local ou remotamente.\n\n\n<div class=\"mermaid-slot\" data-mermaid-idx=\"6\"><\/div>\n\n\n### Pontos-Chave\n\n- **Netsh:** Ferramenta CLI para exibir/modificar configuração de rede (local ou **remoto**).\n- **Console DHCP:** Interface gráfica → criar escopos, reservas, opções, exclusões.\n- **PowerShell:** `Get-DhcpServerInDC` (verifica autorização no AD) | `Add-DhcpServerInDC` (autoriza).\n- **Linux servidor:** Serviço ISC DHCP → `/etc/dhcp/dhcpd.conf`.\n- **Linux cliente:** `sudo dhclient eno1` → inicia processo DORA na interface.\n- **Exclusões (Windows):** IPV4 → Escopo → **Pool de Endereços** (CETAP 2024).\n- **Ordem de precedência (CEBRASPE):** Cliente reservado > Escopo > Servidor > Classe.\n- **Pool esgotado (CEBRASPE 2024):** Servidor ainda renova leases existentes, mas novos hosts **NÃO** conseguem IP de outras sub-redes automaticamente.\n- **Linux NÃO usa Squid para DHCP** (FGV/INPE 2024) → Squid é proxy. DHCP no Linux = ISC DHCP (dhcpd).\n\n> [!note] Netsh vs PowerShell vs Linux\n> **Netsh** = CLI clássica (cmd). **PowerShell** = moderna com cmdlets. **Linux** = edição direta do `dhcpd.conf` + comando `dhclient`. Em provas, saiba que o Netsh gerencia DHCP **local e remotamente**. No Linux, o serviço DHCP **não** é o Squid (pegadinha FGV/INPE).\n\n### Exemplo Resolvido\n\n**Cenário (SELECON 2025):** Administrador precisa verificar se o servidor DHCP recém-instalado está autorizado no Active Directory via PowerShell.\n\n**Resolução:**\n1. Abrir PowerShell como administrador.\n2. Executar: `Get-DhcpServerInDC`\n3. Lista todos os servidores DHCP **autorizados** no AD.\n4. Se não aparecer → usar `Add-DhcpServerInDC` para autorizar.\n\n**Cenário 2 (UFRJ 2023):** Técnico precisa configurar IP via DHCP na interface `eno1` no Linux.\n\n**Resolução:** Comando correto: `sudo dhclient eno1`\n\n\n<div class=\"quiz-slot\" data-quiz-idx=\"6\"><\/div>\n\n\n[1](https://www.tecconcursos.com.br/questoes/3467217) | [2](https://www.tecconcursos.com.br/questoes/2992375) | [3](https://www.tecconcursos.com.br/questoes/3102912)\n\n---\n\n## Referências\n\n", "mermaids": ["graph LR\n    A([Cliente liga na rede]) -->|Sem IP| B[Envia broadcast UDP porta 67]\n    B --> C{{Servidor DHCP}}\n    C -->|IP + Máscara + Gateway + DNS| D[(Cliente configurado)]\n    D --> E>Conectado à Rede]\n\n    classDef cliente fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1\n    classDef servidor fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#bf360c\n    classDef rede fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20\n    class A,B cliente\n    class C servidor\n    class D,E rede", "sequenceDiagram\n    participant C as 🖥️ Cliente\n    participant S as 🗄️ Servidor DHCP\n\n    C->>S: 1. DHCPDISCOVER (Broadcast)\n    Note over C,S: O cliente \"grita\" na rede pois não sabe onde o servidor está\n    \n    S-->>C: 2. DHCPOFFER (Unicast)\n    Note over S,C: O servidor oferece um IP e o reserva temporariamente\n    \n    C->>S: 3. DHCPREQUEST (Broadcast)\n    Note over C,S: O cliente aceita a oferta e avisa aos outros servidores\n    \n    S-->>C: 4. DHCPACK (Unicast)\n    Note over S,C: Sucesso! IP e parâmetros de rede atribuídos.", "graph TD\n    A{{Alocação DHCP}} --> B[Dinâmica]\n    A --> C[Automática]\n    A --> D[Manual / Reserva]\n\n    B --> B1([IP temporário com lease])\n    B1 --> B2>Expira e retorna ao pool]\n\n    C --> C1([IP permanente sem expiração])\n\n    D --> D1([IP fixo atrelado ao MAC])\n\n    classDef tipo fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px,color:#4a148c\n    classDef dinamica fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#bf360c\n    classDef permanente fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20\n    classDef manual fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1\n    class A tipo\n    class B,B1,B2 dinamica\n    class C,C1 permanente\n    class D,D1 manual", "graph LR\n    A([1 - Definir Escopo]) -- \"Faixa completa de IPs\" --> B[2 - Máscara / Gateway / DNS]\n    B --> C{{3 - Excluir IPs Estáticos}}\n    C -- \"Servidores, Roteadores\" --> D[(4 - Pool DHCP Disponível)]\n    D --> E([5 - Reservar IPs por MAC])\n\n    classDef config fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1\n    classDef alerta fill:#ffebee,stroke:#c62828,stroke-width:2px,color:#b71c1c\n    classDef pool fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20\n    class A,B config\n    class C alerta\n    class D,E pool", "graph LR\n    A([Cliente Sub-rede B]) -- \"1 - DHCPDISCOVER Broadcast\" --> B{{Roteador com Relay Agent}}\n    B -- \"2 - Unicast UDP porta 67\" --> C{{Servidor DHCP Sub-rede A}}\n    C -- \"3 - DHCPOFFER Unicast\" --> B\n    B -- \"4 - Encaminha ao cliente\" --> A\n\n    classDef cliente fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1\n    classDef relay fill:#fff3e0,stroke:#e65100,stroke-width:3px,color:#bf360c\n    classDef servidor fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20\n    class A cliente\n    class B relay\n    class C servidor", "graph TD\n    A{{Host IPv6}} -->|Sem DHCP| B([SLAAC - Autoconfiguração via RA])\n    A -->|Com DHCPv6 Stateful| C[SOLICIT]\n    C --> D[ADVERTISE]\n    D --> E[REQUEST]\n    E --> F>REPLY - IP Atribuído]\n\n    classDef host fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1\n    classDef slaac fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px,color:#4a148c\n    classDef dhcpv6 fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#bf360c\n    classDef sucesso fill:#e8f5e9,stroke:#2e7d32,stroke-width:3px,color:#1b5e20\n    class A host\n    class B slaac\n    class C,D,E dhcpv6\n    class F sucesso", "graph TD\n    A{{🖥️ Gerenciamento DHCP}} --> B[🪟 Windows Server]\n    A --> C[🐧 Linux]\n\n    B --> B1([🖱️ Console DHCP - GUI])\n    B --> B2[⌨️ Netsh dhcp - CLI]\n    B --> B3([⚡ PowerShell Cmdlets])\n\n    C --> C1[\"📁 /etc/dhcp/dhcpd.conf\"]\n    C --> C2[\"🔧 sudo dhclient eno1\"]\n\n    classDef geral fill:#f3e5f5,stroke:#6a1b9a,stroke-width:3px,color:#4a148c\n    classDef windows fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1\n    classDef linux fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#bf360c\n    classDef gui fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20\n    classDef cli fill:#fce4ec,stroke:#c2185b,stroke-width:2px,color:#880e4f\n    \n    class A geral\n    class B windows\n    class C linux\n    class B1 gui\n    class B2,B3 cli\n    class C1,C2 linux"], "quizzes": [[{"id": 1, "question": "Qual protocolo é responsável por atribuir endereços IP automaticamente em uma rede?", "type": "choice", "options": ["a) DNS", "b) DHCP", "c) FTP", "d) HTTP"], "answer": "b", "comment": "O DHCP (Dynamic Host Configuration Protocol) tem como função primária a atribuição dinâmica de IPs e parâmetros de rede."}, {"id": 2, "question": "O protocolo DHCP opera na camada de enlace do modelo OSI e utiliza TCP como protocolo de transporte.", "type": "truefalse", "answer": false, "comment": "O DHCP opera na camada de APLICAÇÃO e utiliza UDP (não TCP) na camada de Transporte, portas 67 e 68."}, {"id": 3, "question": "Ao executar ipconfig, o IP exibido foi 169.254.10.5 sem gateway. Qual a causa provável?", "type": "choice", "options": ["a) IP estático válido configurado", "b) Recebeu IP do DHCP com sucesso", "c) Falha ao obter IP do DHCP, usando APIPA", "d) Cabo de rede desconectado"], "answer": "c", "comment": "A faixa 169.254.x.x é do APIPA, ativada automaticamente quando o cliente não consegue comunicação com o servidor DHCP."}], [{"id": 1, "question": "Qual mensagem um cliente DHCP envia para localizar servidores disponíveis na rede?", "type": "choice", "options": ["a) DHCPOFFER", "b) DHCPACK", "c) DHCPDISCOVER", "d) DHCPREQUEST"], "answer": "c", "comment": "O DHCPDISCOVER é a primeira mensagem do DORA, enviada em broadcast pelo cliente (IP 0.0.0.0 → 255.255.255.255)."}, {"id": 2, "question": "A mensagem DHCPACK é enviada pelo cliente para o servidor solicitando o IP ofertado.", "type": "truefalse", "answer": false, "comment": "O DHCPACK é enviado pelo SERVIDOR para o cliente, confirmando a concessão. Quem solicita é o cliente via DHCPREQUEST."}, {"id": 3, "question": "Qual mensagem o cliente envia para indicar que o endereço IP oferecido já está em uso na rede?", "type": "choice", "options": ["a) DHCPRELEASE", "b) DHCPNAK", "c) DHCPDECLINE", "d) DHCPREQUEST"], "answer": "c", "comment": "DHCPDECLINE: cliente avisa que o IP oferecido já está em uso. DHCPRELEASE: cliente libera seu próprio IP. DHCPNAK: servidor nega."}], [{"id": 1, "question": "Qual tipo de alocação DHCP vincula um endereço IP a um endereço MAC específico?", "type": "choice", "options": ["a) Dinâmica", "b) Automática", "c) Manual / Reserva", "d) Temporária"], "answer": "c", "comment": "A alocação manual (reserva) amarra um IP a um MAC, garantindo que o dispositivo sempre receba o mesmo IP."}, {"id": 2, "question": "O tempo de concessão (lease) do DHCP é fixado em 30 minutos pelo protocolo e não pode ser alterado.", "type": "truefalse", "answer": false, "comment": "O tempo de lease é TOTALMENTE CONFIGURÁVEL pelo administrador. Não existe valor fixo imposto pelo protocolo (FGV 2024, CEBRASPE 2024)."}, {"id": 3, "question": "A técnica de leasing em servidores DHCP resolve qual problema?", "type": "choice", "options": ["a) Bloqueio de espera por conexão de entrada", "b) Eventual perda de endereço IP atribuído a um host", "c) Hosts que parecem pertencer a outra rede", "d) Movimentação de tráfego entre hosts"], "answer": "b", "comment": "Segundo a FGV (DATAPREV 2024), o leasing resolve o problema de eventual perda de endereço IP atribuído a um host."}], [{"id": 1, "question": "Em servidores Linux (Debian/Ubuntu), qual é o arquivo de configuração principal do serviço DHCP?", "type": "choice", "options": ["a) /etc/dhcp/dhcpd.conf", "b) /etc/network/interfaces", "c) /etc/resolv.conf", "d) /etc/dhcpd/config"], "answer": "a", "comment": "O arquivo padrão para configuração do servidor DHCP no Linux é o /etc/dhcp/dhcpd.conf (serviço ISC DHCP)."}, {"id": 2, "question": "A presença de dois servidores DHCP ativos no mesmo escopo é recomendada pois o protocolo faz balanceamento de carga automático.", "type": "truefalse", "answer": false, "comment": "O DHCP NÃO faz balanceamento automático. Dois servidores no mesmo escopo sem Failover causam conflitos graves (QUADRIX 2026, FUNCERN 2025)."}, {"id": 3, "question": "Quais são os códigos de opção DHCP para servidor DNS e servidor de log, respectivamente?", "type": "choice", "options": ["a) 4 e 6", "b) 6 e 7", "c) 7 e 5", "d) 8 e 9"], "answer": "b", "comment": "Opção 6 = DNS, Opção 7 = Servidor de Log. Opção 3 = Roteador/Gateway (FCC TRT15 2025)."}], [{"id": 1, "question": "Qual a função de um DHCP Relay Agent em uma rede segmentada?", "type": "choice", "options": ["a) Traduzir nomes de domínio em IPs", "b) Encaminhar mensagens broadcast DHCP entre sub-redes", "c) Atribuir IPs estáticos aos roteadores", "d) Criar VLANs adicionais"], "answer": "b", "comment": "O Relay Agent intercepta o broadcast DHCP e o encaminha como unicast para um servidor em outra sub-rede."}, {"id": 2, "question": "Mensagens de broadcast DHCP atravessam roteadores naturalmente sem necessidade de configuração extra.", "type": "truefalse", "answer": false, "comment": "Broadcasts são BLOQUEADOS por roteadores. É necessário configurar o DHCP Relay Agent (IP Helper Address) para permitir comunicação entre sub-redes."}, {"id": 3, "question": "Clientes em outra sub-rede enviam DHCPDISCOVER corretamente, mas não recebem DHCPOFFER. Qual a causa provável?", "type": "choice", "options": ["a) Firewall bloqueia porta 80", "b) Falta do DHCP Relay Agent no roteador", "c) Pool de IPs esgotado no cliente", "d) Cliente não tem endereço MAC"], "answer": "b", "comment": "O broadcast não cruza o roteador. Sem Relay Agent, o servidor na outra sub-rede nunca recebe o DISCOVER (FCC 2026, QUADRIX 2026)."}], [{"id": 1, "question": "Qual mecanismo do IPv6 permite que um host crie seu próprio endereço IP sem um servidor DHCP?", "type": "choice", "options": ["a) DHCPv6 Stateful", "b) SLAAC", "c) DHCP Relay", "d) NATv6"], "answer": "b", "comment": "O SLAAC (Stateless Address Autoconfiguration) permite autoconfiguração baseada no Router Advertisement (RA) do roteador."}, {"id": 2, "question": "As mensagens DHCPDISCOVER e DHCPOFFER são utilizadas tanto no DHCPv4 quanto no DHCPv6.", "type": "truefalse", "answer": false, "comment": "No DHCPv6, as mensagens são SOLICIT, ADVERTISE, REQUEST e REPLY (SARR). DISCOVER e OFFER são exclusivos do v4."}, {"id": 3, "question": "O DUID-LL no DHCPv6 refere-se ao endereço de qual camada?", "type": "choice", "options": ["a) Camada de rede", "b) Camada de apresentação", "c) Camada de link", "d) Camada física"], "answer": "c", "comment": "DUID-LL (Link-Layer) é baseado no endereço da camada de link (endereço MAC), conforme RFC 8415 (FCC TRT7 2024)."}], [{"id": 1, "question": "Qual ferramenta de linha de comando do Windows permite gerenciar remotamente a configuração de um servidor DHCP?", "type": "choice", "options": ["a) ipconfig", "b) Netsh", "c) ping", "d) tracert"], "answer": "b", "comment": "O Netsh é a ferramenta CLI que permite exibir e modificar configurações de rede, incluindo DHCP, local ou remotamente."}, {"id": 2, "question": "No Linux, o serviço Squid é o mais usado para configuração de servidor DHCP.", "type": "truefalse", "answer": false, "comment": "Squid é servidor PROXY. O serviço DHCP no Linux é o ISC DHCP (dhcpd), configurado via /etc/dhcp/dhcpd.conf (FGV/INPE 2024)."}, {"id": 3, "question": "No Windows Server, onde são configuradas as exclusões de IPs que não devem ser distribuídos pelo DHCP?", "type": "choice", "options": ["a) IPV4 → Opções do Servidor", "b) IPV4 → Escopo → Pool de Endereços", "c) IPV4 → Escopo → Concessões Ativas", "d) IPV4 → Escopo → Reservas"], "answer": "b", "comment": "As exclusões são configuradas dentro do Pool de Endereços do Escopo (CETAP 2024)."}]]}</script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script>
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const next = isDark ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    });
+
+    const payload = JSON.parse(document.getElementById("note-payload").textContent);
+    const contentEl = document.getElementById("content");
+
+    marked.setOptions({ gfm: true, breaks: false });
+    contentEl.innerHTML = marked.parse(payload.markdown);
+
+    // Envolve tabelas para rolagem horizontal no celular
+    contentEl.querySelectorAll("table").forEach((tbl) => {
+      const wrap = document.createElement("div");
+      wrap.className = "table-wrap";
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+    });
+
+    // Converte blockquotes [!tipo] em Callouts do Obsidian
+    const calloutIcons = {
+      warning: "⚠️", caution: "⚠️", attention: "⚠️",
+      tip: "💡", hint: "💡",
+      note: "📝", info: "ℹ️",
+      danger: "🚨", error: "❌", bug: "🐛",
+      example: "📌", question: "❓", success: "✅"
+    };
+    contentEl.querySelectorAll("blockquote").forEach((bq) => {
+      const firstP = bq.querySelector("p");
+      if (!firstP) return;
+      const m = firstP.innerHTML.match(/^\[!([a-zA-Z0-9_-]+)\]\s*([^\n<]*)(?:<br\s*\/?>|\n)?([\s\S]*)$/i);
+      if (!m) return;
+      const type = m[1].toLowerCase();
+      const customTitle = (m[2] || "").trim() || type.toUpperCase();
+      const rest = (m[3] || "").trim();
+
+      const box = document.createElement("div");
+      box.className = `callout callout-${type}`;
+
+      const titleDiv = document.createElement("div");
+      titleDiv.className = "callout-title";
+      titleDiv.textContent = `${calloutIcons[type] || "📌"} ${customTitle}`;
+      box.appendChild(titleDiv);
+
+      const bodyDiv = document.createElement("div");
+      bodyDiv.className = "callout-body";
+      if (rest) {
+        firstP.innerHTML = rest;
+      } else {
+        firstP.remove();
+      }
+      while (bq.firstChild) bodyDiv.appendChild(bq.firstChild);
+      box.appendChild(bodyDiv);
+      bq.replaceWith(box);
+    });
+
+    // Injeta blocos Mermaid
+    contentEl.querySelectorAll(".mermaid-slot").forEach((slot) => {
+      const idx = Number(slot.dataset.mermaidIdx);
+      const code = payload.mermaids[idx];
+      if (!code) return;
+      const wrap = document.createElement("div");
+      wrap.className = "mermaid-wrap";
+      const pre = document.createElement("pre");
+      pre.className = "mermaid";
+      pre.textContent = code;
+      wrap.appendChild(pre);
+      slot.replaceWith(wrap);
+    });
+
+    mermaid.initialize({ startOnLoad: false, theme: "default", securityLevel: "loose" });
+    mermaid.run({ querySelector: ".mermaid" });
+
+    // Renderiza Quizzes interativos
+    contentEl.querySelectorAll(".quiz-slot").forEach((slot) => {
+      const idx = Number(slot.dataset.quizIdx);
+      const questions = payload.quizzes[idx];
+      if (!Array.isArray(questions) || !questions.length) return;
+
+      const box = document.createElement("section");
+      box.className = "quiz-box";
+      let hits = 0;
+      let answered = 0;
+
+      const header = document.createElement("div");
+      header.className = "quiz-header";
+      header.innerHTML = `<span>🎯 Quiz de Fixação</span><span class="quiz-score">0 / ${questions.length}</span>`;
+      box.appendChild(header);
+      const scoreEl = header.querySelector(".quiz-score");
+
+      questions.forEach((q, qIdx) => {
+        const qDiv = document.createElement("div");
+        qDiv.className = "quiz-q";
+
+        const qText = document.createElement("div");
+        qText.className = "quiz-q-text";
+        qText.textContent = `${qIdx + 1}. ${q.question}`;
+        qDiv.appendChild(qText);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "quiz-options";
+
+        const commentDiv = document.createElement("div");
+        commentDiv.className = "quiz-comment";
+        if (q.comment) commentDiv.textContent = "💡 " + q.comment;
+
+        let done = false;
+        const choices = q.type === "truefalse"
+          ? [{ label: "Certo (Verdadeiro)", val: true }, { label: "Errado (Falso)", val: false }]
+          : (q.options || []).map((opt) => {
+              const letter = opt.trim().charAt(0).toLowerCase();
+              return { label: opt, val: letter };
+            });
+
+        choices.forEach((ch) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-opt";
+          btn.textContent = ch.label;
+          btn.addEventListener("click", () => {
+            if (done) return;
+            done = true;
+            answered++;
+            const isCorrect = ch.val === q.answer;
+            if (isCorrect) hits++;
+            btn.classList.add(isCorrect ? "correct" : "wrong");
+            if (!isCorrect) {
+              Array.from(optsDiv.children).forEach((other, i) => {
+                if (choices[i].val === q.answer) other.classList.add("correct");
+              });
+            }
+            scoreEl.textContent = `${hits} / ${questions.length}`;
+            if (q.comment) commentDiv.classList.add("show");
+          });
+          optsDiv.appendChild(btn);
+        });
+
+        qDiv.appendChild(optsDiv);
+        if (q.comment) qDiv.appendChild(commentDiv);
+        box.appendChild(qDiv);
+      });
+
+      slot.replaceWith(box);
+    });
+  </script>
+</body>
+</html>

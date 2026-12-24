@@ -1,15 +1,5 @@
 {
-  "concluidas": {
-    "TI - Banco de Dados/06 - SGBDs Relacionais/PostgreSQL.md": "2026-12-23",
-    "Raciocínio Lógico/Lógica de Argumentação/Argumentos - Métodos Decorrentes da Tabela Verdade.md": "2026-12-24"
-  },
-  "marcadores": {
-    "Raciocínio Lógico/Lógica de Argumentação/Argumentos - Métodos Decorrentes da Tabela Verdade.md": {
-      "idx": 52,
-      "label": "As 3 Ferramentas para Desfiar Questões de Múltiplas Premissas",
-      "pct": 80,
-      "ts": 1798111419998
-    }
-  },
+  "concluidas": {},
+  "marcadores": {},
   "atualizado_em": "2026-12-24T11:25:40.211Z"
 }

@@ -1,6 +1,7 @@
 {
   "concluidas": {
-    "TI - Banco de Dados/06 - SGBDs Relacionais/PostgreSQL.md": "2026-12-23"
+    "TI - Banco de Dados/06 - SGBDs Relacionais/PostgreSQL.md": "2026-12-23",
+    "Raciocínio Lógico/Lógica de Argumentação/Argumentos - Métodos Decorrentes da Tabela Verdade.md": "2026-12-24"
   },
   "marcadores": {
     "Raciocínio Lógico/Lógica de Argumentação/Argumentos - Métodos Decorrentes da Tabela Verdade.md": {
@@ -10,5 +11,5 @@
       "ts": 1798111419998
     }
   },
-  "atualizado_em": "2026-12-24T11:23:40.544Z"
+  "atualizado_em": "2026-12-24T11:25:40.211Z"
 }

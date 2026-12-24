@@ -497,7 +497,7 @@ body {
 <body>
   <div class="read-progress" id="readProgress"></div>
   <header class="topbar">
-    <a href="index.html">← Fila</a>
+    <a href="index.html">← Início</a>
     <div class="topbar-actions">
       <button class="icon-btn" id="topDoneBtn" type="button">✅ Estudei</button>
       <button class="icon-btn" id="syncCfgBtn" type="button">⚙️ Sync</button>
@@ -506,6 +506,11 @@ body {
   </header>
 
   <main class="container">
+    <div class="resume-banner" id="doneNextBanner" style="border-color: var(--ok-border); background: var(--ok-bg);">
+      <div class="resume-text" id="doneNextText" style="color: var(--ok-text);">✅ <b>Conteúdo marcado como estudado!</b></div>
+      <a href="index.html" class="resume-go" style="background: #10b981; color: #fff; text-decoration: none;">Próximo conteúdo ➡️</a>
+    </div>
+
     <div class="resume-banner" id="resumeBanner">
       <div class="resume-text" id="resumeText">🔖 Marcador salvo</div>
       <button type="button" class="resume-go" id="resumeGoBtn">Continuar ↩️</button>
@@ -519,9 +524,12 @@ body {
     <section class="finish-card" id="finishCard">
       <div class="finish-title" id="finishTitle">Terminou de estudar esta nota?</div>
       <div class="finish-sub" id="finishSub">
-        Marque abaixo para que na próxima verificação das 09:00 o Obsidian registre a data de hoje e traga a próxima matéria da fila.
+        Ao marcar como estudada, ela fica registrada em <b>Concluídos hoje</b> e o próximo conteúdo do dia é liberado imediatamente na tela principal.
       </div>
-      <button type="button" class="finish-btn" id="bottomDoneBtn">✅ Marcar nota como estudada</button>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+        <a href="index.html" class="finish-btn" id="nextContentLink" style="display:none;text-decoration:none;">➡️ Ver próximo conteúdo na tela principal</a>
+        <button type="button" class="finish-btn" id="bottomDoneBtn">✅ Marcar nota como estudada</button>
+      </div>
       <div class="sync-status" id="syncStatus"></div>
     </section>
   </main>
@@ -985,6 +993,8 @@ async function fetchRemoteProgress() {
     // =========================================================
     const topDoneBtn = document.getElementById("topDoneBtn");
     const bottomDoneBtn = document.getElementById("bottomDoneBtn");
+    const nextContentLink = document.getElementById("nextContentLink");
+    const doneNextBanner = document.getElementById("doneNextBanner");
     const finishCard = document.getElementById("finishCard");
     const finishTitle = document.getElementById("finishTitle");
     const syncStatus = document.getElementById("syncStatus");
@@ -1002,6 +1012,8 @@ async function fetchRemoteProgress() {
         topDoneBtn.classList.add("done-active");
         finishCard.classList.add("is-done");
         finishTitle.textContent = `✅ Estudo concluído em ${dt}!`;
+        if (nextContentLink) nextContentLink.style.display = "inline-block";
+        if (doneNextBanner) doneNextBanner.classList.add("show");
         bottomDoneBtn.textContent = "↩️ Desmarcar conclusão";
         bottomDoneBtn.classList.add("done");
       } else {
@@ -1009,6 +1021,8 @@ async function fetchRemoteProgress() {
         topDoneBtn.classList.remove("done-active");
         finishCard.classList.remove("is-done");
         finishTitle.textContent = "Terminou de estudar esta nota?";
+        if (nextContentLink) nextContentLink.style.display = "none";
+        if (doneNextBanner) doneNextBanner.classList.remove("show");
         bottomDoneBtn.textContent = "✅ Marcar nota como estudada";
         bottomDoneBtn.classList.remove("done");
       }

@@ -487,44 +487,138 @@ body {
     .queue-subtitle {
       font-size: 13.5px;
       color: var(--muted);
-      margin-bottom: 16px;
-      padding: 10px 14px;
-      border-radius: 10px;
+      margin-bottom: 18px;
+      padding: 12px 14px;
+      border-radius: 12px;
       background: var(--surface);
       border: 1px solid var(--border);
       line-height: 1.5;
     }
+    .step-dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 9px;
+      align-items: center;
+    }
+    .step-bar {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .step-bar.done {
+      background: #10b981;
+      border-color: #10b981;
+    }
+    .step-bar.current {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .section-heading {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
     .note-list { display: flex; flex-direction: column; gap: 12px; }
     .note-card {
       display: block;
-      padding: 15px 16px;
-      border-radius: 12px;
+      padding: 16px;
+      border-radius: 14px;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       text-decoration: none;
       color: var(--text);
-      transition: transform 0.12s, border-color 0.12s;
+      transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s;
+    }
+    .note-card.card-focus {
+      border-color: var(--accent);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.10);
     }
     .note-card.card-done {
       border-color: var(--ok-border);
+      background: var(--ok-bg);
     }
-    .note-card:active { transform: scale(0.99); border-color: var(--accent); }
+    .note-card:active { transform: scale(0.99); }
     .note-card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
-    .note-num { font-size: 12px; font-weight: 700; color: var(--muted); }
-    .note-title { font-weight: 700; font-size: 16.5px; margin-bottom: 4px; line-height: 1.35; }
+    .note-title { font-weight: 700; font-size: 17.5px; margin-bottom: 6px; line-height: 1.35; }
+    .note-card.card-done .note-title { font-size: 15.5px; }
     .note-folder { font-size: 13.5px; color: var(--muted); }
     .note-reason {
-      margin-top: 8px;
-      padding-top: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
       border-top: 1px dashed var(--border);
       font-size: 12.5px;
       color: var(--muted);
+    }
+    .card-cta {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14.5px;
+      text-align: center;
+    }
+    .done-section-wrap {
+      margin-top: 26px;
+    }
+    .done-card-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(16, 185, 129, 0.35);
+      font-size: 12.5px;
+    }
+    .undo-mini-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .all-done-box {
+      padding: 22px 18px;
+      border-radius: 14px;
+      background: var(--ok-bg);
+      border: 2px solid var(--ok-border);
+      text-align: center;
+    }
+    .all-done-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ok-text);
+      margin-bottom: 6px;
+    }
+    .all-done-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.45;
     }
     </style>
   <script>
@@ -545,11 +639,25 @@ body {
     </div>
   </header>
   <main class="container">
-    <div class="queue-subtitle">Fila prioritária TRT8 · Atualizada em <b>2026-12-23</b><br/><span>1 Gerais (Peso 1) + 2 Específicos (Peso 2) · Marque <b>🔖</b> onde parou ou <b>✅ Estudei</b> ao concluir</span></div>
-    <div class="note-list">
-      <a class="note-card" data-nota-path="Raciocínio Lógico/Lógica de Argumentação/Argumentos - Métodos Decorrentes da Tabela Verdade.md" data-pub="2026-12-23" href="argumentos-metodos-decorrentes-da-tabela-verdade.html?v=1798045277"><div class="note-card-top">  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="pill gerais">Peso 1 · Gerais</span><span class="card-status-slot"></span></div>  <span class="note-num">#1</span></div><div class="note-title">Lógica de Argumentação — Validade e Métodos da Tabela-Verdade</div><div class="note-folder">📚 Raciocínio Lógico — Compreensão do processo lógico</div><div class="note-reason">🎯 89d sem ver · ciclo 57d · TEC 29% (2/7)</div></a><a class="note-card" data-nota-path="TI - Banco de Dados/06 - SGBDs Relacionais/PostgreSQL.md" data-pub="2026-12-23" href="postgresql.html?v=1798045277"><div class="note-card-top">  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="pill espec">Peso 2 · Específicos</span><span class="card-status-slot"></span></div>  <span class="note-num">#2</span></div><div class="note-title">Aula SQL</div><div class="note-folder">📚 Banco de Dados — PostgreSQL 15, 16, 17 e 18</div><div class="note-reason">🎯 351d sem ver · ciclo 20d</div></a><a class="note-card" data-nota-path="TI - Redes de Computadores/02 - Camada Física, Cabeamento e Redes Sem Fio/WLAN (Wireless - Redes Sem Fio).md" data-pub="2026-12-23" href="wlan-wireless-redes-sem-fio.html?v=1798045277"><div class="note-card-top">  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="pill espec">Peso 2 · Específicos</span><span class="card-status-slot"></span></div>  <span class="note-num">#3</span></div><div class="note-title">Redes Sem Fio (WLAN — Família IEEE 802.11)</div><div class="note-folder">📚 Redes de Computadores — Redes sem fio (IEEE 802.11)</div><div class="note-reason">🎯 ainda não lida · ciclo 28d · TEC 79% (31/39)</div></a>
-    </div>
+    <div class="queue-subtitle" id="progressHeader"></div>
+
+    <section id="activeSection">
+      <div class="section-heading">
+        <span>🎯 Para estudar agora</span>
+        <span id="activeStepLabel"></span>
+      </div>
+      <div id="activeCardSlot"></div>
+    </section>
+
+    <section id="doneSection" class="done-section-wrap" style="display:none;">
+      <div class="section-heading">
+        <span>✅ Estudados neste lote</span>
+        <span style="font-weight:500;text-transform:none;letter-spacing:0;">ficam aqui até as 09:00</span>
+      </div>
+      <div class="note-list" id="doneListSlot"></div>
+    </section>
   </main>
+  <div class="toast" id="toast"></div>
   
 <div class="modal-backdrop" id="syncModal">
   <div class="modal-card">
@@ -568,6 +676,7 @@ body {
   </div>
 </div>
 
+  <script id="queue-payload" type="application/json">{"publicado_em": "2026-12-23", "entries": [{"title": "Lógica de Argumentação — Validade e Métodos da Tabela-Verdade", "nota_path": "Raciocínio Lógico/Lógica de Argumentação/Argumentos - Métodos Decorrentes da Tabela Verdade.md", "publicado_em": "2026-12-23", "materia_label": "Raciocínio Lógico — Compreensão do processo lógico", "bloco": "Conhecimentos Gerais", "bloco_curto": "Peso 1 · Gerais", "motivo": "89d sem ver · ciclo 57d · TEC 29% (2/7)", "href": "argumentos-metodos-decorrentes-da-tabela-verdade.html?v=1798110549"}, {"title": "Aula SQL", "nota_path": "TI - Banco de Dados/06 - SGBDs Relacionais/PostgreSQL.md", "publicado_em": "2026-12-23", "materia_label": "Banco de Dados — PostgreSQL 15, 16, 17 e 18", "bloco": "Conhecimentos Específicos", "bloco_curto": "Peso 2 · Específicos", "motivo": "351d sem ver · ciclo 20d", "href": "postgresql.html?v=1798110549"}, {"title": "Redes Sem Fio (WLAN — Família IEEE 802.11)", "nota_path": "TI - Redes de Computadores/02 - Camada Física, Cabeamento e Redes Sem Fio/WLAN (Wireless - Redes Sem Fio).md", "publicado_em": "2026-12-23", "materia_label": "Redes de Computadores — Redes sem fio (IEEE 802.11)", "bloco": "Conhecimentos Específicos", "bloco_curto": "Peso 2 · Específicos", "motivo": "ainda não lida · ciclo 28d · TEC 79% (31/39)", "href": "wlan-wireless-redes-sem-fio.html?v=1798110549"}]}</script>
   <script>
     
 const GH_REPO = "crlsnormando/estudos-mobile";
@@ -698,59 +807,227 @@ async function fetchRemoteProgress() {
   return null;
 }
 
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    function escHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     document.getElementById("themeBtn").addEventListener("click", () => {
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
       const next = isDark ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
       localStorage.setItem("theme", next);
     });
-    setupSyncModal(() => renderCardBadges(null));
 
-    function renderCardBadges(remoteData) {
-      document.querySelectorAll(".note-card").forEach((card) => {
-        const key = card.dataset.notaPath;
-        const pub = card.dataset.pub || "";
-        const slot = card.querySelector(".card-status-slot");
-        if (!slot) return;
+    const qData = JSON.parse(document.getElementById("queue-payload").textContent);
+    const entries = qData.entries || [];
+    const batchPub = qData.publicado_em || "";
+    let latestRemoteData = null;
 
-        let doneDt = localStorage.getItem("trt8_done::" + key) || "";
-        if (remoteData && remoteData.concluidas && remoteData.concluidas[key]) {
-          doneDt = remoteData.concluidas[key];
-          localStorage.setItem("trt8_done::" + key, doneDt);
-        }
-        if (doneDt && (!pub || doneDt >= pub)) {
-          card.classList.add("card-done");
-          slot.innerHTML = `<span class="pill done">✅ Estudada (${doneDt.slice(8,10)}/${doneDt.slice(5,7)})</span>`;
-          return;
-        }
-        card.classList.remove("card-done");
-
-        const rawBm = localStorage.getItem("trt8_bm::" + key) || (remoteData && remoteData.marcadores && remoteData.marcadores[key] ? JSON.stringify(remoteData.marcadores[key]) : "");
-        if (rawBm) {
-          try {
-            const bm = JSON.parse(rawBm);
-            const shortLbl = (bm.label || "").slice(0, 22);
-            slot.innerHTML = `<span class="pill bm">🔖 ${bm.pct || 0}% · ${shortLbl}</span>`;
-            return;
-          } catch (e) {}
-        }
-
-        const rawSc = localStorage.getItem("trt8_scroll::" + key);
-        if (rawSc) {
-          try {
-            const sc = JSON.parse(rawSc);
-            if (sc.pct >= 5) {
-              slot.innerHTML = `<span class="pill">📖 Lendo · ${sc.pct}%</span>`;
-              return;
-            }
-          } catch (e) {}
-        }
-        slot.innerHTML = "";
+    setupSyncModal(() => {
+      fetchRemoteProgress().then((rem) => {
+        if (rem) latestRemoteData = rem;
+        renderQueue(latestRemoteData, true);
       });
+    });
+
+    function getEntryDoneDate(entry, remoteData) {
+      const key = entry.nota_path;
+      const pub = entry.publicado_em || batchPub;
+      let doneDt = localStorage.getItem("trt8_done::" + key) || "";
+      if (remoteData && remoteData.concluidas && remoteData.concluidas[key]) {
+        const rDt = remoteData.concluidas[key];
+        if (!pub || rDt >= pub) {
+          doneDt = rDt;
+          localStorage.setItem("trt8_done::" + key, rDt);
+        }
+      }
+      if (doneDt && pub && doneDt < pub) return "";
+      return doneDt;
     }
 
-    renderCardBadges(null);
-    fetchRemoteProgress().then((rem) => { if (rem) renderCardBadges(rem); });
+    function getReadingProgressBadge(entry, remoteData) {
+      const key = entry.nota_path;
+      const rawBm = localStorage.getItem("trt8_bm::" + key) ||
+        (remoteData && remoteData.marcadores && remoteData.marcadores[key]
+          ? JSON.stringify(remoteData.marcadores[key])
+          : "");
+      if (rawBm) {
+        try {
+          const bm = JSON.parse(rawBm);
+          const shortLbl = (bm.label || "").slice(0, 22);
+          return {
+            pill: `<span class="pill bm">🔖 ${bm.pct || 0}% · ${escHtml(shortLbl)}</span>`,
+            cta: `📖 Continuar leitura (${bm.pct || 0}%)`
+          };
+        } catch (e) {}
+      }
+      const rawSc = localStorage.getItem("trt8_scroll::" + key);
+      if (rawSc) {
+        try {
+          const sc = JSON.parse(rawSc);
+          if (sc.pct >= 5) {
+            return {
+              pill: `<span class="pill">📖 Lendo · ${sc.pct}%</span>`,
+              cta: `📖 Continuar leitura (${sc.pct}%)`
+            };
+          }
+        } catch (e) {}
+      }
+      return {
+        pill: `<span class="pill">▶️ Conteúdo da vez</span>`,
+        cta: "📖 Começar estudo"
+      };
+    }
+
+    async function undoDone(notaPath) {
+      localStorage.removeItem("trt8_done::" + notaPath);
+      if (latestRemoteData && latestRemoteData.concluidas) {
+        delete latestRemoteData.concluidas[notaPath];
+      }
+      renderQueue(latestRemoteData, false);
+      showToast("↩️ Conclusão desmarcada");
+      if (getGhToken()) {
+        await pushProgressToGitHub(notaPath, null, undefined);
+      }
+    }
+
+    function renderQueue(remoteData, reconcilePending) {
+      const doneEntries = [];
+      let activeEntry = null;
+      let activeIdx = -1;
+
+      entries.forEach((entry, idx) => {
+        const doneDt = getEntryDoneDate(entry, remoteData);
+        if (doneDt) {
+          doneEntries.push({ entry, doneDt, idx });
+          if (reconcilePending && getGhToken() && remoteData) {
+            const rMap = remoteData.concluidas || {};
+            if (!rMap[entry.nota_path]) {
+              pushProgressToGitHub(entry.nota_path, doneDt, undefined).catch(() => {});
+            }
+          }
+        } else if (!activeEntry) {
+          activeEntry = entry;
+          activeIdx = idx;
+        }
+      });
+
+      const total = entries.length;
+      const doneCount = doneEntries.length;
+
+      // 1. Barra de progresso do lote do dia (sem revelar os títulos ocultos!)
+      const bars = entries.map((entry, idx) => {
+        const isDone = doneEntries.some((d) => d.idx === idx);
+        const cls = isDone ? "done" : (idx === activeIdx ? "current" : "");
+        return `<div class="step-bar ${cls}"></div>`;
+      }).join("");
+
+      const headerEl = document.getElementById("progressHeader");
+      const pubTxt = batchPub ? ` · Lote de <b>${escHtml(batchPub)}</b>` : "";
+      const statusMsg = doneCount === total
+        ? `🎉 <b>${doneCount} de ${total} concluídos!</b> Meta de hoje fechada`
+        : `Progresso de hoje: <b>${doneCount} de ${total}</b> concluído(s)${pubTxt}<br/><span>Exibindo <b>1 conteúdo por vez</b> · Ao marcar <b>✅ Estudei</b>, o próximo libera na hora</span>`;
+      headerEl.innerHTML = `${statusMsg}<div class="step-dots">${bars}</div>`;
+
+      // 2. Card único ativo ("Para estudar agora")
+      const activeSlot = document.getElementById("activeCardSlot");
+      const activeStepLbl = document.getElementById("activeStepLabel");
+      if (activeEntry) {
+        activeStepLbl.textContent = `Conteúdo ${doneCount + 1} de ${total}`;
+        const bCls = (activeEntry.bloco || "").includes("Espec") ? "espec" : "gerais";
+        const blocoBadge = activeEntry.bloco_curto
+          ? `<span class="pill ${bCls}">${escHtml(activeEntry.bloco_curto)}</span>`
+          : "";
+        const prog = getReadingProgressBadge(activeEntry, remoteData);
+        const motivoHtml = activeEntry.motivo
+          ? `<div class="note-reason">🎯 ${escHtml(activeEntry.motivo)}</div>`
+          : "";
+
+        activeSlot.innerHTML =
+          `<a class="note-card card-focus" href="${escHtml(activeEntry.href)}">` +
+          `  <div class="note-card-top">` +
+          `    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${blocoBadge}${prog.pill}</div>` +
+          `  </div>` +
+          `  <div class="note-title">${escHtml(activeEntry.title)}</div>` +
+          `  <div class="note-folder">📚 ${escHtml(activeEntry.materia_label)}</div>` +
+          `  ${motivoHtml}` +
+          `  <div class="card-cta">${prog.cta}</div>` +
+          `</a>`;
+      } else {
+        activeStepLbl.textContent = "Concluído";
+        activeSlot.innerHTML =
+          `<div class="all-done-box">` +
+          `  <div class="all-done-title">🎉 Todos os conteúdos de hoje foram estudados!</div>` +
+          `  <div class="all-done-sub">Eles continuam salvos logo abaixo para revisão hoje. Amanhã às <b>09:00</b> o Obsidian registrará tudo e trará os próximos conteúdos.</div>` +
+          `</div>`;
+      }
+
+      // 3. Conteúdos já estudados hoje (permanecem visíveis até virar o lote às 09:00)
+      const doneSec = document.getElementById("doneSection");
+      const doneSlot = document.getElementById("doneListSlot");
+      if (doneEntries.length > 0) {
+        doneSec.style.display = "block";
+        doneSlot.innerHTML = doneEntries.map(({ entry, doneDt }) => {
+          const bCls = (entry.bloco || "").includes("Espec") ? "espec" : "gerais";
+          const blocoBadge = entry.bloco_curto
+            ? `<span class="pill ${bCls}">${escHtml(entry.bloco_curto)}</span>`
+            : "";
+          const dtShort = doneDt.length >= 10 ? `${doneDt.slice(8, 10)}/${doneDt.slice(5, 7)}` : doneDt;
+          return (
+            `<a class="note-card card-done" href="${escHtml(entry.href)}">` +
+            `  <div class="note-card-top">` +
+            `    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">` +
+            `      ${blocoBadge}` +
+            `      <span class="pill done">✅ Estudada (${escHtml(dtShort)})</span>` +
+            `    </div>` +
+            `  </div>` +
+            `  <div class="note-title">${escHtml(entry.title)}</div>` +
+            `  <div class="note-folder">📚 ${escHtml(entry.materia_label)}</div>` +
+            `  <div class="done-card-row">` +
+            `    <span style="color:var(--muted)">Toque para reabrir/consultar</span>` +
+            `    <button type="button" class="undo-mini-btn" data-undo-path="${escHtml(entry.nota_path)}">↩️ Desmarcar</button>` +
+            `  </div>` +
+            `</a>`
+          );
+        }).join("");
+
+        doneSlot.querySelectorAll(".undo-mini-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            undoDone(btn.dataset.undoPath);
+          });
+        });
+      } else {
+        doneSec.style.display = "none";
+        doneSlot.innerHTML = "";
+      }
+    }
+
+    renderQueue(null, false);
+    fetchRemoteProgress().then((rem) => {
+      if (rem) {
+        latestRemoteData = rem;
+        renderQueue(rem, true);
+      }
+    });
+
+    // Atualiza ao voltar pelo botão Voltar do navegador mobile (bfcache)
+    window.addEventListener("pageshow", () => renderQueue(latestRemoteData, false));
   </script>
 </body>
 </html>

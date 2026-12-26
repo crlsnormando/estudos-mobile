@@ -1,5 +1,12 @@
 {
   "concluidas": {},
-  "marcadores": {},
-  "atualizado_em": "2026-12-26T09:05:37.075Z"
+  "marcadores": {
+    "Gramática/Sintaxe/Sintaxe.md": {
+      "idx": 1,
+      "label": "1. Ordem Direta, Sujeito Posposto e Concordância com SE e Impessoais",
+      "pct": 0,
+      "ts": 1798303735322
+    }
+  },
+  "atualizado_em": "2026-12-26T16:48:55.845Z"
 }

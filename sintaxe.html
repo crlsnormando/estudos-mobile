@@ -506,6 +506,106 @@ body {
   white-space: nowrap;
 }
 .toast.show { opacity: 1; }
+
+/* Study Visual (blocos ```visual) */
+.study-visual {
+  --sv-blue: #185bb7;
+  --sv-purple: #7340b5;
+  --sv-orange: #a24808;
+  --sv-green: #08745b;
+  --sv-red: #bc313b;
+  --sv-gray: #526177;
+  --sv-fg: var(--text, #202936);
+  --sv-bg: var(--surface-2, #f4f6fa);
+  color: var(--sv-fg);
+  font-size: 0.98rem;
+  line-height: 1.45;
+  margin: 16px 0;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+[data-theme="dark"] .study-visual {
+  --sv-blue: #87baff;
+  --sv-purple: #c9a6ff;
+  --sv-orange: #ffb476;
+  --sv-green: #69dfb9;
+  --sv-red: #ff929c;
+  --sv-gray: #bdcada;
+  --sv-fg: var(--text, #edf1fa);
+  --sv-bg: var(--surface-2, #262c37);
+}
+.study-visual * { box-sizing: border-box; }
+.study-visual .sv-heading { font-weight: 700; margin-bottom: 0.65em; font-size: 1.05em; }
+.study-visual .sv-error { border-left: 3px solid var(--sv-red); padding: 0.6em 1em; background: var(--sv-bg); }
+.study-visual .sv-sentence { display: flex; gap: 0.45em; flex-wrap: wrap; }
+.study-visual .sv-part, .study-visual .sv-card {
+  background: var(--sv-bg);
+  background: color-mix(in srgb, var(--sv-ink) 10%, transparent);
+  border-radius: 0.45em;
+  padding: 0.6em 0.85em;
+  min-width: 0;
+}
+.study-visual .sv-part { flex: 1 1 auto; text-align: center; border-bottom: 2px solid var(--sv-ink); max-width: 100%; }
+.study-visual .sv-text { font-weight: 600; }
+.study-visual .sv-role, .study-visual .sv-caption { font-size: 0.91em; color: var(--sv-ink); font-weight: 650; }
+.study-visual .sv-detail { margin-top: 0.25em; font-size: 0.93em; }
+.study-visual .sv-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr)); gap: 0.75em; }
+.study-visual .sv-card { padding: 0.95em; border-top: 3px solid var(--sv-ink); }
+.study-visual .sv-example { font-weight: 600; margin: 0.45em 0; }
+.study-visual ol.sv-steps { list-style: none; padding: 0; margin: 0; }
+.study-visual li.sv-step { display: grid; grid-template-columns: 2em 1fr; column-gap: 0.6em; margin: 0.7em 0; padding: 0; }
+.study-visual .sv-num, .study-visual .sv-key {
+  background: var(--sv-ink);
+  color: var(--bg, #ffffff);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  width: 1.8em;
+  height: 1.8em;
+  line-height: 1;
+  grid-row: span 2;
+}
+.study-visual .sv-key { font-size: 0.83em; margin: 0 auto 0.3em; }
+.study-visual .sv-viewport { max-width: 100%; overflow-x: auto; padding: 0.2em 0; overscroll-behavior-x: contain; }
+.study-visual .sv-caption { color: var(--sv-gray); position: sticky; left: 0; padding: 0.35em 0; }
+.study-visual .sv-flow { min-width: calc(var(--sv-count) * 7em); width: 100%; }
+.study-visual .sv-row { display: grid; grid-template-columns: repeat(var(--sv-count), minmax(0, 1fr)); }
+.study-visual .sv-row .sv-part { margin: 0 0.15em; padding: 0.55em 0.35em; }
+.study-visual .sv-flow svg { display: block; width: 100%; height: 3.4em; fill: none; }
+.study-visual .sv-flow path { stroke: var(--sv-ink); stroke-width: 2; }
+.study-visual .sv-paper { width: max-content; margin: auto; }
+.study-visual .sv-line { width: max-content; position: relative; white-space: pre; font-size: 1.08em; line-height: 1.45; word-spacing: 0.08em; }
+.study-visual .sv-word { display: inline-block; white-space: pre; }
+.study-visual .sv-group-start { margin-left: .32em; }
+.study-visual .sv-after-single { margin-left: 1.15em; }
+.study-visual .sv-mark { font-weight: 700; color: var(--sv-ink); text-decoration: underline; text-underline-offset: 0.17em; }
+.study-visual :is(.sv-top, .sv-bottom) { position: absolute; color: var(--sv-ink); height: 0.36em; border: solid currentColor; border-width: 0 1.6px; word-spacing: normal; }
+.study-visual .sv-top { border-top-width: 1.6px; border-radius: 0.18em 0.18em 0 0; }
+.study-visual .sv-bottom { border-bottom-width: 1.6px; border-radius: 0 0 0.18em 0.18em; }
+.study-visual .sv-label {
+  text-wrap: balance;
+  overflow-wrap: normal;
+  min-width: min-content;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.82em;
+  font-weight: 600;
+  line-height: 1.25;
+  width: max-content;
+  max-width: 19em;
+  white-space: normal;
+  text-align: center;
+}
+.study-visual .sv-top .sv-label { bottom: calc(100% + 0.25em); }
+.study-visual .sv-bottom .sv-label { top: calc(100% + 0.25em); }
 </style>
   <script>
     (function() {
@@ -579,7 +679,7 @@ body {
 </div>
 
 
-  <script id="note-payload" type="application/json">{"nota_path": "Gramática/Sintaxe/Sintaxe.md", "publicado_em": "2026-12-26", "markdown": "> Painel da matéria: **Sintaxe** | Relacionados: **Tipos de Sujeitos** • **Orações Coordenadas e Subordinadas** • **Pronomes Oblíquos Átonos** • **Uso da Vírgula**\n\n## 1. Ordem Direta, Sujeito Posposto e Concordância com `SE` e Impessoais\n\n> [!abstract] Resumo em 30 segundos\n> Na **ordem direta** (`Sujeito + Verbo + Complemento`), é proibido separar esses termos com vírgula. Nas provas, a cobrança mais recorrente de Sintaxe da Oração é localizar o **sujeito posposto** (que aparece *depois* do verbo), diferenciar **sujeito paciente (`VTD + se`)** de **sujeito indeterminado (`VTI/VI + se`)** e identificar o **núcleo real do sujeito** fora de termos preposicionados.\n\n**Por que isso cai em prova?** Textos literários e jornalísticos invertem constantemente a ordem da frase (*\"Voltou o garoto\"*, *\"Estava salva a honra\"*), fazendo o candidato confundir o sujeito posposto com objeto direto — ou errar a concordância quando o núcleo está distante do verbo.\n\n\n<div class=\"mermaid-slot\" data-mermaid-idx=\"0\"><\/div>\n\n\n### Ordem Direta vs. Inversão Sintática (Sujeito Posposto)\n- **Como desfazer inversões (hipérbato):** coloque na ordem `Sujeito → Verbo → Objeto → Adjunto`. Exemplo: *\"Uma invisível mão as cadeias dilui\"* → na ordem direta vira *\"**Uma mão invisível** (Sujeito) **dilui** (VTD) **as cadeias** (OD)\"*.\n- **Sujeito posposto ao verbo:** muito cobrado em frases com verbos intransitivos, de estado ou na passiva:\n  - *\"Mais ao longe passeava **uma récua de burros**\"* (quem passeava? *uma récua de burros* = sujeito).\n  - *\"Só estavam iluminadas **as alpercatas dele**\"* / *\"Estava salva **a honra da torcida**\"* (sujeito posposto concordando com o verbo e o predicativo).\n- **Núcleo do sujeito fora de preposição:** o núcleo jamais vem regido por preposição.\n  - Em *\"**Esse tipo** de aplicação presente não **ameaça** o futuro\"*, o verbo concorda com `tipo` (singular).\n  - Em *\"**Um** dos onze mantos remanescentes **voltará** ao Brasil\"* (sem pronome relativo `que`), o núcleo é exclusivamente o numeral **`Um`** → o verbo fica obrigatoriamente no **singular** (*voltará*). *(Só caberia plural se houvesse oração adjetiva: \"Um dos mantos **que voltaram**\").*\n- **Regra do verbo `parecer` + outro verbo:** nunca misture plural com `que`. Ou flexiona o `parecer` com infinitivo (*\"Os textos **parecem estar** claros\"*), ou trava no singular com `que` (*\"Os textos **parece que** estão claros\"*).\n\n### Comparativo: Tipos de Sujeito e Partícula `SE`\n\n| Estrutura | Classificação do Sujeito | Regra de Concordância | Exemplo Real de Prova |\n| :--- | :--- | :--- | :--- |\n| **`VTD + SE`** | **Sujeito paciente** (voz passiva) | Concorda com o sujeito | *Multiplicaram-**se** **as formas de arte**; Como **se** obtêm **essas coisas**.* |\n| **`VTI / VI + SE`** | **Sujeito indeterminado** | **3ª pessoa do singular** | *Não **se** gosta **da arte contemporânea**; Vive-**se** como **se** nasce.* |\n| **1ª pessoa plural / 3ª plural** | Desinencial (`nós`) / Indeterminado (`eles`) | Plural sem referente (3ª pl.) ou inclui ouvintes (1ª pl.) | ***Desçamos** a exemplos públicos (inclui ouvintes); **Atenderam** a muito custo (indet.).* |\n| **`Haver` (= existir)** | **Oração sem sujeito** | **3ª pessoa do singular** (termo é OD!) | *Àquela hora não **havia** cavalheiros; Quinta-feira não **haverá** jogo.* |\n\n**Na prática:** se a prova perguntar qual termo tem a mesma função de *\"essas coisas\"* em *\"pela maneira como **se obtêm** essas coisas\"*, repare que `obter` é VTD → *\"essas coisas\"* são obtidas (**sujeito paciente**, e **não** objeto direto!). Logo, a resposta certa será outro **sujeito**, e nunca o objeto direto de *\"examinar os livros\"*.\n\n> [!warning] Armadilhas de Prova\n> - ❌ **O que a prova diz:** *\"Em 'Quinta-feira não haverá jogo' e 'Não havia cavalheiros', os termos 'jogo' e 'cavalheiros' funcionam como sujeito posposto.\"*\n>   ✅ **A verdade:** `Haver` no sentido de existir forma **oração sem sujeito**; *jogo* e *cavalheiros* são **objetos diretos** (já com `existir`, seriam sujeito: *\"existe um país\"*).\n> - ❌ **O que a prova diz:** *\"Em 'Um dos mais bem preservados entre os onze mantos voltará ao Brasil', o verbo 'voltará' também poderia ir para o plural.\"*\n>   ✅ **A verdade:** Sem o pronome relativo `que`, o núcleo do sujeito é apenas **`Um`**, tornando o singular (*voltará*) obrigatório.\n\n\n<div class=\"quiz-slot\" data-quiz-idx=\"0\"><\/div>\n\n\n[1](https://www.tecconcursos.com.br/questoes/4072956) | [2](https://www.tecconcursos.com.br/questoes/2348396) | [3](https://www.tecconcursos.com.br/questoes/4073115)\n\n---\n\n## 2. Transitividade, Voz Passiva, Objeto Pleonástico e Complementos\n\n> [!abstract] Resumo em 30 segundos\n> Os **termos integrantes** completam verbos (`Objeto Direto` sem preposição obrigatória; `Objeto Indireto` com preposição; `Agente da Passiva` na voz passiva) e nomes (`Complemento Nominal`). Três pontos dominam as questões recentes: **transposição para a voz passiva** (mantendo tempo e modo do VTD), **objeto direto ou indireto pleonástico** (retomado por pronome átono `o/a` ou `lhe`) e a diferença entre **Complemento Nominal** e **Adjunto Adnominal**.\n\n**Por que isso cai em prova?** Ao antecipar um objeto para o início da frase para dar ênfase (*\"Esse período os ocupados **o** perdem\"*), a língua culta repete o termo com um pronome oblíquo átono — estrutura literária clássica que as provas cobram repetidamente.\n\n\n<div class=\"mermaid-slot\" data-mermaid-idx=\"1\"><\/div>\n\n\n### Transitividade Verbal e Transposição para a Voz Passiva\n- **Como comparar complementos entre frases:** identifique primeiro se o verbo está na **voz ativa** ou **passiva** e se exige preposição.\n  - Em *\"As cidades sempre **mantiveram** vários sinais\"* (`VTD + OD`), a mesma função aparece em *\"As ruas **representam** uma das imagens\"* (`VTD + OD`), mas **não** em *\"foram marcadas **por desigualdades**\"* (**Agente da Passiva**) nem em *\"contribuíram **para manter**\"* (preposicionado).\n- **Transposição exata para a Voz Passiva:** só ocorre com `VTD` ou `VTDI`. O **Objeto Direto** vira **Sujeito Paciente** e o verbo `ser` **mantém exatamente o mesmo tempo e modo** do verbo original:\n  - *Ativa (presente):* *\"O mar **atira** contra os rochedos até mesmo **as baleias mais poderosas**.\"*\n  - *Passiva (presente):* *\"Até mesmo **as baleias mais poderosas são atiradas** contra os rochedos pelo mar.\"*\n\n### Objeto Pleonástico e Complemento Nominal vs. Adjunto Adnominal\n\n| Fenômeno Sintático | Como Reconhecer na Hora | Exemplos Reais Cobrados em Prova |\n| :--- | :--- | :--- |\n| **Objeto Direto Pleonástico** | OD vem antecipado e é **repetido** por `o, a, os, as` | ***Esse período** os ocupados **o** perdem.* (`Esse período` = `o`) |\n| **Objeto Indireto Pleonástico** | OI vem antecipado e é **repetido** por `lhe, lhes` | ***Aos comerciantes** agrada-**lhes** o sistema.* / ***Às plantas** tanto **lhes** fazia viver.* |\n| **Complemento Nominal** | Completa subst. **abstrato** (paciente/alvo), **adjetivo** ou **advérbio** | *Acesso **a todos** (adj.); resposta **à questão** (alvo).* |\n| **Adjunto Adnominal** | Especifica/caracteriza substantivo (concreto, posse ou agente) | *Um vórtex emocional **de medos e de empatia** (especifica o substantivo).* |\n\n**Na prática:** cuidado para não marcar qualquer `lhe` como pleonástico! Em *\"O vendedor calçou-**lhe** o par de sapatos\"*, o `lhe` aparece **sozinho** (sem *\"à cliente\"* antes na mesma oração), logo é apenas objeto indireto/posse simples, **não** pleonástico. Só há pleonasmo quando o mesmo complemento aparece **duas vezes** na oração (*\"aos comerciantes\" + \"lhes\"*).\n\n> [!warning] Armadilhas de Prova\n> - ❌ **O que a prova diz:** *\"Ao transpor 'o mar atira as baleias' para a voz passiva, obtém-se 'eram atiradas' ou 'atiraram-lhes'.\"*\n>   ✅ **A verdade:** A voz passiva exige manter o **mesmo tempo verbal** (*atira* = presente do indicativo → **são atiradas**, concordando em gênero e número com *baleias*).\n> - ❌ **O que a prova diz:** *\"Em 'Isso os ocupados não têm tempo de fazer', há objeto direto pleonástico.\"*\n>   ✅ **A verdade:** O termo *isso* foi apenas antecipado sem ser repetido por pronome átono (`o`). Para ser pleonástico, precisa haver repetição (*\"Esse período os ocupados **o** perdem\"*).\n\n\n<div class=\"quiz-slot\" data-quiz-idx=\"1\"><\/div>\n\n\n[1](https://www.tecconcursos.com.br/questoes/3858389) | [2](https://www.tecconcursos.com.br/questoes/2340574) | [3](https://www.tecconcursos.com.br/questoes/4143506)\n\n---\n\n## 3. Termos Acessórios, Vocativo, Pronome Possessivo Átono e Expressão Expletiva\n\n> [!abstract] Resumo em 30 segundos\n> Além dos adjuntos (**Adnominal** junto ao nome; **Adverbial** indicando circunstância) e do **Aposto** (que explica um termo), três alvos despencam nas questões mescladas de sintaxe: o **Vocativo** isolado por vírgula (chamamento direto), o **pronome oblíquo com valor possessivo** (`me, te, lhe, nos` = adjunto adnominal) e a **expressão expletiva ou de realce (`é que`)**, que **não exerce função sintática**.\n\n**Por que isso cai em prova?** Porque todas essas construções enganam quem analisa no automático: uma vírgula pode isolar **vocativo** em vez de aposto, um **`lhe`** pode indicar **posse** em vez de objeto indireto, e um **`é que`** está ali só para dar ênfase, **sem função sintática alguma**.\n\n\n<div class=\"mermaid-slot\" data-mermaid-idx=\"2\"><\/div>\n\n\n### Vocativo vs. Aposto/Explicação, Oblíquo Possessivo e Partícula Expletiva\n\n| Construção | Função Sintática | Como Testar em 5 Segundos | Exemplo Real de Prova |\n| :--- | :--- | :--- | :--- |\n| **Vocativo** | Termo **isolado** (chamamento) | Fala *com* alguém na frase; sempre isolado por vírgula(s) | *Desculpe, **cavalheiro**.* / *Importa-me quanto duras tu, **querido amigo**.* |\n| **Aposto / Oração Explicativa** | Explica ou especifica um termo anterior | Refere-se a um nome já citado sem chamá-lo | *o Nationalmuseet, **o museu nacional da Dinamarca**, anunciou a doação.* |\n| **Oblíquo com valor possessivo** (`me, te, lhe, nos`) | **Adjunto Adnominal** | Equivale a **`dele/dela/meu`** ligado a parte do corpo ou bem | *Os cabelos caíam-**lhe** pela cara (= cara **dele**); penetrar-**lhe** os pulmões.* |\n| **Expressão Expletiva (de Realce)** | **Nenhuma** (zero função sintática!) | Pode ser **retirada** da frase sem alterar sentido nem sintaxe | *Desta literatura rural **é que** preciso.* / *E o que **é que** você faz?* |\n\n- *(Para o estudo específico das orações adverbiais, adjetivas, substantivas e reduzidas do período composto, consulte **Orações Coordenadas e Subordinadas**.)*\n\n**Na prática:** em *\"Desta literatura rural **é que** preciso\"*, retire **`é que`** → *\"Desta literatura rural preciso\"* (= *Preciso desta literatura rural*). A frase continua 100% perfeita! Isso prova que **`é que`** é apenas **partícula expletiva / de realce**, sem função sintática.\n\n> [!warning] Armadilhas de Prova\n> - ❌ **O que a prova diz:** *\"Em 'Importa-me quanto duras tu, querido amigo,', as vírgulas isolam um aposto do pronome 'tu'.\"*\n>   ✅ **A verdade:** Como há interpelação/chamamento direto ao interlocutor (*tu*), *\"querido amigo\"* é **vocativo**, não aposto.\n> - ❌ **O que a prova diz:** *\"Em 'Sentiu uma religiosidade penetrar-lhe os pulmões', o pronome 'lhe' completa o verbo como objeto indireto.\"*\n>   ✅ **A verdade:** `Penetrar` tem como objeto *\"os pulmões\"*, e **`lhe`** equivale a ***dele*** (*os pulmões dele*), assumindo valor **possessivo (adjunto adnominal)**.\n\n\n<div class=\"quiz-slot\" data-quiz-idx=\"2\"><\/div>\n\n\n[1](https://www.tecconcursos.com.br/questoes/3822475) | [2](https://www.tecconcursos.com.br/questoes/2340329) | [3](https://www.tecconcursos.com.br/questoes/4310636)\n\n---\n\n## Referências\n- **Caderno de Questões - Sintaxe.pdf**\n- **Apostila de Gramática - Teoria.pdf**\n", "mermaids": ["flowchart TD\n    V[\"🔍 Ache o Verbo primeiro\"] --> P1{\"É verbo impessoal? - haver = existir / fazer = tempo\"}\n    P1 -->|\"Sim\"| S0[\"🚫 Oração SEM sujeito: Verbo trava na 3ª do singular\"]\n    P1 -->|\"Não\"| P2{\"Tem partícula SE?\"}\n    P2 -->|\"VTD ou VTDI + SE\"| SP[\"🟢 Passiva Sintética: Termo é Sujeito Paciente e o verbo concorda\"]\n    P2 -->|\"VTI, VI ou VL + SE\"| SI[\"🟠 Sujeito Indeterminado: Verbo trava na 3ª do singular\"]\n    P2 -->|\"Sem SE\"| SN[\"🎯 Ache quem pratica ou sofre o estado - mesmo posposto e fora de preposição\"]\n\n    classDef base fill:#eceff1,stroke:#455a64,color:#263238\n    classDef alerta fill:#fff3e0,stroke:#ef6c00,color:#e65100\n    classDef verde fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20\n    classDef azul fill:#e3f2fd,stroke:#1565c0,color:#0d47a1\n    class V,P1,P2 base\n    class S0,SI alerta\n    class SP verde\n    class SN azul", "flowchart TD\n    C[\"🔗 Termos que Completam Sentido\"] --> CV[\"Ligados a Verbo\"]\n    C --> CN[\"Ligados a Nome - Subst. Abstrato, Adjetivo ou Advérbio\"]\n\n    CV --> OD[\"🟢 Objeto Direto: Sem preposição / Vira Sujeito na Voz Passiva\"]\n    CV --> OI[\"🔵 Objeto Indireto: Com preposição exigida / Não vira Sujeito na Passiva\"]\n    CV --> PL[\"✨ Objeto Pleonástico: Antecipado + repetido por o, a, lhe, lhes\"]\n\n    CN --> CNI[\"🟣 Complemento Nominal: Alvo / Paciente com preposição\"]\n\n    classDef base fill:#eceff1,stroke:#455a64,color:#263238\n    classDef verde fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20\n    classDef azul fill:#e3f2fd,stroke:#1565c0,color:#0d47a1\n    classDef roxo fill:#f3e5f5,stroke:#6a1b9a,color:#4a148c\n    class C,CV,CN base\n    class OD verde\n    class OI,PL azul\n    class CNI roxo", "flowchart LR\n    M[\"🎯 3 Diferenciações Finas de Prova\"] --> V[\"📣 Vocativo vs Aposto: Vocativo chama o interlocutor / Aposto explica um nome\"]\n    M --> P[\"👑 Oblíquo Possessivo: Penetrar-LHE os pulmões = os pulmões DELE - Adj. Adnominal\"]\n    M --> E[\"💡 Expressão Expletiva: É QUE / SER... QUE -> Realce SEM função sintática\"]\n\n    classDef base fill:#eceff1,stroke:#455a64,color:#263238\n    classDef verde fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20\n    classDef azul fill:#e3f2fd,stroke:#1565c0,color:#0d47a1\n    classDef laranja fill:#fff3e0,stroke:#ef6c00,color:#e65100\n    class M base\n    class V verde\n    class P azul\n    class E laranja"], "quizzes": [[{"id": 1, "question": "Em qual trecho o termo destacado entre colchetes exerce a função sintática de sujeito posposto ao verbo?", "type": "choice", "options": ["a) Quinta-feira não haverá [jogo].", "b) Àquela hora não havia [cavalheiros] na lotação.", "c) Estava salva [a honra da torcida].", "d) Tirou do bolso de trás [um bolo respeitável]."], "answer": "c", "comment": "Na ordem direta: 'A honra da torcida estava salva' (sujeito simples posposto). Em A e B, 'haver' (= existir) não tem sujeito (os termos são objetos diretos); em D, 'um bolo respeitável' é objeto direto de 'tirou'."}, {"id": 2, "question": "No trecho 'não se gosta da arte contemporânea, mas multiplicaram-se as formas de arte', há sujeito indeterminado na primeira oração e sujeito paciente na segunda.", "type": "truefalse", "answer": true, "comment": "Verdadeiro. 'Gostar de' é VTI, logo o 'se' é índice de indeterminação do sujeito (verbo no singular). 'Multiplicar' é VTD, logo 'as formas de arte' é sujeito paciente plural ('foram multiplicadas')."}, {"id": 3, "question": "Assinale a alternativa que reescreve em ordem sintática direta o verso 'Uma invisível mão as cadeias dilui':", "type": "choice", "options": ["a) As cadeias dilui uma mão invisível.", "b) Dilui uma invisível mão as cadeias.", "c) Uma mão invisível dilui as cadeias.", "d) As cadeias são diluídas por uma mão invisível."], "answer": "c", "comment": "A ordem direta posiciona Sujeito ('Uma mão invisível') + Verbo ('dilui') + Objeto Direto ('as cadeias'), sem alterar a voz verbal."}], [{"id": 1, "question": "Transpondo para a voz passiva a oração 'O mar atira contra os rochedos as baleias mais poderosas', a forma verbal resultante correta é:", "type": "choice", "options": ["a) eram atiradas.", "b) atiraram-lhes.", "c) são atiradas.", "d) estavam a atirar-se."], "answer": "c", "comment": "'Atira' está no presente do indicativo; na voz passiva analítica, o auxiliar 'ser' mantém o presente e concorda com o novo sujeito paciente feminino plural ('as baleias mais poderosas são atiradas')."}, {"id": 2, "question": "Ocorre objeto indireto pleonástico no trecho 'Aos comerciantes agrada-lhes o sistema', pois o pronome 'lhes' retoma enfaticamente 'aos comerciantes'.", "type": "truefalse", "answer": true, "comment": "Verdadeiro. 'O sistema' é o sujeito de 'agrada', e o objeto indireto 'aos comerciantes' aparece antecipado e reiterado pelo pronome átono 'lhes'."}, {"id": 3, "question": "Em qual alternativa ocorre objeto direto pleonástico?", "type": "choice", "options": ["a) Isso os ocupados não têm tempo de fazer.", "b) Esse período os ocupados o perdem.", "c) Não lhes sobra tempo para examinar o passado.", "d) Submete todos os seus atos à própria censura."], "answer": "b", "comment": "Em B, o objeto direto 'Esse período' vem antecipado e é repetido pelo pronome oblíquo átono 'o' junto ao verbo 'perdem'."}], [{"id": 1, "question": "Em qual trecho a vírgula é empregada especificamente para isolar um vocativo?", "type": "choice", "options": ["a) A peça, que os indígenas consideram sagrada, está no museu.", "b) Este menino é impossível. Desculpe, cavalheiro.", "c) A bem dizer, não cabia mais ninguém no ônibus.", "d) O Padre, sentado, viu-o finalmente."], "answer": "b", "comment": "'Cavalheiro' é o termo usado para chamar/interpelar diretamente o interlocutor, constituindo vocativo isolado por vírgula."}, {"id": 2, "question": "Na frase 'Desta literatura rural é que preciso', a expressão 'é que' atua como expressão expletiva (de realce), não exercendo função sintática na oração.", "type": "truefalse", "answer": true, "comment": "Verdadeiro. A locução 'é que' serve apenas para realçar o termo 'Desta literatura rural' e pode ser removida ('Desta literatura rural preciso') sem prejuízo sintático."}, {"id": 3, "question": "No trecho 'Os cabelos caíam-lhe pelos lados magros da cara', o pronome oblíquo 'lhe' apresenta valor semântico e função sintática de:", "type": "choice", "options": ["a) Sujeito paciente do verbo 'cair'.", "b) Partícula expletiva sem função sintática.", "c) Posse ('os lados da cara dele'), atuando como adjunto adnominal.", "d) Agente da passiva."], "answer": "c", "comment": "Quando me/te/lhe/nos recai sobre substantivo (especialmente partes do corpo ou pertences) equivalendo a meu/teu/dele, assume valor possessivo e função de adjunto adnominal."}]]}</script>
+  <script id="note-payload" type="application/json">{"nota_path": "Gramática/Sintaxe/Sintaxe.md", "publicado_em": "2026-12-26", "markdown": "**Sintaxe | Aula 00 — Mapa da Trilha | 5 minutos**\n\n## O que é Sintaxe, afinal?\n\nQuando você estuda **Morfologia**, você olha para cada palavra **sozinha**, como se estivesse vendo a carteira de identidade dela: *\"casa\" é substantivo*, *\"bonita\" é adjetivo*, *\"correr\" é verbo*.\n\nNa **Sintaxe**, as palavras entram em campo para **trabalhar juntas dentro de uma frase**. A pergunta deixa de ser *\"o que essa palavra é sozinha?\"* e passa a ser: **\"qual papel essa palavra está cumprindo nesta oração?\"**\n\nVeja um exemplo simples: a palavra **servidor** é sempre um substantivo na Morfologia. Mas, na Sintaxe, ela muda de função dependendo do lugar em que trabalha na frase:\n\n\n<div class=\"visual-slot\" data-visual-idx=\"0\"><\/div>\n\n\nPor ser um assunto amplo, tentar estudar Sintaxe inteira em uma única página faz parecer que tudo foi jogado sem lógica. Por isso, organizamos todo o conteúdo em **uma escadinha de 10 microaulas curtas** (mais os 4 tópicos de aplicação), onde cada aula prepara o terreno para a próxima.\n\n---\n\n## Trilha de Microaulas de Sintaxe\n\n### Bloco A — Sintaxe da Oração (Período Simples: a base obrigatória)\n1. ✅ **Aula 01:** **Frase, oração e período** *(núcleo verbal e armadilha da locução verbal)*\n2. ✅ **Aula 02:** **02 - Sujeito, núcleo e tipos de sujeito** *(como achar o sujeito, ordem invertida e os 5 tipos)*\n3. ⏳ **Aula 03:** **03 - Transitividade verbal e objetos** *(verbos transitivos, intransitivos, objeto direto, indireto e pleonástico)*\n4. ⏳ **Aula 04:** **04 - Predicado, predicativo e vozes verbais** *(vozes ativa/passiva e funções da partícula `se`)*\n5. ⏳ **Aula 05:** **05 - Complemento nominal e adjunto adnominal** *(diferença prática + agente da passiva)*\n6. ⏳ **Aula 06:** **06 - Adjunto adverbial, aposto, vocativo e realce** *(termos acessórios, chamamento e expressão expletiva `é que`)*\n\n### Bloco B — Sintaxe do Período Composto (Relações entre orações)\n7. ⏳ **Aula 07:** **07 - Período composto por coordenação**\n8. ⏳ **Aula 08:** **08 - Orações subordinadas substantivas, adjetivas e relativos**\n9. ⏳ **Aula 09:** **09 - Orações subordinadas adverbiais**\n10. ⏳ **Aula 10:** **10 - Orações reduzidas**\n\n### Bloco C — Sintaxe de Relações e Pontuação (Aplicação da base)\n- **11. Pontuação:** **Uso da Vírgula**\n- **12. Concordância:** **Concordância Verbal e Nominal**\n- **13. Regência:** **Regência**\n- **14. Crase:** **Crase**\n", "mermaids": [], "quizzes": [], "visuals": ["{\n  \"version\": 1,\n  \"type\": \"compare\",\n  \"items\": [\n    {\n      \"title\": \"Papel 1: Sujeito\",\n      \"example\": \"O servidor assinou o documento.\",\n      \"description\": \"Quem assinou? O servidor.\",\n      \"color\": \"blue\"\n    },\n    {\n      \"title\": \"Papel 2: Objeto\",\n      \"example\": \"O diretor elogiou o servidor.\",\n      \"description\": \"Elogiou quem? O servidor.\",\n      \"color\": \"green\"\n    }\n  ]\n}"]}</script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -806,6 +906,225 @@ async function fetchRemoteProgress() {
 
     mermaid.initialize({ startOnLoad: false, theme: "default", securityLevel: "loose" });
     mermaid.run({ querySelector: ".mermaid" });
+
+    // Renderizador Study Visual (blocos ```visual)
+    (function renderAllStudyVisuals() {
+      function svAdd(parent, name, text, tag) {
+        const el = document.createElement(tag || "div");
+        el.className = "sv-" + name;
+        if (text !== undefined) el.textContent = text;
+        parent.append(el);
+        return el;
+      }
+      function svSemantic(role) {
+        const r = String(role || "").toLowerCase();
+        if (/erro|armadilha/.test(r)) return "red";
+        if (/sujeito/.test(r)) return "blue";
+        if (/adjunto/.test(r)) return "orange";
+        if (/objeto|complemento|agente da passiva/.test(r)) return "green";
+        if (/verbo|verbal|predicado/.test(r)) return "purple";
+        return "gray";
+      }
+      function svTint(el, color) {
+        const c = color || "gray";
+        el.style.setProperty("--sv-ink", c.startsWith("#") ? c : "var(--sv-" + c + ")");
+      }
+      function svSegment(parent, p, color) {
+        const c = color || p.color || svSemantic(p.role);
+        const el = svAdd(parent, "part");
+        svTint(el, c);
+        svAdd(el, "text", p.text);
+        if (p.role) svAdd(el, "role", p.role);
+        if (p.description) svAdd(el, "detail", p.description);
+        return el;
+      }
+      function svViewport(root, label) {
+        const box = svAdd(root, "viewport");
+        box.tabIndex = 0;
+        box.setAttribute("role", "region");
+        box.setAttribute("aria-label", label);
+        return box;
+      }
+      function svConnect(root, before, after) {
+        const box = svViewport(root, before.title + " → " + after.title);
+        svAdd(box, "caption", before.title);
+        const stage = svAdd(box, "flow");
+        const n = before.parts.length;
+        stage.style.setProperty("--sv-count", String(n));
+        const top = svAdd(stage, "row");
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 " + 100 * n + " 100");
+        svg.setAttribute("preserveAspectRatio", "none");
+        svg.setAttribute("aria-hidden", "true");
+        stage.append(svg);
+        const bottom = svAdd(stage, "row");
+        svAdd(box, "caption", after.title);
+        const targets = new Map(after.parts.map((p, j) => [p.id, j]));
+        const colors = new Map();
+        before.parts.forEach((p, i) => {
+          const j = targets.get(p.id);
+          const targetPart = after.parts[j] || {};
+          const color = p.color || targetPart.color || svSemantic(p.role);
+          colors.set(p.id, [i, color]);
+          const x = 100 * i + 50, y = 100 * j + 50;
+          const path = document.createElementNS(ns, "path");
+          path.setAttribute("d", "M" + x + " 0 C" + x + " 44 " + y + " 56 " + y + " 100");
+          path.setAttribute("vector-effect", "non-scaling-stroke");
+          svTint(path, color);
+          svg.append(path);
+        });
+        for (const [side, row] of [[before, top], [after, bottom]]) {
+          for (const p of side.parts) {
+            const pair = colors.get(p.id) || [0, "gray"];
+            const el = svSegment(row, p, pair[1]);
+            el.prepend(svAdd(el, "key", String(pair[0] + 1)));
+          }
+        }
+      }
+      const svRegistry = {
+        sentence: (root, data) => {
+          const line = svAdd(root, "sentence");
+          (data.parts || []).forEach((p) => svSegment(line, p));
+        },
+        reorder: (root, data) => {
+          const map = new Map((data.parts || []).map((p) => [p.id, p]));
+          svConnect(
+            root,
+            { title: data.beforeTitle, parts: data.parts },
+            {
+              title: data.afterTitle,
+              parts: (data.afterOrder || []).map((id) => {
+                const p = map.get(id) || { id, text: "" };
+                return Object.assign({}, p, { text: p.afterText !== undefined ? p.afterText : p.text });
+              })
+            }
+          );
+        },
+        compare: (root, data) => {
+          const grid = svAdd(root, "cards");
+          for (const item of (data.items || [])) {
+            const card = svAdd(grid, "card");
+            svTint(card, item.color || svSemantic(item.title));
+            svAdd(card, "role", item.title);
+            if (item.example !== undefined) svAdd(card, "example", item.example);
+            if (item.description !== undefined) svAdd(card, "detail", item.description);
+          }
+        },
+        transformation: (root, data) => svConnect(root, data.before, data.after),
+        steps: (root, data) => {
+          const list = svAdd(root, "steps", undefined, "ol");
+          (data.steps || []).forEach((s, i) => {
+            const item = svAdd(list, "step", undefined, "li");
+            svTint(item, s.color || "blue");
+            svAdd(item, "num", String(i + 1)).setAttribute("aria-hidden", "true");
+            svAdd(item, "text", s.title);
+            svAdd(item, "detail", s.description);
+          });
+        },
+        syntax: (root, data) => {
+          const tokens = data.tokens || [];
+          const annotations = data.annotations || [];
+          const box = svViewport(root, "Análise sintática");
+          const paper = svAdd(box, "paper");
+          const line = svAdd(paper, "line");
+          const words = tokens.map((text, i) => {
+            if (i && !/^[.,;:!?…)\]]/.test(text)) line.append(" ");
+            return svAdd(line, "word", text, "span");
+          });
+          const groups = annotations.map((note) => {
+            const from = note.from, to = note.to, label = note.label, position = note.position;
+            if (from > 0 && !/^[.,;:!?…)\]]/.test(tokens[from])) words[from].classList.add("sv-group-start");
+            if (from === to && to + 1 < words.length && !/^[.,;:!?…)\]]/.test(tokens[to + 1])) words[to + 1].classList.add("sv-after-single");
+            const bracket = svAdd(line, position);
+            const caption = svAdd(bracket, "label", label);
+            const color = note.color || svSemantic(label);
+            svTint(bracket, color);
+            bracket.setAttribute("aria-label", label + " — " + tokens.slice(from, to + 1).join(" "));
+            if (note.highlight !== undefined ? note.highlight : from === to) {
+              for (let i = from; i <= to; i++) {
+                words[i].classList.add("sv-mark");
+                svTint(words[i], color);
+              }
+            }
+            return { note, bracket, caption };
+          });
+          function layout() {
+            const base = line.getBoundingClientRect();
+            if (!base.width) return;
+            const scale = base.width / (parseFloat(window.getComputedStyle(line).width) || base.width);
+            const em = parseFloat(window.getComputedStyle(line).fontSize) || 16;
+            const rects = words.map((w) => w.getBoundingClientRect());
+            for (const g of groups) {
+              const width = (rects[g.note.to].right - rects[g.note.from].left) / scale;
+              g.caption.style.maxWidth = "clamp(5.45em, " + width + "px, 19em)";
+            }
+            let start = 0, end = base.width / scale;
+            const measured = groups.map((g) => {
+              const x = (rects[g.note.from].left - base.left) / scale;
+              const right = (rects[g.note.to].right - base.left) / scale;
+              const mid = (x + right) / 2;
+              const size = g.caption.getBoundingClientRect();
+              const radius = Math.max(right - x, size.width / scale + em * 0.1) / 2;
+              const left = mid - radius, last = mid + radius;
+              start = Math.min(start, left);
+              end = Math.max(end, last);
+              return {
+                note: g.note,
+                bracket: g.bracket,
+                x,
+                width: right - x,
+                left,
+                last,
+                height: size.height / scale,
+                level: g.note.level || 1
+              };
+            });
+            for (const side of ["top", "bottom"]) {
+              const rows = [];
+              const sorted = measured.filter((m) => m.note.position === side).sort((a, b) => a.level - b.level || a.left - b.left);
+              let height = em * 1.6;
+              for (const m of sorted) height = Math.max(height, m.height + em * 0.72);
+              for (const m of sorted) {
+                let lane = rows.findIndex((r) => r.level === m.level && r.end + em * 0.06 <= m.left);
+                if (lane < 0) lane = rows.push({ level: m.level, end: m.last }) - 1;
+                rows[lane].end = m.last;
+                Object.assign(m.bracket.style, {
+                  left: m.x + "px",
+                  width: m.width + "px",
+                  [side === "top" ? "bottom" : "top"]: "calc(100% + " + (lane * height + em * 0.12) + "px)"
+                });
+              }
+              paper.style[side === "top" ? "paddingTop" : "paddingBottom"] = rows.length * height + em * 0.3 + "px";
+            }
+            paper.style.paddingLeft = em * 0.4 - start + "px";
+            paper.style.paddingRight = end - base.width / scale + em * 0.4 + "px";
+          }
+          if (window.ResizeObserver) {
+            const obs = new ResizeObserver(layout);
+            [box, line, ...words, ...groups.map((g) => g.caption)].forEach((el) => obs.observe(el));
+          }
+          requestAnimationFrame(layout);
+        }
+      };
+
+      contentEl.querySelectorAll(".visual-slot").forEach((slot) => {
+        const idx = Number(slot.dataset.visualIdx);
+        const raw = (payload.visuals || [])[idx];
+        if (!raw) return;
+        const root = document.createElement("div");
+        root.className = "study-visual";
+        slot.replaceWith(root);
+        try {
+          const data = JSON.parse(raw);
+          if (!data || !svRegistry[data.type]) throw new Error("Tipo visual desconhecido");
+          if (data.title) svAdd(root, "heading", data.title);
+          svRegistry[data.type](root, data);
+        } catch (err) {
+          svAdd(root, "error", "Study Visual · " + (err && err.message ? err.message : "Erro no bloco"));
+        }
+      });
+    })();
 
     contentEl.querySelectorAll(".quiz-slot").forEach((slot) => {
       const idx = Number(slot.dataset.quizIdx);

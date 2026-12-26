@@ -506,6 +506,106 @@ body {
   white-space: nowrap;
 }
 .toast.show { opacity: 1; }
+
+/* Study Visual (blocos ```visual) */
+.study-visual {
+  --sv-blue: #185bb7;
+  --sv-purple: #7340b5;
+  --sv-orange: #a24808;
+  --sv-green: #08745b;
+  --sv-red: #bc313b;
+  --sv-gray: #526177;
+  --sv-fg: var(--text, #202936);
+  --sv-bg: var(--surface-2, #f4f6fa);
+  color: var(--sv-fg);
+  font-size: 0.98rem;
+  line-height: 1.45;
+  margin: 16px 0;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+[data-theme="dark"] .study-visual {
+  --sv-blue: #87baff;
+  --sv-purple: #c9a6ff;
+  --sv-orange: #ffb476;
+  --sv-green: #69dfb9;
+  --sv-red: #ff929c;
+  --sv-gray: #bdcada;
+  --sv-fg: var(--text, #edf1fa);
+  --sv-bg: var(--surface-2, #262c37);
+}
+.study-visual * { box-sizing: border-box; }
+.study-visual .sv-heading { font-weight: 700; margin-bottom: 0.65em; font-size: 1.05em; }
+.study-visual .sv-error { border-left: 3px solid var(--sv-red); padding: 0.6em 1em; background: var(--sv-bg); }
+.study-visual .sv-sentence { display: flex; gap: 0.45em; flex-wrap: wrap; }
+.study-visual .sv-part, .study-visual .sv-card {
+  background: var(--sv-bg);
+  background: color-mix(in srgb, var(--sv-ink) 10%, transparent);
+  border-radius: 0.45em;
+  padding: 0.6em 0.85em;
+  min-width: 0;
+}
+.study-visual .sv-part { flex: 1 1 auto; text-align: center; border-bottom: 2px solid var(--sv-ink); max-width: 100%; }
+.study-visual .sv-text { font-weight: 600; }
+.study-visual .sv-role, .study-visual .sv-caption { font-size: 0.91em; color: var(--sv-ink); font-weight: 650; }
+.study-visual .sv-detail { margin-top: 0.25em; font-size: 0.93em; }
+.study-visual .sv-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr)); gap: 0.75em; }
+.study-visual .sv-card { padding: 0.95em; border-top: 3px solid var(--sv-ink); }
+.study-visual .sv-example { font-weight: 600; margin: 0.45em 0; }
+.study-visual ol.sv-steps { list-style: none; padding: 0; margin: 0; }
+.study-visual li.sv-step { display: grid; grid-template-columns: 2em 1fr; column-gap: 0.6em; margin: 0.7em 0; padding: 0; }
+.study-visual .sv-num, .study-visual .sv-key {
+  background: var(--sv-ink);
+  color: var(--bg, #ffffff);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  width: 1.8em;
+  height: 1.8em;
+  line-height: 1;
+  grid-row: span 2;
+}
+.study-visual .sv-key { font-size: 0.83em; margin: 0 auto 0.3em; }
+.study-visual .sv-viewport { max-width: 100%; overflow-x: auto; padding: 0.2em 0; overscroll-behavior-x: contain; }
+.study-visual .sv-caption { color: var(--sv-gray); position: sticky; left: 0; padding: 0.35em 0; }
+.study-visual .sv-flow { min-width: calc(var(--sv-count) * 7em); width: 100%; }
+.study-visual .sv-row { display: grid; grid-template-columns: repeat(var(--sv-count), minmax(0, 1fr)); }
+.study-visual .sv-row .sv-part { margin: 0 0.15em; padding: 0.55em 0.35em; }
+.study-visual .sv-flow svg { display: block; width: 100%; height: 3.4em; fill: none; }
+.study-visual .sv-flow path { stroke: var(--sv-ink); stroke-width: 2; }
+.study-visual .sv-paper { width: max-content; margin: auto; }
+.study-visual .sv-line { width: max-content; position: relative; white-space: pre; font-size: 1.08em; line-height: 1.45; word-spacing: 0.08em; }
+.study-visual .sv-word { display: inline-block; white-space: pre; }
+.study-visual .sv-group-start { margin-left: .32em; }
+.study-visual .sv-after-single { margin-left: 1.15em; }
+.study-visual .sv-mark { font-weight: 700; color: var(--sv-ink); text-decoration: underline; text-underline-offset: 0.17em; }
+.study-visual :is(.sv-top, .sv-bottom) { position: absolute; color: var(--sv-ink); height: 0.36em; border: solid currentColor; border-width: 0 1.6px; word-spacing: normal; }
+.study-visual .sv-top { border-top-width: 1.6px; border-radius: 0.18em 0.18em 0 0; }
+.study-visual .sv-bottom { border-bottom-width: 1.6px; border-radius: 0 0 0.18em 0.18em; }
+.study-visual .sv-label {
+  text-wrap: balance;
+  overflow-wrap: normal;
+  min-width: min-content;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.82em;
+  font-weight: 600;
+  line-height: 1.25;
+  width: max-content;
+  max-width: 19em;
+  white-space: normal;
+  text-align: center;
+}
+.study-visual .sv-top .sv-label { bottom: calc(100% + 0.25em); }
+.study-visual .sv-bottom .sv-label { top: calc(100% + 0.25em); }
 </style>
   <script>
     (function() {
@@ -579,7 +679,7 @@ body {
 </div>
 
 
-  <script id="note-payload" type="application/json">{"nota_path": "LEIS/PDPJ-Todas/Portaria CNJ n 396 -2021.md", "publicado_em": "2026-12-26", "markdown": "> Painel PDPJ-Br: **Mapa PDPJ** | Relacionados: **PPINC-PJ (Portaria CNJ 162/2021)** • **MoReq-Jus (Resolução CNJ 522/2023)**\n\n## 1. Abrangência (Exceção do STF), Visão, Objetivos e Ações da ENSEC-PJ\n\n> [!abstract] Resumo em 30 segundos\n> A **Resolução CNJ nº 396/2021** institui a **ENSEC-PJ** para os órgãos do Poder Judiciário, **à exceção do STF**, com implementação **obrigatória** (não recomendatória) e aplicável também a soluções que **não** tratem de processo eletrônico (**atividades-fim e administrativas**). A **Visão** é alcançar a **excelência**; para as **infraestruturas críticas**, exigem-se **SGSI baseado em riscos**, **ETIR**, **backups automáticos e segregados**, **prática em gestão de incidentes** e **testes de conformidade ao menos semestrais**.\n\n**Por que isso cai em prova?** Mais da metade das questões dessa resolução giram em torno de três pegadinhas diretas: esquecer a **exceção do STF**, misturar **Visão**, **Objetivos (Art. 6º)** e **Ações (Art. 9º)**, ou trocar os termos literais do Art. 11 (*backup automático* e *testes semestrais*).\n\n\n<div class=\"mermaid-slot\" data-mermaid-idx=\"0\"><\/div>\n\n\n### O que a ENSEC-PJ Contempla (Art. 1º) e Natureza Obrigatória (Art. 8º)\n- **Exceção absoluta do STF:** qualquer frase que diga *\"todos os órgãos do Poder Judiciário\"* **sem excetuar o STF** está **errada**.\n- **Escopo amplo (Art. 1º, parágrafo único):** abrange segurança da informação ampla, **segurança física** e proteção de dados pessoais/institucionais e de ativos de TI em geral, ações para assegurar **disponibilidade, integridade, confidencialidade e autenticidade**, continuidade das **atividades-fim e administrativas** (inclusive sistemas fora do processo judicial eletrônico) e ações de **planejamento, sistematização e normatização** em cibersegurança.\n- **Cumprimento obrigatório (Art. 8º):** os órgãos (exceto STF) **devem colocar em prática** as ações — não têm caráter recomendatório.\n\n### Visão vs. 4 Objetivos vs. 4 Ações vs. Infraestruturas Críticas\n\n| Dispositivo | Texto Certo na Resolução | Como as Questões Tentam Enganar |\n| :--- | :--- | :--- |\n| **Visão (Art. 4º)** | Alcançar a **excelência** em segurança cibernética | Colocar \"alcançar a excelência\" como *objetivo* do Art. 6º |\n| **4 Objetivos (Art. 6º)** | 1) Judiciário seguro e **inclusivo**; 2) **Resiliência** às ameaças; 3) **Governança** e coordenação integrada; 4) **Manutenção e continuidade** dos serviços ou **restabelecimento no menor tempo possível** | Inserir \"instituir o CGSI-PJ\" ou ações do Art. 9º como se fossem objetivos |\n| **4 Ações (Art. 9º)** | 1) Fortalecer **governança cibernética**; 2) Elevar segurança das **infraestruturas críticas**; 3) **Rede de cooperação**; 4) **Modelo centralizado** de governança cibernética nacional | Trocar por \"*governança corporativa*\", \"*requisitos funcionais críticos*\" ou \"*modelo distribuído*\" |\n| **Governança e Infra Crítica (Arts. 10–11)** | **SGSI baseado em riscos**; manter **ETIR**; logs consolidados; **cópias de segurança atualizadas e segregadas de forma automática** em local protegido; **testes de conformidade ao menos semestrais**; **prática em gestão de incidentes** | Trocar backup **automático** por \"*manual*\" e testes **semestrais** por \"*anuais*\" ou \"*semanais*\" |\n\n**Na prática:** se um sistema de folha/RH de um tribunal cair por ataque, ele está protegido pela Resolução 396/2021 (pois ela cobre **atividades administrativas**, não só processo eletrônico), exigindo restauração rápida a partir de **cópias de segurança automáticas e segregadas** (Art. 11, VI).\n\n> [!warning] Armadilhas de Prova\n> - ❌ **O que a prova diz:** *\"Todos os órgãos do Poder Judiciário devem implementar as ações recomendatórias da ENSEC-PJ, incluindo fortalecer a governança corporativa e os requisitos funcionais críticos.\"*\n>   ✅ **A verdade:** **Exclui-se o STF**, as ações são **obrigatórias** (*devem colocar em prática*) e o Art. 9º fala em **governança cibernética** e **infraestruturas críticas**.\n> - ❌ **O que a prova diz:** *\"Para elevar a segurança das infraestruturas críticas, realizam-se backups manuais e testes de conformidade semanais ou anuais.\"*\n>   ✅ **A verdade:** As cópias de segurança são atualizadas e segregadas de forma **automática**, e os testes de conformidade ocorrem ao menos **semestralmente**.\n\n\n<div class=\"quiz-slot\" data-quiz-idx=\"0\"><\/div>\n\n\n[1](https://www.tecconcursos.com.br/questoes/2275966) | [2](https://www.tecconcursos.com.br/questoes/3255414) | [3](https://www.tecconcursos.com.br/questoes/2214569)\n\n---\n\n## 2. Modelo Centralizado, CGSI-PJ, Rede de Cooperação e Estrutura Local (Arts. 12 a 21)\n\n> [!abstract] Resumo em 30 segundos\n> O **CNJ** coordena o **modelo centralizado de governança nacional** (cujo objetivo recorrente em prova é **estabelecer rotinas de verificações de conformidade**). O **CGSI-PJ** (nacional) assessora o CNJ sob coordenação de **representante do CNJ designado pela Presidência**, enquanto a **Rede de Cooperação** fortalece o **CPTRIC-PJ** e amplia parcerias externas. Em cada tribunal (exceto STF), a governança cabe à **alta administração** e a estrutura de SI é **desvinculada da área de TIC**.\n\n**Por que isso cai em prova?** Porque a norma separa claramente **quem manda no nível nacional** (`CNJ` / `CGSI-PJ` / `CPTRIC-PJ`) de **quem manda dentro de cada tribunal** (`Alta Administração` / `CGSI local` / `Estrutura de SI`), e as questões trocam sistematicamente os coordenadores e os objetivos do Art. 12 com os do Art. 18.\n\n\n<div class=\"mermaid-slot\" data-mermaid-idx=\"1\"><\/div>\n\n\n### Comparativo Cirúrgico: Modelo Centralizado vs. CGSI-PJ vs. Rede vs. Tribunal\n\n| Estrutura | Quem Coordena / Subordinação | Alvos Favoritos das Questões |\n| :--- | :--- | :--- |\n| **Modelo Centralizado** (Arts. 12–13) | Coordenado pelo **CNJ** (nunca pelo STF!) | Objetivo-chave: **estabelecer rotinas de verificações de conformidade** (Art. 12, IV) e padrão unificado de maturidade |\n| **CGSI-PJ Nacional** (Arts. 14–17) | **Representante do CNJ designado pela Presidência** | Assessora o CNJ; reúne-se **ordinariamente semestralmente**; **poderá convidar** (não é dever convocar!) MP, Forças Armadas, segurança pública e especialistas |\n| **Rede de Cooperação** (Art. 18) | Canal técnico central: **CPTRIC-PJ do CNJ** | **Fortalecer o CPTRIC-PJ**; acompanhamento contínuo e proativo; **compartilhar** incidentes; **exercícios cibernéticos** com múltiplos entes; incentivar **ETIR**; parceria com Executivo, Legislativo, MP, polícia judiciária, setor privado e **meio acadêmico**; reporte obrigatório ao CPTRIC-PJ |\n| **Governança e CGSI Local** (Arts. 19–21) | Governança = **Alta Administração**; CGSI local = **autoridade de SI do órgão** | Estrutura de SI **subordinada diretamente à alta administração e desvinculada da área de TIC** |\n\n**Na prática:** quando uma questão pergunta *\"qual é o objetivo do Modelo Centralizado (Art. 12)?\"*, procure **rotinas de verificações de conformidade** (ou padrão de maturidade unificado). Quando pergunta *\"qual é o objetivo da Rede de Cooperação (Art. 18)?\"*, procure **fortalecer o CPTRIC-PJ**, **realizar exercícios cibernéticos** ou **ampliar parcerias** (inclusive com setor privado e meio acadêmico).\n\n> [!warning] Armadilhas de Prova\n> - ❌ **O que a prova diz:** *\"As ações de governança nacional são coordenadas pela Secretaria de TIC do STF, e o CGSI-PJ nacional é coordenado pela autoridade de SI de cada órgão.\"*\n>   ✅ **A verdade:** Quem coordena a governança nacional é o **CNJ** (Art. 13). O **CGSI-PJ** (nacional) é coordenado por **representante do CNJ designado pela Presidência**; a autoridade local de SI coordena apenas o **CGSI local** do seu tribunal (Art. 20, § 1º).\n> - ❌ **O que a prova diz:** *\"A Rede de Cooperação avalia ameaças exclusivamente por auditorias independentes e mantém centralização e sigilo sobre incidentes, cabendo à área de TIC realizar a governança local.\"*\n>   ✅ **A verdade:** A Rede atua por **acompanhamento contínuo/proativo** e **compartilhamento** de informações sobre incidentes (Art. 18, I e II), e a governança local cabe à **alta administração** (Art. 19).\n\n\n<div class=\"quiz-slot\" data-quiz-idx=\"1\"><\/div>\n\n\n[1](https://www.tecconcursos.com.br/questoes/2267834) | [2](https://www.tecconcursos.com.br/questoes/2817246) | [3](https://www.tecconcursos.com.br/questoes/2907511)\n\n---\n\n## 3. PSEC-PJ (4 Instrumentos), Política Local (Art. 28) e Gestão de Usuários (Art. 29)\n\n> [!abstract] Resumo em 30 segundos\n> A **PSEC-PJ** possui exatamente **4 instrumentos** (**ENSEC-PJ, PPINC-PJ, PGCC-PJ e PIILC-PJ** — o **CGSI-PJ não é instrumento!**). Na Política de Segurança local (Art. 28), cada tribunal (exceto STF) deve fixar **requisitos mínimos de segurança em contratações/acordos** e **comunicar/articular ações com a alta administração**. Já a **gestão de usuários** (Art. 29) compreende gerenciamento de **identidades, acessos e privilégios**, com padrão de **login único** disciplinado por **ato do Presidente do CNJ**.\n\n**Por que isso cai em prova?** Porque são três listas curtas e literais (Arts. 25, 28 e 29) onde as provas trocam apenas uma palavra (*\"CGSI-PJ\"* infiltrado nos instrumentos, *\"área de tecnologia\"* no lugar de *alta administração*, ou *\"permissões/credenciais/senhas\"* no lugar de *identidades, acessos e privilégios*).\n\n\n<div class=\"mermaid-slot\" data-mermaid-idx=\"2\"><\/div>\n\n\n### Os 4 Instrumentos da PSEC-PJ (Arts. 25–27) e Orçamento (Arts. 30–31)\n\n| Instrumento (Art. 25) | Papel na Resolução (Art. 26) |\n| :--- | :--- |\n| **1. ENSEC-PJ** | Estratégia Nacional com visão, objetivos e ações para elevar a maturidade |\n| **2. PPINC-PJ** | Diretrizes para **prevenção** a incidentes cibernéticos em seu mais alto nível |\n| **3. PGCC-PJ** | **Complementa o PPINC-PJ** em **crises** (comprometimento em **larga escala ou longo período**; aciona Comitê de Crise) |\n| **4. PIILC-PJ** | Procedimentos básicos de **coleta/preservação de evidências** e comunicação para persecução penal |\n\n- **Quem revisa protocolos e disciplina login único e cultura (PCESC-PJ)?** Sempre **ato do Presidente do CNJ** (Arts. 25, 29 e 30).\n- **Orçamento (Art. 31):** recursos estratégicos discriminados em **rubrica específica** para permitir avaliação clara dos investimentos pela Governança Nacional.\n\n### Ações da POSIC do Tribunal (Art. 28) e Tríplice Gestão de Usuários (Art. 29)\n- **6 ações obrigatórias na POSIC de cada tribunal, exceto STF (Art. 28):**\n  1. Gestão dos Ativos de Informação e da Política de Controle de Acesso;\n  2. Controles para tratamento de informações **com restrição de acesso**;\n  3. Treinamento contínuo e **certificação internacional** dos profissionais diretamente envolvidos em cibersegurança;\n  4. **Requisitos mínimos de segurança cibernética nas contratações e nos acordos** que envolvam comunicação com outros órgãos;\n  5. Soluções de **criptografia**, ampliando o uso de assinatura eletrônica;\n  6. **Comunicar e articular as ações de segurança da informação com a alta administração do órgão**.\n- **Tríplice Gestão de Usuários (Art. 29):** composta estritamente de gerenciamento de **1) identidades**, **2) acessos** e **3) privilégios**.\n\n**Na prática:** se uma alternativa disser que a POSIC do tribunal deve *\"garantir que as informações sejam mantidas totalmente seguras\"* ou *\"articular ações com a área de tecnologia\"*, risque na hora: não existe segurança 100% absoluta, e a articulação do Art. 28, VI é com a **alta administração**.\n\n> [!warning] Armadilhas de Prova\n> - ❌ **O que a prova diz:** *\"O CGSI-PJ é um dos quatro instrumentos da PSEC-PJ, e a gestão de usuários divide-se em gerenciamento de permissões, credenciais e senhas.\"*\n>   ✅ **A verdade:** **CGSI-PJ** é comitê colegiado, **não** instrumento (os 4 são ENSEC-PJ, PPINC-PJ, PGCC-PJ e PIILC-PJ). A gestão de usuários compõe-se de **identidades, acessos e privilégios**.\n> - ❌ **O que a prova diz:** *\"O padrão de login único é definido pelo gestor de TIC do STF, e a POSIC local cria controles para informações sem restrição de acesso e soluções de anonimização.\"*\n>   ✅ **A verdade:** O padrão de login único é definido por **ato do Presidente do CNJ** (Art. 29, parágrafo único), e o Art. 28 exige controles para informações **com restrição de acesso** e soluções de **criptografia**.\n\n\n<div class=\"quiz-slot\" data-quiz-idx=\"2\"><\/div>\n\n\n[1](https://www.tecconcursos.com.br/questoes/2293909) | [2](https://www.tecconcursos.com.br/questoes/2152714) | [3](https://www.tecconcursos.com.br/questoes/2132606)\n\n---\n\n## Referências\n- **Caderno CNJ 396_2021.pdf**\n- **Questões - Portaria CNJ n 396 -2021**\n", "mermaids": ["flowchart TD\n    R[\"⚖️ Resolução CNJ 396/2021 - ENSEC-PJ\"] --> A[\"🏛️ Abrangência: Órgãos do Judiciário EXCETO o STF / Fim e Administrativas\"]\n    R --> V[\"🎯 Visão - Art. 4: Alcançar a EXCELÊNCIA em segurança cibernética\"]\n    R --> O[\"📌 4 Objetivos - Art. 6: Seguro/inclusivo, Resiliência, Governança e Continuidade\"]\n    R --> AC[\"⚡ 4 Ações Obrigatórias - Art. 8 e 9: Governança cibernética, Infraestrutura crítica, Rede e Modelo centralizado\"]\n\n    AC --> IC[\"🛡️ Art. 10 e 11: SGSI baseado em riscos, ETIR, Backup automático segregado, Prática em incidentes e Testes semestrais\"]\n\n    classDef base fill:#eceff1,stroke:#455a64,color:#263238\n    classDef alerta fill:#fff3e0,stroke:#ef6c00,color:#e65100\n    classDef azul fill:#e3f2fd,stroke:#1565c0,color:#0d47a1\n    classDef verde fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20\n    class R,O base\n    class A,V alerta\n    class AC azul\n    class IC verde", "flowchart TD\n    subgraph NAC[\"🏛️ Governança Nacional - Arts. 12 a 18\"]\n        CNJ[\"⚖️ CNJ: Órgão central que coordena a governança nacional\"] --> MOD[\"📏 Modelo Centralizado: Rotinas de verificações de conformidade e padrão de maturidade\"]\n        CNJ --> CGSIPJ[\"👥 CGSI-PJ: Assessora CNJ / Coord. por representante do CNJ designado pela Presidência\"]\n        CNJ --> REDE[\"🌐 Rede de Cooperação: Fortalece CPTRIC-PJ, exercícios e parcerias amplas\"]\n    end\n\n    subgraph LOC[\"🏢 Governança em Cada Tribunal, exceto STF - Arts. 19 a 21\"]\n        AA[\"👔 Alta Administração: Realiza a governança da SI\"] --> CGSI[\"📋 CGSI Local: Coord. pela autoridade responsável pela SI no órgão\"]\n        AA --> ESI[\"🛡️ Estrutura de SI: Subordinada à Alta Administração e DESVINCULADA da TIC\"]\n    end\n\n    classDef nac fill:#e3f2fd,stroke:#1565c0,color:#0d47a1\n    classDef loc fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20\n    classDef alerta fill:#fff3e0,stroke:#ef6c00,color:#e65100\n    class CNJ,MOD,CGSIPJ,REDE nac\n    class AA,CGSI loc\n    class ESI alerta", "flowchart LR\n    P[\"📜 PSEC-PJ - Art. 25\"] --> I[\"4 Instrumentos: ENSEC-PJ + PPINC-PJ + PGCC-PJ + PIILC-PJ\"]\n    T[\"🏢 POSIC do Tribunal - Art. 28\"] --> T1[\"Ativos/Acessos + Restrição + Certificação + Contratações + Criptografia + Articular com Alta Administração\"]\n    U[\"👤 Gestão de Usuários - Art. 29\"] --> U1[\"Identidades + Acessos + Privilégios -> Login único por ato do Presidente do CNJ\"]\n\n    classDef azul fill:#e3f2fd,stroke:#1565c0,color:#0d47a1\n    classDef verde fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20\n    class P,T,U azul\n    class I,T1,U1 verde"], "quizzes": [[{"id": 1, "question": "Segundo o Art. 9º da Resolução CNJ nº 396/2021, quais itens correspondem exatamente a duas das quatro ações da ENSEC-PJ?", "type": "choice", "options": ["a) Fortalecer a governança corporativa e elevar os requisitos funcionais críticos.", "b) Estabelecer rede de cooperação do Judiciário e estabelecer modelo centralizado de governança cibernética nacional.", "c) Estabelecer modelo distribuído de governança e realizar backups manuais.", "d) Alcançar a excelência como objetivo operacional e incluir obrigatoriamente o STF."], "answer": "b", "comment": "As 4 ações do Art. 9º são: fortalecer a governança cibernética, elevar a segurança das infraestruturas críticas, estabelecer rede de cooperação e estabelecer modelo centralizado de governança cibernética nacional."}, {"id": 2, "question": "A Resolução CNJ nº 396/2021 aplica-se também a soluções tecnológicas administrativas que não tratem de processo judicial eletrônico, sendo suas ações obrigatórias para os órgãos do Judiciário, exceto o STF.", "type": "truefalse", "answer": true, "comment": "Verdadeiro. O Art. 1º, parágrafo único, V contempla a continuidade das atividades-fim e administrativas, e o Art. 8º torna as ações obrigatórias para todo o Judiciário, à exceção do STF."}, {"id": 3, "question": "Para elevar o nível de segurança das infraestruturas críticas (Art. 11), os órgãos abrangidos pela norma devem:", "type": "choice", "options": ["a) Realizar testes de conformidade anualmente e cópias de segurança manuais.", "b) Providenciar cópias de segurança atualizadas e segregadas de forma automática em local protegido e testes ao menos semestrais.", "c) Inviabilizar a análise consolidada de logs de auditoria por motivo de sigilo.", "d) Evitar a troca de informações com outros órgãos públicos e com o setor privado."], "answer": "b", "comment": "O Art. 11 exige backups atualizados e segregados de forma automática em local protegido (VI), testes de conformidade ao menos semestrais (X), logs consolidados (IV) e troca colaborativa de informações (XII)."}], [{"id": 1, "question": "Quem coordena as ações da governança nacional em segurança cibernética (Art. 13) e quem coordena o Comitê Gestor nacional (CGSI-PJ, Art. 15, § 1º)?", "type": "choice", "options": ["a) A Secretaria de TIC do STF coordena ambos.", "b) O CNJ coordena a governança nacional, e um representante do CNJ designado pela Presidência coordena o CGSI-PJ.", "c) O CPTRIC-PJ coordena a governança nacional, e a autoridade local de SI coordena o CGSI-PJ.", "d) A área de TIC de cada tribunal coordena em rodízio anual."], "answer": "b", "comment": "O CNJ é o órgão central que coordena a governança nacional (Art. 13), e o CGSI-PJ é coordenado por representante do CNJ designado pela Presidência (Art. 15, § 1º)."}, {"id": 2, "question": "Entre os objetivos da Rede de Cooperação do Judiciário (Art. 18) estão fortalecer o CPTRIC-PJ, realizar exercícios cibernéticos com múltiplos entes e ampliar parceria com outros Poderes, MP, polícia judiciária, setor privado e meio acadêmico.", "type": "truefalse", "answer": true, "comment": "Verdadeiro. Esses são exatamente os incisos III, IV e VIII do Art. 18 (cobrados literalmente em provas de tribunais)."}, {"id": 3, "question": "Qual objetivo pertence especificamente ao Modelo Centralizado de Governança Nacional na segurança cibernética (Art. 12)?", "type": "choice", "options": ["a) Estabelecer rotinas de verificações de conformidade em segurança cibernética.", "b) Manter em sigilo absoluto as vulnerabilidades detectadas para evitar cooperação externa.", "c) Subordinar a unidade de segurança da informação à diretoria de TIC de cada tribunal.", "d) Tornar obrigatória a convocação das Forças Armadas nas reuniões mensais."], "answer": "a", "comment": "Estabelecer rotinas de verificações de conformidade em segurança cibernética é o inciso IV do Art. 12 (Modelo Centralizado)."}], [{"id": 1, "question": "A Política de Segurança Cibernética do Poder Judiciário (PSEC-PJ) estabelece quatro instrumentos no Art. 25. Qual item NÃO faz parte desse conjunto?", "type": "choice", "options": ["a) Protocolo de Investigação para Ilícitos Cibernéticos (PIILC-PJ).", "b) Estratégia Nacional de Segurança Cibernética (ENSEC-PJ).", "c) Protocolo de Gerenciamento de Crises Cibernéticas (PGCC-PJ).", "d) Comitê Gestor de Segurança da Informação do Poder Judiciário (CGSI-PJ)."], "answer": "d", "comment": "Os 4 instrumentos do Art. 25 são ENSEC-PJ, PPINC-PJ, PGCC-PJ e PIILC-PJ. O CGSI-PJ é um comitê assessor (Art. 14), não um instrumento da política."}, {"id": 2, "question": "Cada órgão do Poder Judiciário, com exceção do STF, deve implementar gestão de usuários composta por gerenciamento de identidades, de acessos e de privilégios, disciplinada por ato do Presidente do CNJ.", "type": "truefalse", "answer": true, "comment": "Verdadeiro. Essa é a literalidade do Art. 29 e seu parágrafo único (que define o padrão de login único por ato do Presidente do CNJ)."}, {"id": 3, "question": "Segundo o Art. 28 da Resolução CNJ nº 396/2021, cada tribunal (exceto o STF) deverá estabelecer em sua Política de Segurança da Informação ações para:", "type": "choice", "options": ["a) Garantir que todas as informações sejam mantidas totalmente imunes a qualquer incidente.", "b) Criar controles apenas para informações sem restrição de acesso.", "c) Estabelecer requisitos mínimos de segurança nas contratações/acordos e articular as ações de SI com a alta administração.", "d) Comunicar e articular as ações exclusivamente com a equipe técnica de infraestrutura."], "answer": "c", "comment": "Os incisos IV e VI do Art. 28 preveem requisitos mínimos em contratações/acordos com outros órgãos e articulação das ações de SI com a alta administração do órgão."}]]}</script>
+  <script id="note-payload" type="application/json">{"nota_path": "LEIS/PDPJ-Todas/Portaria CNJ n 396 -2021.md", "publicado_em": "2026-12-26", "markdown": "> Painel PDPJ-Br: **Mapa PDPJ** | Relacionados: **PPINC-PJ (Portaria CNJ 162/2021)** • **MoReq-Jus (Resolução CNJ 522/2023)**\n\n## 1. Abrangência (Exceção do STF), Visão, Objetivos e Ações da ENSEC-PJ\n\n> [!abstract] Resumo em 30 segundos\n> A **Resolução CNJ nº 396/2021** institui a **ENSEC-PJ** para os órgãos do Poder Judiciário, **à exceção do STF**, com implementação **obrigatória** (não recomendatória) e aplicável também a soluções que **não** tratem de processo eletrônico (**atividades-fim e administrativas**). A **Visão** é alcançar a **excelência**; para as **infraestruturas críticas**, exigem-se **SGSI baseado em riscos**, **ETIR**, **backups automáticos e segregados**, **prática em gestão de incidentes** e **testes de conformidade ao menos semestrais**.\n\n**Por que isso cai em prova?** Mais da metade das questões dessa resolução giram em torno de três pegadinhas diretas: esquecer a **exceção do STF**, misturar **Visão**, **Objetivos (Art. 6º)** e **Ações (Art. 9º)**, ou trocar os termos literais do Art. 11 (*backup automático* e *testes semestrais*).\n\n\n<div class=\"mermaid-slot\" data-mermaid-idx=\"0\"><\/div>\n\n\n### O que a ENSEC-PJ Contempla (Art. 1º) e Natureza Obrigatória (Art. 8º)\n- **Exceção absoluta do STF:** qualquer frase que diga *\"todos os órgãos do Poder Judiciário\"* **sem excetuar o STF** está **errada**.\n- **Escopo amplo (Art. 1º, parágrafo único):** abrange segurança da informação ampla, **segurança física** e proteção de dados pessoais/institucionais e de ativos de TI em geral, ações para assegurar **disponibilidade, integridade, confidencialidade e autenticidade**, continuidade das **atividades-fim e administrativas** (inclusive sistemas fora do processo judicial eletrônico) e ações de **planejamento, sistematização e normatização** em cibersegurança.\n- **Cumprimento obrigatório (Art. 8º):** os órgãos (exceto STF) **devem colocar em prática** as ações — não têm caráter recomendatório.\n\n### Visão vs. 4 Objetivos vs. 4 Ações vs. Infraestruturas Críticas\n\n| Dispositivo | Texto Certo na Resolução | Como as Questões Tentam Enganar |\n| :--- | :--- | :--- |\n| **Visão (Art. 4º)** | Alcançar a **excelência** em segurança cibernética | Colocar \"alcançar a excelência\" como *objetivo* do Art. 6º |\n| **4 Objetivos (Art. 6º)** | 1) Judiciário seguro e **inclusivo**; 2) **Resiliência** às ameaças; 3) **Governança** e coordenação integrada; 4) **Manutenção e continuidade** dos serviços ou **restabelecimento no menor tempo possível** | Inserir \"instituir o CGSI-PJ\" ou ações do Art. 9º como se fossem objetivos |\n| **4 Ações (Art. 9º)** | 1) Fortalecer **governança cibernética**; 2) Elevar segurança das **infraestruturas críticas**; 3) **Rede de cooperação**; 4) **Modelo centralizado** de governança cibernética nacional | Trocar por \"*governança corporativa*\", \"*requisitos funcionais críticos*\" ou \"*modelo distribuído*\" |\n| **Governança e Infra Crítica (Arts. 10–11)** | **SGSI baseado em riscos**; manter **ETIR**; logs consolidados; **cópias de segurança atualizadas e segregadas de forma automática** em local protegido; **testes de conformidade ao menos semestrais**; **prática em gestão de incidentes** | Trocar backup **automático** por \"*manual*\" e testes **semestrais** por \"*anuais*\" ou \"*semanais*\" |\n\n**Na prática:** se um sistema de folha/RH de um tribunal cair por ataque, ele está protegido pela Resolução 396/2021 (pois ela cobre **atividades administrativas**, não só processo eletrônico), exigindo restauração rápida a partir de **cópias de segurança automáticas e segregadas** (Art. 11, VI).\n\n> [!warning] Armadilhas de Prova\n> - ❌ **O que a prova diz:** *\"Todos os órgãos do Poder Judiciário devem implementar as ações recomendatórias da ENSEC-PJ, incluindo fortalecer a governança corporativa e os requisitos funcionais críticos.\"*\n>   ✅ **A verdade:** **Exclui-se o STF**, as ações são **obrigatórias** (*devem colocar em prática*) e o Art. 9º fala em **governança cibernética** e **infraestruturas críticas**.\n> - ❌ **O que a prova diz:** *\"Para elevar a segurança das infraestruturas críticas, realizam-se backups manuais e testes de conformidade semanais ou anuais.\"*\n>   ✅ **A verdade:** As cópias de segurança são atualizadas e segregadas de forma **automática**, e os testes de conformidade ocorrem ao menos **semestralmente**.\n\n\n<div class=\"quiz-slot\" data-quiz-idx=\"0\"><\/div>\n\n\n[1](https://www.tecconcursos.com.br/questoes/2275966) | [2](https://www.tecconcursos.com.br/questoes/3255414) | [3](https://www.tecconcursos.com.br/questoes/2214569)\n\n---\n\n## 2. Modelo Centralizado, CGSI-PJ, Rede de Cooperação e Estrutura Local (Arts. 12 a 21)\n\n> [!abstract] Resumo em 30 segundos\n> O **CNJ** coordena o **modelo centralizado de governança nacional** (cujo objetivo recorrente em prova é **estabelecer rotinas de verificações de conformidade**). O **CGSI-PJ** (nacional) assessora o CNJ sob coordenação de **representante do CNJ designado pela Presidência**, enquanto a **Rede de Cooperação** fortalece o **CPTRIC-PJ** e amplia parcerias externas. Em cada tribunal (exceto STF), a governança cabe à **alta administração** e a estrutura de SI é **desvinculada da área de TIC**.\n\n**Por que isso cai em prova?** Porque a norma separa claramente **quem manda no nível nacional** (`CNJ` / `CGSI-PJ` / `CPTRIC-PJ`) de **quem manda dentro de cada tribunal** (`Alta Administração` / `CGSI local` / `Estrutura de SI`), e as questões trocam sistematicamente os coordenadores e os objetivos do Art. 12 com os do Art. 18.\n\n\n<div class=\"mermaid-slot\" data-mermaid-idx=\"1\"><\/div>\n\n\n### Comparativo Cirúrgico: Modelo Centralizado vs. CGSI-PJ vs. Rede vs. Tribunal\n\n| Estrutura | Quem Coordena / Subordinação | Alvos Favoritos das Questões |\n| :--- | :--- | :--- |\n| **Modelo Centralizado** (Arts. 12–13) | Coordenado pelo **CNJ** (nunca pelo STF!) | Objetivo-chave: **estabelecer rotinas de verificações de conformidade** (Art. 12, IV) e padrão unificado de maturidade |\n| **CGSI-PJ Nacional** (Arts. 14–17) | **Representante do CNJ designado pela Presidência** | Assessora o CNJ; reúne-se **ordinariamente semestralmente**; **poderá convidar** (não é dever convocar!) MP, Forças Armadas, segurança pública e especialistas |\n| **Rede de Cooperação** (Art. 18) | Canal técnico central: **CPTRIC-PJ do CNJ** | **Fortalecer o CPTRIC-PJ**; acompanhamento contínuo e proativo; **compartilhar** incidentes; **exercícios cibernéticos** com múltiplos entes; incentivar **ETIR**; parceria com Executivo, Legislativo, MP, polícia judiciária, setor privado e **meio acadêmico**; reporte obrigatório ao CPTRIC-PJ |\n| **Governança e CGSI Local** (Arts. 19–21) | Governança = **Alta Administração**; CGSI local = **autoridade de SI do órgão** | Estrutura de SI **subordinada diretamente à alta administração e desvinculada da área de TIC** |\n\n**Na prática:** quando uma questão pergunta *\"qual é o objetivo do Modelo Centralizado (Art. 12)?\"*, procure **rotinas de verificações de conformidade** (ou padrão de maturidade unificado). Quando pergunta *\"qual é o objetivo da Rede de Cooperação (Art. 18)?\"*, procure **fortalecer o CPTRIC-PJ**, **realizar exercícios cibernéticos** ou **ampliar parcerias** (inclusive com setor privado e meio acadêmico).\n\n> [!warning] Armadilhas de Prova\n> - ❌ **O que a prova diz:** *\"As ações de governança nacional são coordenadas pela Secretaria de TIC do STF, e o CGSI-PJ nacional é coordenado pela autoridade de SI de cada órgão.\"*\n>   ✅ **A verdade:** Quem coordena a governança nacional é o **CNJ** (Art. 13). O **CGSI-PJ** (nacional) é coordenado por **representante do CNJ designado pela Presidência**; a autoridade local de SI coordena apenas o **CGSI local** do seu tribunal (Art. 20, § 1º).\n> - ❌ **O que a prova diz:** *\"A Rede de Cooperação avalia ameaças exclusivamente por auditorias independentes e mantém centralização e sigilo sobre incidentes, cabendo à área de TIC realizar a governança local.\"*\n>   ✅ **A verdade:** A Rede atua por **acompanhamento contínuo/proativo** e **compartilhamento** de informações sobre incidentes (Art. 18, I e II), e a governança local cabe à **alta administração** (Art. 19).\n\n\n<div class=\"quiz-slot\" data-quiz-idx=\"1\"><\/div>\n\n\n[1](https://www.tecconcursos.com.br/questoes/2267834) | [2](https://www.tecconcursos.com.br/questoes/2817246) | [3](https://www.tecconcursos.com.br/questoes/2907511)\n\n---\n\n## 3. PSEC-PJ (4 Instrumentos), Política Local (Art. 28) e Gestão de Usuários (Art. 29)\n\n> [!abstract] Resumo em 30 segundos\n> A **PSEC-PJ** possui exatamente **4 instrumentos** (**ENSEC-PJ, PPINC-PJ, PGCC-PJ e PIILC-PJ** — o **CGSI-PJ não é instrumento!**). Na Política de Segurança local (Art. 28), cada tribunal (exceto STF) deve fixar **requisitos mínimos de segurança em contratações/acordos** e **comunicar/articular ações com a alta administração**. Já a **gestão de usuários** (Art. 29) compreende gerenciamento de **identidades, acessos e privilégios**, com padrão de **login único** disciplinado por **ato do Presidente do CNJ**.\n\n**Por que isso cai em prova?** Porque são três listas curtas e literais (Arts. 25, 28 e 29) onde as provas trocam apenas uma palavra (*\"CGSI-PJ\"* infiltrado nos instrumentos, *\"área de tecnologia\"* no lugar de *alta administração*, ou *\"permissões/credenciais/senhas\"* no lugar de *identidades, acessos e privilégios*).\n\n\n<div class=\"mermaid-slot\" data-mermaid-idx=\"2\"><\/div>\n\n\n### Os 4 Instrumentos da PSEC-PJ (Arts. 25–27) e Orçamento (Arts. 30–31)\n\n| Instrumento (Art. 25) | Papel na Resolução (Art. 26) |\n| :--- | :--- |\n| **1. ENSEC-PJ** | Estratégia Nacional com visão, objetivos e ações para elevar a maturidade |\n| **2. PPINC-PJ** | Diretrizes para **prevenção** a incidentes cibernéticos em seu mais alto nível |\n| **3. PGCC-PJ** | **Complementa o PPINC-PJ** em **crises** (comprometimento em **larga escala ou longo período**; aciona Comitê de Crise) |\n| **4. PIILC-PJ** | Procedimentos básicos de **coleta/preservação de evidências** e comunicação para persecução penal |\n\n- **Quem revisa protocolos e disciplina login único e cultura (PCESC-PJ)?** Sempre **ato do Presidente do CNJ** (Arts. 25, 29 e 30).\n- **Orçamento (Art. 31):** recursos estratégicos discriminados em **rubrica específica** para permitir avaliação clara dos investimentos pela Governança Nacional.\n\n### Ações da POSIC do Tribunal (Art. 28) e Tríplice Gestão de Usuários (Art. 29)\n- **6 ações obrigatórias na POSIC de cada tribunal, exceto STF (Art. 28):**\n  1. Gestão dos Ativos de Informação e da Política de Controle de Acesso;\n  2. Controles para tratamento de informações **com restrição de acesso**;\n  3. Treinamento contínuo e **certificação internacional** dos profissionais diretamente envolvidos em cibersegurança;\n  4. **Requisitos mínimos de segurança cibernética nas contratações e nos acordos** que envolvam comunicação com outros órgãos;\n  5. Soluções de **criptografia**, ampliando o uso de assinatura eletrônica;\n  6. **Comunicar e articular as ações de segurança da informação com a alta administração do órgão**.\n- **Tríplice Gestão de Usuários (Art. 29):** composta estritamente de gerenciamento de **1) identidades**, **2) acessos** e **3) privilégios**.\n\n**Na prática:** se uma alternativa disser que a POSIC do tribunal deve *\"garantir que as informações sejam mantidas totalmente seguras\"* ou *\"articular ações com a área de tecnologia\"*, risque na hora: não existe segurança 100% absoluta, e a articulação do Art. 28, VI é com a **alta administração**.\n\n> [!warning] Armadilhas de Prova\n> - ❌ **O que a prova diz:** *\"O CGSI-PJ é um dos quatro instrumentos da PSEC-PJ, e a gestão de usuários divide-se em gerenciamento de permissões, credenciais e senhas.\"*\n>   ✅ **A verdade:** **CGSI-PJ** é comitê colegiado, **não** instrumento (os 4 são ENSEC-PJ, PPINC-PJ, PGCC-PJ e PIILC-PJ). A gestão de usuários compõe-se de **identidades, acessos e privilégios**.\n> - ❌ **O que a prova diz:** *\"O padrão de login único é definido pelo gestor de TIC do STF, e a POSIC local cria controles para informações sem restrição de acesso e soluções de anonimização.\"*\n>   ✅ **A verdade:** O padrão de login único é definido por **ato do Presidente do CNJ** (Art. 29, parágrafo único), e o Art. 28 exige controles para informações **com restrição de acesso** e soluções de **criptografia**.\n\n\n<div class=\"quiz-slot\" data-quiz-idx=\"2\"><\/div>\n\n\n[1](https://www.tecconcursos.com.br/questoes/2293909) | [2](https://www.tecconcursos.com.br/questoes/2152714) | [3](https://www.tecconcursos.com.br/questoes/2132606)\n\n---\n\n## Referências\n- **Caderno CNJ 396_2021.pdf**\n- **Questões - Portaria CNJ n 396 -2021**\n", "mermaids": ["flowchart TD\n    R[\"⚖️ Resolução CNJ 396/2021 - ENSEC-PJ\"] --> A[\"🏛️ Abrangência: Órgãos do Judiciário EXCETO o STF / Fim e Administrativas\"]\n    R --> V[\"🎯 Visão - Art. 4: Alcançar a EXCELÊNCIA em segurança cibernética\"]\n    R --> O[\"📌 4 Objetivos - Art. 6: Seguro/inclusivo, Resiliência, Governança e Continuidade\"]\n    R --> AC[\"⚡ 4 Ações Obrigatórias - Art. 8 e 9: Governança cibernética, Infraestrutura crítica, Rede e Modelo centralizado\"]\n\n    AC --> IC[\"🛡️ Art. 10 e 11: SGSI baseado em riscos, ETIR, Backup automático segregado, Prática em incidentes e Testes semestrais\"]\n\n    classDef base fill:#eceff1,stroke:#455a64,color:#263238\n    classDef alerta fill:#fff3e0,stroke:#ef6c00,color:#e65100\n    classDef azul fill:#e3f2fd,stroke:#1565c0,color:#0d47a1\n    classDef verde fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20\n    class R,O base\n    class A,V alerta\n    class AC azul\n    class IC verde", "flowchart TD\n    subgraph NAC[\"🏛️ Governança Nacional - Arts. 12 a 18\"]\n        CNJ[\"⚖️ CNJ: Órgão central que coordena a governança nacional\"] --> MOD[\"📏 Modelo Centralizado: Rotinas de verificações de conformidade e padrão de maturidade\"]\n        CNJ --> CGSIPJ[\"👥 CGSI-PJ: Assessora CNJ / Coord. por representante do CNJ designado pela Presidência\"]\n        CNJ --> REDE[\"🌐 Rede de Cooperação: Fortalece CPTRIC-PJ, exercícios e parcerias amplas\"]\n    end\n\n    subgraph LOC[\"🏢 Governança em Cada Tribunal, exceto STF - Arts. 19 a 21\"]\n        AA[\"👔 Alta Administração: Realiza a governança da SI\"] --> CGSI[\"📋 CGSI Local: Coord. pela autoridade responsável pela SI no órgão\"]\n        AA --> ESI[\"🛡️ Estrutura de SI: Subordinada à Alta Administração e DESVINCULADA da TIC\"]\n    end\n\n    classDef nac fill:#e3f2fd,stroke:#1565c0,color:#0d47a1\n    classDef loc fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20\n    classDef alerta fill:#fff3e0,stroke:#ef6c00,color:#e65100\n    class CNJ,MOD,CGSIPJ,REDE nac\n    class AA,CGSI loc\n    class ESI alerta", "flowchart LR\n    P[\"📜 PSEC-PJ - Art. 25\"] --> I[\"4 Instrumentos: ENSEC-PJ + PPINC-PJ + PGCC-PJ + PIILC-PJ\"]\n    T[\"🏢 POSIC do Tribunal - Art. 28\"] --> T1[\"Ativos/Acessos + Restrição + Certificação + Contratações + Criptografia + Articular com Alta Administração\"]\n    U[\"👤 Gestão de Usuários - Art. 29\"] --> U1[\"Identidades + Acessos + Privilégios -> Login único por ato do Presidente do CNJ\"]\n\n    classDef azul fill:#e3f2fd,stroke:#1565c0,color:#0d47a1\n    classDef verde fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20\n    class P,T,U azul\n    class I,T1,U1 verde"], "quizzes": [[{"id": 1, "question": "Segundo o Art. 9º da Resolução CNJ nº 396/2021, quais itens correspondem exatamente a duas das quatro ações da ENSEC-PJ?", "type": "choice", "options": ["a) Fortalecer a governança corporativa e elevar os requisitos funcionais críticos.", "b) Estabelecer rede de cooperação do Judiciário e estabelecer modelo centralizado de governança cibernética nacional.", "c) Estabelecer modelo distribuído de governança e realizar backups manuais.", "d) Alcançar a excelência como objetivo operacional e incluir obrigatoriamente o STF."], "answer": "b", "comment": "As 4 ações do Art. 9º são: fortalecer a governança cibernética, elevar a segurança das infraestruturas críticas, estabelecer rede de cooperação e estabelecer modelo centralizado de governança cibernética nacional."}, {"id": 2, "question": "A Resolução CNJ nº 396/2021 aplica-se também a soluções tecnológicas administrativas que não tratem de processo judicial eletrônico, sendo suas ações obrigatórias para os órgãos do Judiciário, exceto o STF.", "type": "truefalse", "answer": true, "comment": "Verdadeiro. O Art. 1º, parágrafo único, V contempla a continuidade das atividades-fim e administrativas, e o Art. 8º torna as ações obrigatórias para todo o Judiciário, à exceção do STF."}, {"id": 3, "question": "Para elevar o nível de segurança das infraestruturas críticas (Art. 11), os órgãos abrangidos pela norma devem:", "type": "choice", "options": ["a) Realizar testes de conformidade anualmente e cópias de segurança manuais.", "b) Providenciar cópias de segurança atualizadas e segregadas de forma automática em local protegido e testes ao menos semestrais.", "c) Inviabilizar a análise consolidada de logs de auditoria por motivo de sigilo.", "d) Evitar a troca de informações com outros órgãos públicos e com o setor privado."], "answer": "b", "comment": "O Art. 11 exige backups atualizados e segregados de forma automática em local protegido (VI), testes de conformidade ao menos semestrais (X), logs consolidados (IV) e troca colaborativa de informações (XII)."}], [{"id": 1, "question": "Quem coordena as ações da governança nacional em segurança cibernética (Art. 13) e quem coordena o Comitê Gestor nacional (CGSI-PJ, Art. 15, § 1º)?", "type": "choice", "options": ["a) A Secretaria de TIC do STF coordena ambos.", "b) O CNJ coordena a governança nacional, e um representante do CNJ designado pela Presidência coordena o CGSI-PJ.", "c) O CPTRIC-PJ coordena a governança nacional, e a autoridade local de SI coordena o CGSI-PJ.", "d) A área de TIC de cada tribunal coordena em rodízio anual."], "answer": "b", "comment": "O CNJ é o órgão central que coordena a governança nacional (Art. 13), e o CGSI-PJ é coordenado por representante do CNJ designado pela Presidência (Art. 15, § 1º)."}, {"id": 2, "question": "Entre os objetivos da Rede de Cooperação do Judiciário (Art. 18) estão fortalecer o CPTRIC-PJ, realizar exercícios cibernéticos com múltiplos entes e ampliar parceria com outros Poderes, MP, polícia judiciária, setor privado e meio acadêmico.", "type": "truefalse", "answer": true, "comment": "Verdadeiro. Esses são exatamente os incisos III, IV e VIII do Art. 18 (cobrados literalmente em provas de tribunais)."}, {"id": 3, "question": "Qual objetivo pertence especificamente ao Modelo Centralizado de Governança Nacional na segurança cibernética (Art. 12)?", "type": "choice", "options": ["a) Estabelecer rotinas de verificações de conformidade em segurança cibernética.", "b) Manter em sigilo absoluto as vulnerabilidades detectadas para evitar cooperação externa.", "c) Subordinar a unidade de segurança da informação à diretoria de TIC de cada tribunal.", "d) Tornar obrigatória a convocação das Forças Armadas nas reuniões mensais."], "answer": "a", "comment": "Estabelecer rotinas de verificações de conformidade em segurança cibernética é o inciso IV do Art. 12 (Modelo Centralizado)."}], [{"id": 1, "question": "A Política de Segurança Cibernética do Poder Judiciário (PSEC-PJ) estabelece quatro instrumentos no Art. 25. Qual item NÃO faz parte desse conjunto?", "type": "choice", "options": ["a) Protocolo de Investigação para Ilícitos Cibernéticos (PIILC-PJ).", "b) Estratégia Nacional de Segurança Cibernética (ENSEC-PJ).", "c) Protocolo de Gerenciamento de Crises Cibernéticas (PGCC-PJ).", "d) Comitê Gestor de Segurança da Informação do Poder Judiciário (CGSI-PJ)."], "answer": "d", "comment": "Os 4 instrumentos do Art. 25 são ENSEC-PJ, PPINC-PJ, PGCC-PJ e PIILC-PJ. O CGSI-PJ é um comitê assessor (Art. 14), não um instrumento da política."}, {"id": 2, "question": "Cada órgão do Poder Judiciário, com exceção do STF, deve implementar gestão de usuários composta por gerenciamento de identidades, de acessos e de privilégios, disciplinada por ato do Presidente do CNJ.", "type": "truefalse", "answer": true, "comment": "Verdadeiro. Essa é a literalidade do Art. 29 e seu parágrafo único (que define o padrão de login único por ato do Presidente do CNJ)."}, {"id": 3, "question": "Segundo o Art. 28 da Resolução CNJ nº 396/2021, cada tribunal (exceto o STF) deverá estabelecer em sua Política de Segurança da Informação ações para:", "type": "choice", "options": ["a) Garantir que todas as informações sejam mantidas totalmente imunes a qualquer incidente.", "b) Criar controles apenas para informações sem restrição de acesso.", "c) Estabelecer requisitos mínimos de segurança nas contratações/acordos e articular as ações de SI com a alta administração.", "d) Comunicar e articular as ações exclusivamente com a equipe técnica de infraestrutura."], "answer": "c", "comment": "Os incisos IV e VI do Art. 28 preveem requisitos mínimos em contratações/acordos com outros órgãos e articulação das ações de SI com a alta administração do órgão."}]], "visuals": []}</script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -806,6 +906,225 @@ async function fetchRemoteProgress() {
 
     mermaid.initialize({ startOnLoad: false, theme: "default", securityLevel: "loose" });
     mermaid.run({ querySelector: ".mermaid" });
+
+    // Renderizador Study Visual (blocos ```visual)
+    (function renderAllStudyVisuals() {
+      function svAdd(parent, name, text, tag) {
+        const el = document.createElement(tag || "div");
+        el.className = "sv-" + name;
+        if (text !== undefined) el.textContent = text;
+        parent.append(el);
+        return el;
+      }
+      function svSemantic(role) {
+        const r = String(role || "").toLowerCase();
+        if (/erro|armadilha/.test(r)) return "red";
+        if (/sujeito/.test(r)) return "blue";
+        if (/adjunto/.test(r)) return "orange";
+        if (/objeto|complemento|agente da passiva/.test(r)) return "green";
+        if (/verbo|verbal|predicado/.test(r)) return "purple";
+        return "gray";
+      }
+      function svTint(el, color) {
+        const c = color || "gray";
+        el.style.setProperty("--sv-ink", c.startsWith("#") ? c : "var(--sv-" + c + ")");
+      }
+      function svSegment(parent, p, color) {
+        const c = color || p.color || svSemantic(p.role);
+        const el = svAdd(parent, "part");
+        svTint(el, c);
+        svAdd(el, "text", p.text);
+        if (p.role) svAdd(el, "role", p.role);
+        if (p.description) svAdd(el, "detail", p.description);
+        return el;
+      }
+      function svViewport(root, label) {
+        const box = svAdd(root, "viewport");
+        box.tabIndex = 0;
+        box.setAttribute("role", "region");
+        box.setAttribute("aria-label", label);
+        return box;
+      }
+      function svConnect(root, before, after) {
+        const box = svViewport(root, before.title + " → " + after.title);
+        svAdd(box, "caption", before.title);
+        const stage = svAdd(box, "flow");
+        const n = before.parts.length;
+        stage.style.setProperty("--sv-count", String(n));
+        const top = svAdd(stage, "row");
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 " + 100 * n + " 100");
+        svg.setAttribute("preserveAspectRatio", "none");
+        svg.setAttribute("aria-hidden", "true");
+        stage.append(svg);
+        const bottom = svAdd(stage, "row");
+        svAdd(box, "caption", after.title);
+        const targets = new Map(after.parts.map((p, j) => [p.id, j]));
+        const colors = new Map();
+        before.parts.forEach((p, i) => {
+          const j = targets.get(p.id);
+          const targetPart = after.parts[j] || {};
+          const color = p.color || targetPart.color || svSemantic(p.role);
+          colors.set(p.id, [i, color]);
+          const x = 100 * i + 50, y = 100 * j + 50;
+          const path = document.createElementNS(ns, "path");
+          path.setAttribute("d", "M" + x + " 0 C" + x + " 44 " + y + " 56 " + y + " 100");
+          path.setAttribute("vector-effect", "non-scaling-stroke");
+          svTint(path, color);
+          svg.append(path);
+        });
+        for (const [side, row] of [[before, top], [after, bottom]]) {
+          for (const p of side.parts) {
+            const pair = colors.get(p.id) || [0, "gray"];
+            const el = svSegment(row, p, pair[1]);
+            el.prepend(svAdd(el, "key", String(pair[0] + 1)));
+          }
+        }
+      }
+      const svRegistry = {
+        sentence: (root, data) => {
+          const line = svAdd(root, "sentence");
+          (data.parts || []).forEach((p) => svSegment(line, p));
+        },
+        reorder: (root, data) => {
+          const map = new Map((data.parts || []).map((p) => [p.id, p]));
+          svConnect(
+            root,
+            { title: data.beforeTitle, parts: data.parts },
+            {
+              title: data.afterTitle,
+              parts: (data.afterOrder || []).map((id) => {
+                const p = map.get(id) || { id, text: "" };
+                return Object.assign({}, p, { text: p.afterText !== undefined ? p.afterText : p.text });
+              })
+            }
+          );
+        },
+        compare: (root, data) => {
+          const grid = svAdd(root, "cards");
+          for (const item of (data.items || [])) {
+            const card = svAdd(grid, "card");
+            svTint(card, item.color || svSemantic(item.title));
+            svAdd(card, "role", item.title);
+            if (item.example !== undefined) svAdd(card, "example", item.example);
+            if (item.description !== undefined) svAdd(card, "detail", item.description);
+          }
+        },
+        transformation: (root, data) => svConnect(root, data.before, data.after),
+        steps: (root, data) => {
+          const list = svAdd(root, "steps", undefined, "ol");
+          (data.steps || []).forEach((s, i) => {
+            const item = svAdd(list, "step", undefined, "li");
+            svTint(item, s.color || "blue");
+            svAdd(item, "num", String(i + 1)).setAttribute("aria-hidden", "true");
+            svAdd(item, "text", s.title);
+            svAdd(item, "detail", s.description);
+          });
+        },
+        syntax: (root, data) => {
+          const tokens = data.tokens || [];
+          const annotations = data.annotations || [];
+          const box = svViewport(root, "Análise sintática");
+          const paper = svAdd(box, "paper");
+          const line = svAdd(paper, "line");
+          const words = tokens.map((text, i) => {
+            if (i && !/^[.,;:!?…)\]]/.test(text)) line.append(" ");
+            return svAdd(line, "word", text, "span");
+          });
+          const groups = annotations.map((note) => {
+            const from = note.from, to = note.to, label = note.label, position = note.position;
+            if (from > 0 && !/^[.,;:!?…)\]]/.test(tokens[from])) words[from].classList.add("sv-group-start");
+            if (from === to && to + 1 < words.length && !/^[.,;:!?…)\]]/.test(tokens[to + 1])) words[to + 1].classList.add("sv-after-single");
+            const bracket = svAdd(line, position);
+            const caption = svAdd(bracket, "label", label);
+            const color = note.color || svSemantic(label);
+            svTint(bracket, color);
+            bracket.setAttribute("aria-label", label + " — " + tokens.slice(from, to + 1).join(" "));
+            if (note.highlight !== undefined ? note.highlight : from === to) {
+              for (let i = from; i <= to; i++) {
+                words[i].classList.add("sv-mark");
+                svTint(words[i], color);
+              }
+            }
+            return { note, bracket, caption };
+          });
+          function layout() {
+            const base = line.getBoundingClientRect();
+            if (!base.width) return;
+            const scale = base.width / (parseFloat(window.getComputedStyle(line).width) || base.width);
+            const em = parseFloat(window.getComputedStyle(line).fontSize) || 16;
+            const rects = words.map((w) => w.getBoundingClientRect());
+            for (const g of groups) {
+              const width = (rects[g.note.to].right - rects[g.note.from].left) / scale;
+              g.caption.style.maxWidth = "clamp(5.45em, " + width + "px, 19em)";
+            }
+            let start = 0, end = base.width / scale;
+            const measured = groups.map((g) => {
+              const x = (rects[g.note.from].left - base.left) / scale;
+              const right = (rects[g.note.to].right - base.left) / scale;
+              const mid = (x + right) / 2;
+              const size = g.caption.getBoundingClientRect();
+              const radius = Math.max(right - x, size.width / scale + em * 0.1) / 2;
+              const left = mid - radius, last = mid + radius;
+              start = Math.min(start, left);
+              end = Math.max(end, last);
+              return {
+                note: g.note,
+                bracket: g.bracket,
+                x,
+                width: right - x,
+                left,
+                last,
+                height: size.height / scale,
+                level: g.note.level || 1
+              };
+            });
+            for (const side of ["top", "bottom"]) {
+              const rows = [];
+              const sorted = measured.filter((m) => m.note.position === side).sort((a, b) => a.level - b.level || a.left - b.left);
+              let height = em * 1.6;
+              for (const m of sorted) height = Math.max(height, m.height + em * 0.72);
+              for (const m of sorted) {
+                let lane = rows.findIndex((r) => r.level === m.level && r.end + em * 0.06 <= m.left);
+                if (lane < 0) lane = rows.push({ level: m.level, end: m.last }) - 1;
+                rows[lane].end = m.last;
+                Object.assign(m.bracket.style, {
+                  left: m.x + "px",
+                  width: m.width + "px",
+                  [side === "top" ? "bottom" : "top"]: "calc(100% + " + (lane * height + em * 0.12) + "px)"
+                });
+              }
+              paper.style[side === "top" ? "paddingTop" : "paddingBottom"] = rows.length * height + em * 0.3 + "px";
+            }
+            paper.style.paddingLeft = em * 0.4 - start + "px";
+            paper.style.paddingRight = end - base.width / scale + em * 0.4 + "px";
+          }
+          if (window.ResizeObserver) {
+            const obs = new ResizeObserver(layout);
+            [box, line, ...words, ...groups.map((g) => g.caption)].forEach((el) => obs.observe(el));
+          }
+          requestAnimationFrame(layout);
+        }
+      };
+
+      contentEl.querySelectorAll(".visual-slot").forEach((slot) => {
+        const idx = Number(slot.dataset.visualIdx);
+        const raw = (payload.visuals || [])[idx];
+        if (!raw) return;
+        const root = document.createElement("div");
+        root.className = "study-visual";
+        slot.replaceWith(root);
+        try {
+          const data = JSON.parse(raw);
+          if (!data || !svRegistry[data.type]) throw new Error("Tipo visual desconhecido");
+          if (data.title) svAdd(root, "heading", data.title);
+          svRegistry[data.type](root, data);
+        } catch (err) {
+          svAdd(root, "error", "Study Visual · " + (err && err.message ? err.message : "Erro no bloco"));
+        }
+      });
+    })();
 
     contentEl.querySelectorAll(".quiz-slot").forEach((slot) => {
       const idx = Number(slot.dataset.quizIdx);

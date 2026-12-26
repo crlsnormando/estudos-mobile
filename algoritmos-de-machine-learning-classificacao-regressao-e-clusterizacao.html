@@ -506,6 +506,106 @@ body {
   white-space: nowrap;
 }
 .toast.show { opacity: 1; }
+
+/* Study Visual (blocos ```visual) */
+.study-visual {
+  --sv-blue: #185bb7;
+  --sv-purple: #7340b5;
+  --sv-orange: #a24808;
+  --sv-green: #08745b;
+  --sv-red: #bc313b;
+  --sv-gray: #526177;
+  --sv-fg: var(--text, #202936);
+  --sv-bg: var(--surface-2, #f4f6fa);
+  color: var(--sv-fg);
+  font-size: 0.98rem;
+  line-height: 1.45;
+  margin: 16px 0;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+[data-theme="dark"] .study-visual {
+  --sv-blue: #87baff;
+  --sv-purple: #c9a6ff;
+  --sv-orange: #ffb476;
+  --sv-green: #69dfb9;
+  --sv-red: #ff929c;
+  --sv-gray: #bdcada;
+  --sv-fg: var(--text, #edf1fa);
+  --sv-bg: var(--surface-2, #262c37);
+}
+.study-visual * { box-sizing: border-box; }
+.study-visual .sv-heading { font-weight: 700; margin-bottom: 0.65em; font-size: 1.05em; }
+.study-visual .sv-error { border-left: 3px solid var(--sv-red); padding: 0.6em 1em; background: var(--sv-bg); }
+.study-visual .sv-sentence { display: flex; gap: 0.45em; flex-wrap: wrap; }
+.study-visual .sv-part, .study-visual .sv-card {
+  background: var(--sv-bg);
+  background: color-mix(in srgb, var(--sv-ink) 10%, transparent);
+  border-radius: 0.45em;
+  padding: 0.6em 0.85em;
+  min-width: 0;
+}
+.study-visual .sv-part { flex: 1 1 auto; text-align: center; border-bottom: 2px solid var(--sv-ink); max-width: 100%; }
+.study-visual .sv-text { font-weight: 600; }
+.study-visual .sv-role, .study-visual .sv-caption { font-size: 0.91em; color: var(--sv-ink); font-weight: 650; }
+.study-visual .sv-detail { margin-top: 0.25em; font-size: 0.93em; }
+.study-visual .sv-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr)); gap: 0.75em; }
+.study-visual .sv-card { padding: 0.95em; border-top: 3px solid var(--sv-ink); }
+.study-visual .sv-example { font-weight: 600; margin: 0.45em 0; }
+.study-visual ol.sv-steps { list-style: none; padding: 0; margin: 0; }
+.study-visual li.sv-step { display: grid; grid-template-columns: 2em 1fr; column-gap: 0.6em; margin: 0.7em 0; padding: 0; }
+.study-visual .sv-num, .study-visual .sv-key {
+  background: var(--sv-ink);
+  color: var(--bg, #ffffff);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  width: 1.8em;
+  height: 1.8em;
+  line-height: 1;
+  grid-row: span 2;
+}
+.study-visual .sv-key { font-size: 0.83em; margin: 0 auto 0.3em; }
+.study-visual .sv-viewport { max-width: 100%; overflow-x: auto; padding: 0.2em 0; overscroll-behavior-x: contain; }
+.study-visual .sv-caption { color: var(--sv-gray); position: sticky; left: 0; padding: 0.35em 0; }
+.study-visual .sv-flow { min-width: calc(var(--sv-count) * 7em); width: 100%; }
+.study-visual .sv-row { display: grid; grid-template-columns: repeat(var(--sv-count), minmax(0, 1fr)); }
+.study-visual .sv-row .sv-part { margin: 0 0.15em; padding: 0.55em 0.35em; }
+.study-visual .sv-flow svg { display: block; width: 100%; height: 3.4em; fill: none; }
+.study-visual .sv-flow path { stroke: var(--sv-ink); stroke-width: 2; }
+.study-visual .sv-paper { width: max-content; margin: auto; }
+.study-visual .sv-line { width: max-content; position: relative; white-space: pre; font-size: 1.08em; line-height: 1.45; word-spacing: 0.08em; }
+.study-visual .sv-word { display: inline-block; white-space: pre; }
+.study-visual .sv-group-start { margin-left: .32em; }
+.study-visual .sv-after-single { margin-left: 1.15em; }
+.study-visual .sv-mark { font-weight: 700; color: var(--sv-ink); text-decoration: underline; text-underline-offset: 0.17em; }
+.study-visual :is(.sv-top, .sv-bottom) { position: absolute; color: var(--sv-ink); height: 0.36em; border: solid currentColor; border-width: 0 1.6px; word-spacing: normal; }
+.study-visual .sv-top { border-top-width: 1.6px; border-radius: 0.18em 0.18em 0 0; }
+.study-visual .sv-bottom { border-bottom-width: 1.6px; border-radius: 0 0 0.18em 0.18em; }
+.study-visual .sv-label {
+  text-wrap: balance;
+  overflow-wrap: normal;
+  min-width: min-content;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.82em;
+  font-weight: 600;
+  line-height: 1.25;
+  width: max-content;
+  max-width: 19em;
+  white-space: normal;
+  text-align: center;
+}
+.study-visual .sv-top .sv-label { bottom: calc(100% + 0.25em); }
+.study-visual .sv-bottom .sv-label { top: calc(100% + 0.25em); }
 </style>
   <script>
     (function() {
@@ -579,7 +679,7 @@ body {
 </div>
 
 
-  <script id="note-payload" type="application/json">{"nota_path": "TI - Ciência de Dados e Inteligência Artificial/06 - Inteligência Artificial e Machine Learning/Algoritmos de Machine Learning (Classificação, Regressão e Clusterização).md", "publicado_em": "2026-12-26", "markdown": "> Painel da matéria: **00 - Ciência de Dados e Inteligência Artificial** | Relacionados: **Machine Learning (Aprendizado de Máquina)** • **APRENDIZADO SUPERVISIONADO e NÃO SUPERVISIONADO** • **Data Mining (Mineração de Dados) Etapas, Algoritmos e Modelos (KDD, CRISP-DM, etc.)**\n\n## 1. Aprendizado Supervisionado: Classificação vs. Regressão\n\n> [!abstract] Resumo em 30 segundos\n> No **aprendizado supervisionado**, treina-se o modelo com **histórico previamente rotulado** (variável-alvo conhecida). Quando a saída é uma **categoria discreta** (*alto risco vs. baixo risco*), usa-se **Classificação** (**Regressão Logística, KNN, Árvore de Decisão, Random Forest, SVM, Naive Bayes**). Quando a saída é um **valor numérico contínuo** (*arrecadação mensal ou prazo em dias*), usa-se **Regressão** (**Regressão Linear**).\n\n**Por que isso cai em prova?** As questões apresentam cenários práticos com duas demandas simultâneas (ex.: prever valor contínuo de receita + classificar contribuintes em faixas de risco) e testam qual algoritmo atende cada caso, além dos pré-requisitos técnicos de **KNN**, **Random Forest**, **Regressão Logística Multinomial** e **Regressão Linear Múltipla**.\n\n\n<div class=\"mermaid-slot\" data-mermaid-idx=\"0\"><\/div>\n\n\n### Algoritmos Supervisionados e Regras Técnicas que Caem em Prova\n\n| Algoritmo | Tarefa Principal | Como Funciona e Detalhe Técnico Cobrado |\n| :--- | :--- | :--- |\n| **Regressão Linear** | **Regressão** (valor contínuo) | Modela como a variável-alvo reage às preditoras; exige análise de resíduos e **ausência de multicolinearidade** (*correlação mede força de associação, não prova causalidade!*) |\n| **Regressão Logística** | **Classificação** | Estima probabilidades por função logística/sigmoide; na versão **multinomial** (3+ classes sem ordem natural), calcula a probabilidade de cada classe frente a uma **categoria de referência** |\n| **KNN (*K-Nearest Neighbors*)** | Classificação / Regressão | Decide pelos `k` vizinhos mais próximos (distância); se uma *feature* vai de `0–50` e outra de `0–800`, é **obrigatório aplicar normalização ou padronização** |\n| **Árvore de Decisão** | Classificação / Regressão | Cria regras hierárquicas e mede **importância de *features***; em *pipelines* com categorias usa `OneHotEncoder(handle_unknown='ignore')` + `DecisionTreeClassifier()` |\n| **Random Forest** | Classificação / Regressão | *Ensemble* que agrega múltiplas árvores treinadas com amostragem (*bagging*); ideal para dados não lineares com ruído por **reduzir a variância** do modelo |\n| **SVM** | Classificação / Regressão | Encontra hiperplano de margem máxima entre classes (supervisionado!) |\n\n*(Contraste rápido: no **aprendizado por reforço**, não há dataset estático rotulado — um agente interage com o ambiente recebendo **recompensas e penalizações** para maximizar ganhos futuros.)*\n\n**Na prática:** se um analista usa **KNN** com *distância em km (`0 a 50`)* e *tempo em minutos (`0 a 800`)* sem escalonar, a variável *minutos* domina totalmente o cálculo da distância e derruba o modelo — resolve-se com **normalização ou padronização (*StandardScaler*)**.\n\n> [!warning] Armadilhas de Prova\n> - ❌ **O que a prova diz:** *\"A Regressão Logística estima valores contínuos de arrecadação, e a Regressão Logística Multinomial impõe ordem natural obrigatória entre as classes.\"*\n>   ✅ **A verdade:** **Regressão Logística** é de **Classificação** (valores contínuos usam Regressão Linear), e a **Multinomial** atende categorias **sem ordenação assumida**, comparadas a uma classe de referência.\n> - ❌ **O que a prova diz:** *\"Correlação alta prova causalidade direta, e na Regressão Múltipla as variáveis explicativas devem ter alta multicolinearidade.\"*\n>   ✅ **A verdade:** Correlação mede apenas **força de associação** (não causalidade), e a regressão múltipla robusta exige **ausência de multicolinearidade** entre as variáveis independentes.\n\n\n<div class=\"quiz-slot\" data-quiz-idx=\"0\"><\/div>\n\n\n[1](https://www.tecconcursos.com.br/questoes/3846466) | [2](https://www.tecconcursos.com.br/questoes/3862883) | [3](https://www.tecconcursos.com.br/questoes/3863448)\n\n---\n\n## 2. Aprendizado Não Supervisionado: Clusterização, Associação e Anomalias\n\n> [!abstract] Resumo em 30 segundos\n> No **aprendizado não supervisionado** (modelos **descritivos**), os dados **não possuem rótulos nem variável-alvo**; o algoritmo descobre padrões e estruturas naturais. Na **Clusterização**, destacam-se **K-Means** (com **`k-means++`** para estabilizar centroides), **Agrupamento Hierárquico** (**dendrograma / Ward**, sem `k` prévio) e **DBSCAN**, além da distinção entre **cluster rígido (*hard*)** e **suave (*soft*)**. Contrastam com ela as **Regras de Associação (`Apriori`)** e o **`Isolation Forest`** (anomalias).\n\n**Por que isso cai em prova?** Provas recentes cobram não só identificar quando usar **K-Means** vs. **Hierárquico** vs. **Apriori**, mas também detalhes práticos como inicializar o K-Means com **`k-means++`** (menor inércia) e diferenciar agrupamento **rígido** de **suave**.\n\n\n<div class=\"mermaid-slot\" data-mermaid-idx=\"1\"><\/div>\n\n\n### Comparativo das Técnicas Não Supervisionadas Cobradas em Prova\n\n| Técnica / Conceito | Quando Escolher na Prova | Ponto Crítico Cobrado |\n| :--- | :--- | :--- |\n| **K-Means** | Agrupar registros similares sem rótulos com **`k` definido previamente** | Sensível à escala e à inicialização → usar **`k-means++` e múltiplas inicializações**, escolhendo a **menor inércia** |\n| **Hierárquico Aglomerativo** | Sem conhecer `k` antes + necessidade de **estrutura hierárquica interpretável** | Gera **dendrograma**; para variáveis contínuas padronizadas destaca-se o **método de Ward** (distância euclidiana ao quadrado) |\n| **DBSCAN** | Grupos de formato arbitrário baseados em **densidade** | Não exige `k` prévio e isola ruídos/*outliers* |\n| **Hard vs. Soft Clustering** | Classificar tipo de pertinência ao grupo | **Rígido (*hard*):** cada item fica em **um único grupo**; **Suave (*soft*):** cada item recebe **probabilidade** de estar em cada grupo |\n| **Regras de Associação (`Apriori`)** | E-commerce / varejo (*itens comprados juntos* para recomendação) | Tarefa **descritiva** (não preditiva, sem classe-alvo); exige dados em formato de transação |\n| **`Isolation Forest`** | Detectar contribuintes/eventos **atípicos (anomalias)** sem rótulo de fraude | Pontos anômalos são isolados com **menos partições aleatórias** (**menor profundidade média** = maior escore de anomalia) |\n\n**Na prática:** se um tribunal quer agrupar demandas parecidas sem classificação prévia e sem saber quantos grupos existem, gerando uma árvore visual de subgrupos, usa **clusterização hierárquica aglomerativa (dendrograma)**. Já uma loja virtual recomendando *\"quem comprou X também levou Y\"* usa **Regras de Associação (`Apriori`)**, não K-Means.\n\n> [!warning] Armadilhas de Prova\n> - ❌ **O que a prova diz:** *\"Regras de associação (Apriori) são modelos preditivos supervisionados que exigem definição explícita de classe, e o K-Means é supervisionado.\"*\n>   ✅ **A verdade:** Tanto **K-Means** quanto **Regras de Associação (`Apriori`)** são **não supervisionados (descritivos)** e operam **sem variável-alvo/classe definida**.\n> - ❌ **O que a prova diz:** *\"Quando cada cliente recebe uma probabilidade de pertencer a cada um dos cinco grupos, tem-se agrupamento rotulado ou rígido (hard cluster).\"*\n>   ✅ **A verdade:** Pertencer exclusivamente a um grupo é **agrupamento rígido (*hard cluster*)**; receber probabilidade de pertinência nos grupos é **agrupamento suave (*soft cluster*)**.\n\n\n<div class=\"quiz-slot\" data-quiz-idx=\"1\"><\/div>\n\n\n[1](https://www.tecconcursos.com.br/questoes/3863434) | [2](https://www.tecconcursos.com.br/questoes/2167056) | [3](https://www.tecconcursos.com.br/questoes/3822828)\n\n---\n\n## 3. Generalização, *Overfitting*, Matriz de Confusão, Curva ROC e RMSE\n\n> [!abstract] Resumo em 30 segundos\n> Separar dados em conjuntos **disjuntos** de **treino, validação e teste** (ou usar **validação cruzada `k-fold`**) serve para medir a **generalização** e detectar ***overfitting*** (ótimo no treino, queda brusca no teste — mitigado com **regularização** e **parada antecipada**). Em classificação desbalanceada, acurácia alta engana: avalie **Precisão, Recall, F1-Score e Curva ROC / AUC**. Em regressão, usam-se **MAE, MSE, RMSE e $R^2$**.\n\n**Por que isso cai em prova?** Questões recentes dão o boletim pronto de um modelo (ex.: *Acurácia 92%, mas AUC-ROC 0.61*; ou *$R^2 = 0.83$ no treino e $0.42$ no teste*) e pedem o diagnóstico exato, além dos eixos do **gráfico ROC** e da conta do **RMSE**.\n\n\n<div class=\"mermaid-slot\" data-mermaid-idx=\"2\"><\/div>\n\n\n### *Overfitting*, Conjuntos Disjuntos e Validação Cruzada (`k-fold`)\n- **Por que separar Treino / Validação / Teste (sempre disjuntos)?** Para avaliar a capacidade de **generalização** em dados nunca vistos e evitar ***overfitting***. Na validação cruzada *k-fold*, divide-se a base em `k` partições iguais e disjuntas (`k-1` treinam e `1` testa por `k` rodadas).\n- **Sinal clássico de *Overfitting*:** excelente no treino e queda expressiva no teste (ex.: $R^2 = 0{,}83$ no treino e $0{,}42$ no teste), porque o modelo memorizou ruídos do treino. **Como mitigar:** **regularização** (*L1/L2*), **parada antecipada (*early stopping*)** ou *ensembles* como Random Forest (nunca aumentando o número de variáveis!). *Underfitting* é o oposto: modelo simples demais que vai mal já no treino.\n\n### Matriz de Confusão, Curva ROC e Métricas de Regressão\n\n| Métrica / Conceito | Definição Exata Cobrada | Diagnóstico de Prova |\n| :--- | :--- | :--- |\n| **VP, VN, FP, FN** | **VP:** positivo predito sobre positivo real (*TVP/Recall*); **VN:** negativo sobre negativo real; **FP:** positivo sobre negativo real (*TFP*); **FN:** negativo sobre positivo real | Base da Matriz de Confusão; **Precisão** $= VP/(VP+FP)$ e **F1-Score** = média harmônica entre Precisão e Recall |\n| **Acurácia Alta + AUC Baixa** | Ex.: Acurácia `92%` com `AUC-ROC = 0.61` | Alerta clássico de **desbalanceamento de classes** (a acurácia isolada não é confiável!) |\n| **Gráfico ROC** | **Eixo Y = TVP** (Verdadeiros Positivos) e **Eixo X = TFP** (Falsos Positivos) | A **linha diagonal** (`AUC = 0.5`) representa um **classificador aleatório** |\n| **MAE** | Média dos desvios absolutos $\\frac{1}{n}\\sum |y - \\hat{y}|$ | Regressão: quanto **menor** o MAE, melhor o modelo |\n| **RMSE** | $\\sqrt{\\frac{1}{n}\\sum (y - \\hat{y})^2}$ (**raiz da média** dos erros ao quadrado) | Se a soma de 4 erros ao quadrado é `325`, a média (MSE) é `325 / 4 = 81,25` e o **RMSE** é $\\sqrt{81{,}25} = 9{,}01$ (não $\\sqrt{325}$!) |\n\n**Na prática:** se um modelo de tribunal tem **Acurácia = 92% e AUC = 0.61**, e outro modelo tem **$R^2 = 0.83$ no treino e $0.42$ no teste**, **nenhum dos dois está pronto para produção**: o primeiro sofre com **desbalanceamento de classes** e o segundo sofre de **sobreajuste (*overfitting*)**.\n\n> [!warning] Armadilhas de Prova\n> - ❌ **O que a prova diz:** *\"Uma acurácia acima de 90% garante excelente desempenho em classificação binária mesmo com AUC-ROC próxima de 0.5, e o sobreajuste resolve-se aumentando variáveis no modelo.\"*\n>   ✅ **A verdade:** Acurácia alta com AUC baixa denuncia **classes desbalanceadas** (`AUC = 0.5` é chute aleatório na diagonal da ROC); e *overfitting* mitiga-se com **regularização e parada antecipada**, não adicionando variáveis.\n> - ❌ **O que a prova diz:** *\"O RMSE corresponde à raiz quadrada direta da soma dos erros quadráticos.\"*\n>   ✅ **A verdade:** Primeiro calcula-se a **média** dos erros ao quadrado ($MSE = \\text{soma} / n$) e só depois extrai-se a **raiz quadrada** ($RMSE = \\sqrt{MSE}$).\n\n\n<div class=\"quiz-slot\" data-quiz-idx=\"2\"><\/div>\n\n\n[1](https://www.tecconcursos.com.br/questoes/3569490) | [2](https://www.tecconcursos.com.br/questoes/2114250) | [3](https://www.tecconcursos.com.br/questoes/2160555)\n\n---\n\n## Referências\n- **Caderno Machine Learning (Aprendizado de Máquina).pdf**\n- **Questões - Algoritmos de Machine Learning (Classificação, Regressão e Clusterização)**\n", "mermaids": ["flowchart TD\n    S[\"📚 Aprendizado Supervisionado - Histórico Rotulado\"] --> V{\"Natureza da variável-alvo?\"}\n    V -->|\"Categoria / Classe Discreta\"| C[\"🏷️ Classificação\"]\n    V -->|\"Valor Numérico Contínuo\"| R[\"📈 Regressão\"]\n\n    C --> C1[\"Regressão Logística - binária ou multinomial\"]\n    C --> C2[\"KNN - exige normalização ou padronização\"]\n    C --> C3[\"Árvore de Decisão e Random Forest - reduz variância\"]\n    R --> R1[\"Regressão Linear - checar resíduos e ausência de multicolinearidade\"]\n\n    classDef base fill:#eceff1,stroke:#455a64,color:#263238\n    classDef azul fill:#e3f2fd,stroke:#1565c0,color:#0d47a1\n    classDef verde fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20\n    class S,V base\n    class C,C1,C2,C3 azul\n    class R,R1 verde", "flowchart LR\n    NS[\"🔍 Não Supervisionado - Sem Rótulos / Descritivo\"] --> CL[\"🧩 Clusterização: Agrupa perfis similares\"]\n    NS --> AS[\"🛒 Associação - Apriori: Itens comprados juntos\"]\n    NS --> AN[\"🚨 Anomalias - Isolation Forest: Menos partições = maior anomalia\"]\n\n    CL --> KM[\"K-Means: Define k antes / Usar k-means++ e menor inércia\"]\n    CL --> HI[\"Hierárquico Aglomerativo: Sem k prévio / Método de Ward / Dendrograma\"]\n    CL --> HS[\"Hard Cluster = 1 grupo único vs Soft Cluster = probabilidade por grupo\"]\n\n    classDef base fill:#eceff1,stroke:#455a64,color:#263238\n    classDef roxo fill:#f3e5f5,stroke:#6a1b9a,color:#4a148c\n    classDef verde fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20\n    classDef laranja fill:#fff3e0,stroke:#ef6c00,color:#e65100\n    class NS base\n    class CL,HS roxo\n    class KM,HI verde\n    class AS,AN laranja", "flowchart TD\n    AV[\"📊 Avaliação e Diagnóstico de Modelos\"] --> OV[\"📈 Overfitting: Alto no treino e queda no teste -> Regularização e Early Stopping\"]\n    AV --> CL[\"🏷️ Classificação: Matriz de Confusão, Precisão, Recall, F1 e Curva ROC\"]\n    AV --> RG[\"📐 Regressão: MAE, MSE, RMSE e R²\"]\n\n    CL --> ROC[\"Curva ROC: Eixo Y = TVP e Eixo X = TFP / Diagonal = Classificador Aleatório\"]\n    RG --> RM[\"RMSE = Raiz quadrada da MÉDIA dos erros ao quadrado\"]\n\n    classDef base fill:#eceff1,stroke:#455a64,color:#263238\n    classDef alerta fill:#fff3e0,stroke:#ef6c00,color:#e65100\n    classDef azul fill:#e3f2fd,stroke:#1565c0,color:#0d47a1\n    classDef verde fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20\n    class AV base\n    class OV alerta\n    class CL,ROC azul\n    class RG,RM verde"], "quizzes": [[{"id": 1, "question": "Um órgão deseja (I) prever o valor contínuo da arrecadação mensal futura e (II) categorizar declarações em 'alto risco' ou 'baixo risco' usando histórico rotulado. As tarefas corretas são:", "type": "choice", "options": ["a) I – Classificação supervisionada; II – Regressão supervisionada.", "b) I – Regressão supervisionada; II – Classificação supervisionada.", "c) I – Clusterização; II – Regressão não supervisionada.", "d) I – Regressão Logística; II – K-Means."], "answer": "b", "comment": "Prever valor monetário contínuo com histórico é Regressão supervisionada; prever rótulo discreto ('alto/baixo risco') com histórico rotulado é Classificação supervisionada."}, {"id": 2, "question": "Ao aplicar o algoritmo KNN sobre variáveis em escalas muito distintas (ex.: 0 a 50 km e 0 a 800 minutos), deve-se aplicar normalização ou padronização das features para evitar distorção nas distâncias.", "type": "truefalse", "answer": true, "comment": "Verdadeiro. Como o KNN depende de cálculo de distância entre pontos, atributos com maior magnitude dominam indevidamente o modelo se não forem normalizados/padronizados."}, {"id": 3, "question": "Em uma base grande com relações não lineares e ruído, qual algoritmo supervisionado é indicado especificamente para reduzir a variância por meio da agregação de múltiplas árvores treinadas com amostragem?", "type": "choice", "options": ["a) K-Means", "b) Classificador linear simples", "c) Random Forest", "d) Algoritmo Apriori"], "answer": "c", "comment": "O Random Forest reduz a variância (e o risco de overfitting) ao agregar previsões de múltiplas árvores de decisão treinadas sobre amostras de dados e atributos (bagging)."}], [{"id": 1, "question": "Qual prática técnica reduz a sensibilidade à inicialização dos centroides e estabiliza os agrupamentos ao aplicar o algoritmo K-Means em dados padronizados?", "type": "choice", "options": ["a) Definir rótulos supervisionados antes de rodar o algoritmo.", "b) Usar inicialização k-means++ com múltiplas execuções, selecionando a solução de menor inércia.", "c) Substituir o K-Means por Regressão Logística.", "d) Manter variáveis em escalas brutas desiguais para destacar magnitudes."], "answer": "b", "comment": "O k-means++ espalha melhor os centroides iniciais e, combinado a múltiplas inicializações escolhendo a menor inércia, evita mínimos locais ruins."}, {"id": 2, "question": "Em clusterização, colocar cada cliente exclusivamente em um único grupo denomina-se agrupamento rígido (hard cluster), enquanto atribuir a cada cliente probabilidades de pertencer aos grupos denomina-se agrupamento suave (soft cluster).", "type": "truefalse", "answer": true, "comment": "Verdadeiro. Hard clustering faz alocação exclusiva (1 grupo por item); soft clustering atribui graus/probabilidades de pertinência em múltiplos grupos."}, {"id": 3, "question": "Para descobrir relações entre produtos frequentemente comprados juntos em varejo on-line (sem variável-alvo) e para obter uma estrutura de grupos em árvore sem conhecer k previamente, usam-se, respectivamente:", "type": "choice", "options": ["a) Algoritmo Apriori e Clusterização Hierárquica Aglomerativa.", "b) Regressão Linear e K-Means.", "c) SVM e Regressão Logística.", "d) KNN e Random Forest."], "answer": "a", "comment": "O algoritmo Apriori extrai regras de associação (modelos descritivos de cesta de compras), e a clusterização hierárquica aglomerativa gera dendrograma sem exigir k prévio."}], [{"id": 1, "question": "Um classificador obteve acurácia de 92% com AUC-ROC de 0.61, enquanto um regressor obteve R² de 0.83 no treino e 0.42 no teste. Qual é o diagnóstico correto?", "type": "choice", "options": ["a) Ambos estão prontos para produção, pois 92% de acurácia torna a AUC irrelevante.", "b) O classificador indica possível desbalanceamento de classes (acurácia enganosa) e o regressor apresenta sinais claros de sobreajuste (overfitting).", "c) O classificador sofre de overfitting e o regressor sofre de underfitting.", "d) Deve-se aumentar o número de variáveis do regressor para corrigir a queda do R² no teste."], "answer": "b", "comment": "Acurácia alta acompanhada de AUC baixa (próxima de 0.5) indica desbalanceamento de classes; já a queda expressiva do R² entre treino (0.83) e teste (0.42) evidencia sobreajuste (overfitting)."}, {"id": 2, "question": "No gráfico da Curva ROC, o eixo Y representa a Taxa de Verdadeiros Positivos (TVP), o eixo X representa a Taxa de Falsos Positivos (TFP) e a linha diagonal representa classificadores aleatórios.", "type": "truefalse", "answer": true, "comment": "Verdadeiro. A curva ROC plota TVP (eixo Y) contra TFP (eixo X), tendo a diagonal (AUC = 0.5) como linha de referência de um classificador puramente aleatório."}, {"id": 3, "question": "Em um teste de regressão com 4 observações, a soma dos erros elevados ao quadrado totalizou 325 (sendo a média 325 / 4 = 81,25). Qual é o valor correto do RMSE?", "type": "choice", "options": ["a) 325,00", "b) 81,25", "c) 18,03 (raiz quadrada de 325)", "d) 9,01 (raiz quadrada de 81,25)"], "answer": "d", "comment": "RMSE (Root Mean Squared Error) é a raiz quadrada da MÉDIA dos erros quadráticos: primeiro divide-se 325 por 4 (MSE = 81,25) e depois extrai-se a raiz quadrada (9,01)."}]]}</script>
+  <script id="note-payload" type="application/json">{"nota_path": "TI - Ciência de Dados e Inteligência Artificial/06 - Inteligência Artificial e Machine Learning/Algoritmos de Machine Learning (Classificação, Regressão e Clusterização).md", "publicado_em": "2026-12-26", "markdown": "> Painel da matéria: **00 - Ciência de Dados e Inteligência Artificial** | Relacionados: **Machine Learning (Aprendizado de Máquina)** • **APRENDIZADO SUPERVISIONADO e NÃO SUPERVISIONADO** • **Data Mining (Mineração de Dados) Etapas, Algoritmos e Modelos (KDD, CRISP-DM, etc.)**\n\n## 1. Aprendizado Supervisionado: Classificação vs. Regressão\n\n> [!abstract] Resumo em 30 segundos\n> No **aprendizado supervisionado**, treina-se o modelo com **histórico previamente rotulado** (variável-alvo conhecida). Quando a saída é uma **categoria discreta** (*alto risco vs. baixo risco*), usa-se **Classificação** (**Regressão Logística, KNN, Árvore de Decisão, Random Forest, SVM, Naive Bayes**). Quando a saída é um **valor numérico contínuo** (*arrecadação mensal ou prazo em dias*), usa-se **Regressão** (**Regressão Linear**).\n\n**Por que isso cai em prova?** As questões apresentam cenários práticos com duas demandas simultâneas (ex.: prever valor contínuo de receita + classificar contribuintes em faixas de risco) e testam qual algoritmo atende cada caso, além dos pré-requisitos técnicos de **KNN**, **Random Forest**, **Regressão Logística Multinomial** e **Regressão Linear Múltipla**.\n\n\n<div class=\"mermaid-slot\" data-mermaid-idx=\"0\"><\/div>\n\n\n### Algoritmos Supervisionados e Regras Técnicas que Caem em Prova\n\n| Algoritmo | Tarefa Principal | Como Funciona e Detalhe Técnico Cobrado |\n| :--- | :--- | :--- |\n| **Regressão Linear** | **Regressão** (valor contínuo) | Modela como a variável-alvo reage às preditoras; exige análise de resíduos e **ausência de multicolinearidade** (*correlação mede força de associação, não prova causalidade!*) |\n| **Regressão Logística** | **Classificação** | Estima probabilidades por função logística/sigmoide; na versão **multinomial** (3+ classes sem ordem natural), calcula a probabilidade de cada classe frente a uma **categoria de referência** |\n| **KNN (*K-Nearest Neighbors*)** | Classificação / Regressão | Decide pelos `k` vizinhos mais próximos (distância); se uma *feature* vai de `0–50` e outra de `0–800`, é **obrigatório aplicar normalização ou padronização** |\n| **Árvore de Decisão** | Classificação / Regressão | Cria regras hierárquicas e mede **importância de *features***; em *pipelines* com categorias usa `OneHotEncoder(handle_unknown='ignore')` + `DecisionTreeClassifier()` |\n| **Random Forest** | Classificação / Regressão | *Ensemble* que agrega múltiplas árvores treinadas com amostragem (*bagging*); ideal para dados não lineares com ruído por **reduzir a variância** do modelo |\n| **SVM** | Classificação / Regressão | Encontra hiperplano de margem máxima entre classes (supervisionado!) |\n\n*(Contraste rápido: no **aprendizado por reforço**, não há dataset estático rotulado — um agente interage com o ambiente recebendo **recompensas e penalizações** para maximizar ganhos futuros.)*\n\n**Na prática:** se um analista usa **KNN** com *distância em km (`0 a 50`)* e *tempo em minutos (`0 a 800`)* sem escalonar, a variável *minutos* domina totalmente o cálculo da distância e derruba o modelo — resolve-se com **normalização ou padronização (*StandardScaler*)**.\n\n> [!warning] Armadilhas de Prova\n> - ❌ **O que a prova diz:** *\"A Regressão Logística estima valores contínuos de arrecadação, e a Regressão Logística Multinomial impõe ordem natural obrigatória entre as classes.\"*\n>   ✅ **A verdade:** **Regressão Logística** é de **Classificação** (valores contínuos usam Regressão Linear), e a **Multinomial** atende categorias **sem ordenação assumida**, comparadas a uma classe de referência.\n> - ❌ **O que a prova diz:** *\"Correlação alta prova causalidade direta, e na Regressão Múltipla as variáveis explicativas devem ter alta multicolinearidade.\"*\n>   ✅ **A verdade:** Correlação mede apenas **força de associação** (não causalidade), e a regressão múltipla robusta exige **ausência de multicolinearidade** entre as variáveis independentes.\n\n\n<div class=\"quiz-slot\" data-quiz-idx=\"0\"><\/div>\n\n\n[1](https://www.tecconcursos.com.br/questoes/3846466) | [2](https://www.tecconcursos.com.br/questoes/3862883) | [3](https://www.tecconcursos.com.br/questoes/3863448)\n\n---\n\n## 2. Aprendizado Não Supervisionado: Clusterização, Associação e Anomalias\n\n> [!abstract] Resumo em 30 segundos\n> No **aprendizado não supervisionado** (modelos **descritivos**), os dados **não possuem rótulos nem variável-alvo**; o algoritmo descobre padrões e estruturas naturais. Na **Clusterização**, destacam-se **K-Means** (com **`k-means++`** para estabilizar centroides), **Agrupamento Hierárquico** (**dendrograma / Ward**, sem `k` prévio) e **DBSCAN**, além da distinção entre **cluster rígido (*hard*)** e **suave (*soft*)**. Contrastam com ela as **Regras de Associação (`Apriori`)** e o **`Isolation Forest`** (anomalias).\n\n**Por que isso cai em prova?** Provas recentes cobram não só identificar quando usar **K-Means** vs. **Hierárquico** vs. **Apriori**, mas também detalhes práticos como inicializar o K-Means com **`k-means++`** (menor inércia) e diferenciar agrupamento **rígido** de **suave**.\n\n\n<div class=\"mermaid-slot\" data-mermaid-idx=\"1\"><\/div>\n\n\n### Comparativo das Técnicas Não Supervisionadas Cobradas em Prova\n\n| Técnica / Conceito | Quando Escolher na Prova | Ponto Crítico Cobrado |\n| :--- | :--- | :--- |\n| **K-Means** | Agrupar registros similares sem rótulos com **`k` definido previamente** | Sensível à escala e à inicialização → usar **`k-means++` e múltiplas inicializações**, escolhendo a **menor inércia** |\n| **Hierárquico Aglomerativo** | Sem conhecer `k` antes + necessidade de **estrutura hierárquica interpretável** | Gera **dendrograma**; para variáveis contínuas padronizadas destaca-se o **método de Ward** (distância euclidiana ao quadrado) |\n| **DBSCAN** | Grupos de formato arbitrário baseados em **densidade** | Não exige `k` prévio e isola ruídos/*outliers* |\n| **Hard vs. Soft Clustering** | Classificar tipo de pertinência ao grupo | **Rígido (*hard*):** cada item fica em **um único grupo**; **Suave (*soft*):** cada item recebe **probabilidade** de estar em cada grupo |\n| **Regras de Associação (`Apriori`)** | E-commerce / varejo (*itens comprados juntos* para recomendação) | Tarefa **descritiva** (não preditiva, sem classe-alvo); exige dados em formato de transação |\n| **`Isolation Forest`** | Detectar contribuintes/eventos **atípicos (anomalias)** sem rótulo de fraude | Pontos anômalos são isolados com **menos partições aleatórias** (**menor profundidade média** = maior escore de anomalia) |\n\n**Na prática:** se um tribunal quer agrupar demandas parecidas sem classificação prévia e sem saber quantos grupos existem, gerando uma árvore visual de subgrupos, usa **clusterização hierárquica aglomerativa (dendrograma)**. Já uma loja virtual recomendando *\"quem comprou X também levou Y\"* usa **Regras de Associação (`Apriori`)**, não K-Means.\n\n> [!warning] Armadilhas de Prova\n> - ❌ **O que a prova diz:** *\"Regras de associação (Apriori) são modelos preditivos supervisionados que exigem definição explícita de classe, e o K-Means é supervisionado.\"*\n>   ✅ **A verdade:** Tanto **K-Means** quanto **Regras de Associação (`Apriori`)** são **não supervisionados (descritivos)** e operam **sem variável-alvo/classe definida**.\n> - ❌ **O que a prova diz:** *\"Quando cada cliente recebe uma probabilidade de pertencer a cada um dos cinco grupos, tem-se agrupamento rotulado ou rígido (hard cluster).\"*\n>   ✅ **A verdade:** Pertencer exclusivamente a um grupo é **agrupamento rígido (*hard cluster*)**; receber probabilidade de pertinência nos grupos é **agrupamento suave (*soft cluster*)**.\n\n\n<div class=\"quiz-slot\" data-quiz-idx=\"1\"><\/div>\n\n\n[1](https://www.tecconcursos.com.br/questoes/3863434) | [2](https://www.tecconcursos.com.br/questoes/2167056) | [3](https://www.tecconcursos.com.br/questoes/3822828)\n\n---\n\n## 3. Generalização, *Overfitting*, Matriz de Confusão, Curva ROC e RMSE\n\n> [!abstract] Resumo em 30 segundos\n> Separar dados em conjuntos **disjuntos** de **treino, validação e teste** (ou usar **validação cruzada `k-fold`**) serve para medir a **generalização** e detectar ***overfitting*** (ótimo no treino, queda brusca no teste — mitigado com **regularização** e **parada antecipada**). Em classificação desbalanceada, acurácia alta engana: avalie **Precisão, Recall, F1-Score e Curva ROC / AUC**. Em regressão, usam-se **MAE, MSE, RMSE e $R^2$**.\n\n**Por que isso cai em prova?** Questões recentes dão o boletim pronto de um modelo (ex.: *Acurácia 92%, mas AUC-ROC 0.61*; ou *$R^2 = 0.83$ no treino e $0.42$ no teste*) e pedem o diagnóstico exato, além dos eixos do **gráfico ROC** e da conta do **RMSE**.\n\n\n<div class=\"mermaid-slot\" data-mermaid-idx=\"2\"><\/div>\n\n\n### *Overfitting*, Conjuntos Disjuntos e Validação Cruzada (`k-fold`)\n- **Por que separar Treino / Validação / Teste (sempre disjuntos)?** Para avaliar a capacidade de **generalização** em dados nunca vistos e evitar ***overfitting***. Na validação cruzada *k-fold*, divide-se a base em `k` partições iguais e disjuntas (`k-1` treinam e `1` testa por `k` rodadas).\n- **Sinal clássico de *Overfitting*:** excelente no treino e queda expressiva no teste (ex.: $R^2 = 0{,}83$ no treino e $0{,}42$ no teste), porque o modelo memorizou ruídos do treino. **Como mitigar:** **regularização** (*L1/L2*), **parada antecipada (*early stopping*)** ou *ensembles* como Random Forest (nunca aumentando o número de variáveis!). *Underfitting* é o oposto: modelo simples demais que vai mal já no treino.\n\n### Matriz de Confusão, Curva ROC e Métricas de Regressão\n\n| Métrica / Conceito | Definição Exata Cobrada | Diagnóstico de Prova |\n| :--- | :--- | :--- |\n| **VP, VN, FP, FN** | **VP:** positivo predito sobre positivo real (*TVP/Recall*); **VN:** negativo sobre negativo real; **FP:** positivo sobre negativo real (*TFP*); **FN:** negativo sobre positivo real | Base da Matriz de Confusão; **Precisão** $= VP/(VP+FP)$ e **F1-Score** = média harmônica entre Precisão e Recall |\n| **Acurácia Alta + AUC Baixa** | Ex.: Acurácia `92%` com `AUC-ROC = 0.61` | Alerta clássico de **desbalanceamento de classes** (a acurácia isolada não é confiável!) |\n| **Gráfico ROC** | **Eixo Y = TVP** (Verdadeiros Positivos) e **Eixo X = TFP** (Falsos Positivos) | A **linha diagonal** (`AUC = 0.5`) representa um **classificador aleatório** |\n| **MAE** | Média dos desvios absolutos $\\frac{1}{n}\\sum |y - \\hat{y}|$ | Regressão: quanto **menor** o MAE, melhor o modelo |\n| **RMSE** | $\\sqrt{\\frac{1}{n}\\sum (y - \\hat{y})^2}$ (**raiz da média** dos erros ao quadrado) | Se a soma de 4 erros ao quadrado é `325`, a média (MSE) é `325 / 4 = 81,25` e o **RMSE** é $\\sqrt{81{,}25} = 9{,}01$ (não $\\sqrt{325}$!) |\n\n**Na prática:** se um modelo de tribunal tem **Acurácia = 92% e AUC = 0.61**, e outro modelo tem **$R^2 = 0.83$ no treino e $0.42$ no teste**, **nenhum dos dois está pronto para produção**: o primeiro sofre com **desbalanceamento de classes** e o segundo sofre de **sobreajuste (*overfitting*)**.\n\n> [!warning] Armadilhas de Prova\n> - ❌ **O que a prova diz:** *\"Uma acurácia acima de 90% garante excelente desempenho em classificação binária mesmo com AUC-ROC próxima de 0.5, e o sobreajuste resolve-se aumentando variáveis no modelo.\"*\n>   ✅ **A verdade:** Acurácia alta com AUC baixa denuncia **classes desbalanceadas** (`AUC = 0.5` é chute aleatório na diagonal da ROC); e *overfitting* mitiga-se com **regularização e parada antecipada**, não adicionando variáveis.\n> - ❌ **O que a prova diz:** *\"O RMSE corresponde à raiz quadrada direta da soma dos erros quadráticos.\"*\n>   ✅ **A verdade:** Primeiro calcula-se a **média** dos erros ao quadrado ($MSE = \\text{soma} / n$) e só depois extrai-se a **raiz quadrada** ($RMSE = \\sqrt{MSE}$).\n\n\n<div class=\"quiz-slot\" data-quiz-idx=\"2\"><\/div>\n\n\n[1](https://www.tecconcursos.com.br/questoes/3569490) | [2](https://www.tecconcursos.com.br/questoes/2114250) | [3](https://www.tecconcursos.com.br/questoes/2160555)\n\n---\n\n## Referências\n- **Caderno Machine Learning (Aprendizado de Máquina).pdf**\n- **Questões - Algoritmos de Machine Learning (Classificação, Regressão e Clusterização)**\n", "mermaids": ["flowchart TD\n    S[\"📚 Aprendizado Supervisionado - Histórico Rotulado\"] --> V{\"Natureza da variável-alvo?\"}\n    V -->|\"Categoria / Classe Discreta\"| C[\"🏷️ Classificação\"]\n    V -->|\"Valor Numérico Contínuo\"| R[\"📈 Regressão\"]\n\n    C --> C1[\"Regressão Logística - binária ou multinomial\"]\n    C --> C2[\"KNN - exige normalização ou padronização\"]\n    C --> C3[\"Árvore de Decisão e Random Forest - reduz variância\"]\n    R --> R1[\"Regressão Linear - checar resíduos e ausência de multicolinearidade\"]\n\n    classDef base fill:#eceff1,stroke:#455a64,color:#263238\n    classDef azul fill:#e3f2fd,stroke:#1565c0,color:#0d47a1\n    classDef verde fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20\n    class S,V base\n    class C,C1,C2,C3 azul\n    class R,R1 verde", "flowchart LR\n    NS[\"🔍 Não Supervisionado - Sem Rótulos / Descritivo\"] --> CL[\"🧩 Clusterização: Agrupa perfis similares\"]\n    NS --> AS[\"🛒 Associação - Apriori: Itens comprados juntos\"]\n    NS --> AN[\"🚨 Anomalias - Isolation Forest: Menos partições = maior anomalia\"]\n\n    CL --> KM[\"K-Means: Define k antes / Usar k-means++ e menor inércia\"]\n    CL --> HI[\"Hierárquico Aglomerativo: Sem k prévio / Método de Ward / Dendrograma\"]\n    CL --> HS[\"Hard Cluster = 1 grupo único vs Soft Cluster = probabilidade por grupo\"]\n\n    classDef base fill:#eceff1,stroke:#455a64,color:#263238\n    classDef roxo fill:#f3e5f5,stroke:#6a1b9a,color:#4a148c\n    classDef verde fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20\n    classDef laranja fill:#fff3e0,stroke:#ef6c00,color:#e65100\n    class NS base\n    class CL,HS roxo\n    class KM,HI verde\n    class AS,AN laranja", "flowchart TD\n    AV[\"📊 Avaliação e Diagnóstico de Modelos\"] --> OV[\"📈 Overfitting: Alto no treino e queda no teste -> Regularização e Early Stopping\"]\n    AV --> CL[\"🏷️ Classificação: Matriz de Confusão, Precisão, Recall, F1 e Curva ROC\"]\n    AV --> RG[\"📐 Regressão: MAE, MSE, RMSE e R²\"]\n\n    CL --> ROC[\"Curva ROC: Eixo Y = TVP e Eixo X = TFP / Diagonal = Classificador Aleatório\"]\n    RG --> RM[\"RMSE = Raiz quadrada da MÉDIA dos erros ao quadrado\"]\n\n    classDef base fill:#eceff1,stroke:#455a64,color:#263238\n    classDef alerta fill:#fff3e0,stroke:#ef6c00,color:#e65100\n    classDef azul fill:#e3f2fd,stroke:#1565c0,color:#0d47a1\n    classDef verde fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20\n    class AV base\n    class OV alerta\n    class CL,ROC azul\n    class RG,RM verde"], "quizzes": [[{"id": 1, "question": "Um órgão deseja (I) prever o valor contínuo da arrecadação mensal futura e (II) categorizar declarações em 'alto risco' ou 'baixo risco' usando histórico rotulado. As tarefas corretas são:", "type": "choice", "options": ["a) I – Classificação supervisionada; II – Regressão supervisionada.", "b) I – Regressão supervisionada; II – Classificação supervisionada.", "c) I – Clusterização; II – Regressão não supervisionada.", "d) I – Regressão Logística; II – K-Means."], "answer": "b", "comment": "Prever valor monetário contínuo com histórico é Regressão supervisionada; prever rótulo discreto ('alto/baixo risco') com histórico rotulado é Classificação supervisionada."}, {"id": 2, "question": "Ao aplicar o algoritmo KNN sobre variáveis em escalas muito distintas (ex.: 0 a 50 km e 0 a 800 minutos), deve-se aplicar normalização ou padronização das features para evitar distorção nas distâncias.", "type": "truefalse", "answer": true, "comment": "Verdadeiro. Como o KNN depende de cálculo de distância entre pontos, atributos com maior magnitude dominam indevidamente o modelo se não forem normalizados/padronizados."}, {"id": 3, "question": "Em uma base grande com relações não lineares e ruído, qual algoritmo supervisionado é indicado especificamente para reduzir a variância por meio da agregação de múltiplas árvores treinadas com amostragem?", "type": "choice", "options": ["a) K-Means", "b) Classificador linear simples", "c) Random Forest", "d) Algoritmo Apriori"], "answer": "c", "comment": "O Random Forest reduz a variância (e o risco de overfitting) ao agregar previsões de múltiplas árvores de decisão treinadas sobre amostras de dados e atributos (bagging)."}], [{"id": 1, "question": "Qual prática técnica reduz a sensibilidade à inicialização dos centroides e estabiliza os agrupamentos ao aplicar o algoritmo K-Means em dados padronizados?", "type": "choice", "options": ["a) Definir rótulos supervisionados antes de rodar o algoritmo.", "b) Usar inicialização k-means++ com múltiplas execuções, selecionando a solução de menor inércia.", "c) Substituir o K-Means por Regressão Logística.", "d) Manter variáveis em escalas brutas desiguais para destacar magnitudes."], "answer": "b", "comment": "O k-means++ espalha melhor os centroides iniciais e, combinado a múltiplas inicializações escolhendo a menor inércia, evita mínimos locais ruins."}, {"id": 2, "question": "Em clusterização, colocar cada cliente exclusivamente em um único grupo denomina-se agrupamento rígido (hard cluster), enquanto atribuir a cada cliente probabilidades de pertencer aos grupos denomina-se agrupamento suave (soft cluster).", "type": "truefalse", "answer": true, "comment": "Verdadeiro. Hard clustering faz alocação exclusiva (1 grupo por item); soft clustering atribui graus/probabilidades de pertinência em múltiplos grupos."}, {"id": 3, "question": "Para descobrir relações entre produtos frequentemente comprados juntos em varejo on-line (sem variável-alvo) e para obter uma estrutura de grupos em árvore sem conhecer k previamente, usam-se, respectivamente:", "type": "choice", "options": ["a) Algoritmo Apriori e Clusterização Hierárquica Aglomerativa.", "b) Regressão Linear e K-Means.", "c) SVM e Regressão Logística.", "d) KNN e Random Forest."], "answer": "a", "comment": "O algoritmo Apriori extrai regras de associação (modelos descritivos de cesta de compras), e a clusterização hierárquica aglomerativa gera dendrograma sem exigir k prévio."}], [{"id": 1, "question": "Um classificador obteve acurácia de 92% com AUC-ROC de 0.61, enquanto um regressor obteve R² de 0.83 no treino e 0.42 no teste. Qual é o diagnóstico correto?", "type": "choice", "options": ["a) Ambos estão prontos para produção, pois 92% de acurácia torna a AUC irrelevante.", "b) O classificador indica possível desbalanceamento de classes (acurácia enganosa) e o regressor apresenta sinais claros de sobreajuste (overfitting).", "c) O classificador sofre de overfitting e o regressor sofre de underfitting.", "d) Deve-se aumentar o número de variáveis do regressor para corrigir a queda do R² no teste."], "answer": "b", "comment": "Acurácia alta acompanhada de AUC baixa (próxima de 0.5) indica desbalanceamento de classes; já a queda expressiva do R² entre treino (0.83) e teste (0.42) evidencia sobreajuste (overfitting)."}, {"id": 2, "question": "No gráfico da Curva ROC, o eixo Y representa a Taxa de Verdadeiros Positivos (TVP), o eixo X representa a Taxa de Falsos Positivos (TFP) e a linha diagonal representa classificadores aleatórios.", "type": "truefalse", "answer": true, "comment": "Verdadeiro. A curva ROC plota TVP (eixo Y) contra TFP (eixo X), tendo a diagonal (AUC = 0.5) como linha de referência de um classificador puramente aleatório."}, {"id": 3, "question": "Em um teste de regressão com 4 observações, a soma dos erros elevados ao quadrado totalizou 325 (sendo a média 325 / 4 = 81,25). Qual é o valor correto do RMSE?", "type": "choice", "options": ["a) 325,00", "b) 81,25", "c) 18,03 (raiz quadrada de 325)", "d) 9,01 (raiz quadrada de 81,25)"], "answer": "d", "comment": "RMSE (Root Mean Squared Error) é a raiz quadrada da MÉDIA dos erros quadráticos: primeiro divide-se 325 por 4 (MSE = 81,25) e depois extrai-se a raiz quadrada (9,01)."}]], "visuals": []}</script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -806,6 +906,225 @@ async function fetchRemoteProgress() {
 
     mermaid.initialize({ startOnLoad: false, theme: "default", securityLevel: "loose" });
     mermaid.run({ querySelector: ".mermaid" });
+
+    // Renderizador Study Visual (blocos ```visual)
+    (function renderAllStudyVisuals() {
+      function svAdd(parent, name, text, tag) {
+        const el = document.createElement(tag || "div");
+        el.className = "sv-" + name;
+        if (text !== undefined) el.textContent = text;
+        parent.append(el);
+        return el;
+      }
+      function svSemantic(role) {
+        const r = String(role || "").toLowerCase();
+        if (/erro|armadilha/.test(r)) return "red";
+        if (/sujeito/.test(r)) return "blue";
+        if (/adjunto/.test(r)) return "orange";
+        if (/objeto|complemento|agente da passiva/.test(r)) return "green";
+        if (/verbo|verbal|predicado/.test(r)) return "purple";
+        return "gray";
+      }
+      function svTint(el, color) {
+        const c = color || "gray";
+        el.style.setProperty("--sv-ink", c.startsWith("#") ? c : "var(--sv-" + c + ")");
+      }
+      function svSegment(parent, p, color) {
+        const c = color || p.color || svSemantic(p.role);
+        const el = svAdd(parent, "part");
+        svTint(el, c);
+        svAdd(el, "text", p.text);
+        if (p.role) svAdd(el, "role", p.role);
+        if (p.description) svAdd(el, "detail", p.description);
+        return el;
+      }
+      function svViewport(root, label) {
+        const box = svAdd(root, "viewport");
+        box.tabIndex = 0;
+        box.setAttribute("role", "region");
+        box.setAttribute("aria-label", label);
+        return box;
+      }
+      function svConnect(root, before, after) {
+        const box = svViewport(root, before.title + " → " + after.title);
+        svAdd(box, "caption", before.title);
+        const stage = svAdd(box, "flow");
+        const n = before.parts.length;
+        stage.style.setProperty("--sv-count", String(n));
+        const top = svAdd(stage, "row");
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 " + 100 * n + " 100");
+        svg.setAttribute("preserveAspectRatio", "none");
+        svg.setAttribute("aria-hidden", "true");
+        stage.append(svg);
+        const bottom = svAdd(stage, "row");
+        svAdd(box, "caption", after.title);
+        const targets = new Map(after.parts.map((p, j) => [p.id, j]));
+        const colors = new Map();
+        before.parts.forEach((p, i) => {
+          const j = targets.get(p.id);
+          const targetPart = after.parts[j] || {};
+          const color = p.color || targetPart.color || svSemantic(p.role);
+          colors.set(p.id, [i, color]);
+          const x = 100 * i + 50, y = 100 * j + 50;
+          const path = document.createElementNS(ns, "path");
+          path.setAttribute("d", "M" + x + " 0 C" + x + " 44 " + y + " 56 " + y + " 100");
+          path.setAttribute("vector-effect", "non-scaling-stroke");
+          svTint(path, color);
+          svg.append(path);
+        });
+        for (const [side, row] of [[before, top], [after, bottom]]) {
+          for (const p of side.parts) {
+            const pair = colors.get(p.id) || [0, "gray"];
+            const el = svSegment(row, p, pair[1]);
+            el.prepend(svAdd(el, "key", String(pair[0] + 1)));
+          }
+        }
+      }
+      const svRegistry = {
+        sentence: (root, data) => {
+          const line = svAdd(root, "sentence");
+          (data.parts || []).forEach((p) => svSegment(line, p));
+        },
+        reorder: (root, data) => {
+          const map = new Map((data.parts || []).map((p) => [p.id, p]));
+          svConnect(
+            root,
+            { title: data.beforeTitle, parts: data.parts },
+            {
+              title: data.afterTitle,
+              parts: (data.afterOrder || []).map((id) => {
+                const p = map.get(id) || { id, text: "" };
+                return Object.assign({}, p, { text: p.afterText !== undefined ? p.afterText : p.text });
+              })
+            }
+          );
+        },
+        compare: (root, data) => {
+          const grid = svAdd(root, "cards");
+          for (const item of (data.items || [])) {
+            const card = svAdd(grid, "card");
+            svTint(card, item.color || svSemantic(item.title));
+            svAdd(card, "role", item.title);
+            if (item.example !== undefined) svAdd(card, "example", item.example);
+            if (item.description !== undefined) svAdd(card, "detail", item.description);
+          }
+        },
+        transformation: (root, data) => svConnect(root, data.before, data.after),
+        steps: (root, data) => {
+          const list = svAdd(root, "steps", undefined, "ol");
+          (data.steps || []).forEach((s, i) => {
+            const item = svAdd(list, "step", undefined, "li");
+            svTint(item, s.color || "blue");
+            svAdd(item, "num", String(i + 1)).setAttribute("aria-hidden", "true");
+            svAdd(item, "text", s.title);
+            svAdd(item, "detail", s.description);
+          });
+        },
+        syntax: (root, data) => {
+          const tokens = data.tokens || [];
+          const annotations = data.annotations || [];
+          const box = svViewport(root, "Análise sintática");
+          const paper = svAdd(box, "paper");
+          const line = svAdd(paper, "line");
+          const words = tokens.map((text, i) => {
+            if (i && !/^[.,;:!?…)\]]/.test(text)) line.append(" ");
+            return svAdd(line, "word", text, "span");
+          });
+          const groups = annotations.map((note) => {
+            const from = note.from, to = note.to, label = note.label, position = note.position;
+            if (from > 0 && !/^[.,;:!?…)\]]/.test(tokens[from])) words[from].classList.add("sv-group-start");
+            if (from === to && to + 1 < words.length && !/^[.,;:!?…)\]]/.test(tokens[to + 1])) words[to + 1].classList.add("sv-after-single");
+            const bracket = svAdd(line, position);
+            const caption = svAdd(bracket, "label", label);
+            const color = note.color || svSemantic(label);
+            svTint(bracket, color);
+            bracket.setAttribute("aria-label", label + " — " + tokens.slice(from, to + 1).join(" "));
+            if (note.highlight !== undefined ? note.highlight : from === to) {
+              for (let i = from; i <= to; i++) {
+                words[i].classList.add("sv-mark");
+                svTint(words[i], color);
+              }
+            }
+            return { note, bracket, caption };
+          });
+          function layout() {
+            const base = line.getBoundingClientRect();
+            if (!base.width) return;
+            const scale = base.width / (parseFloat(window.getComputedStyle(line).width) || base.width);
+            const em = parseFloat(window.getComputedStyle(line).fontSize) || 16;
+            const rects = words.map((w) => w.getBoundingClientRect());
+            for (const g of groups) {
+              const width = (rects[g.note.to].right - rects[g.note.from].left) / scale;
+              g.caption.style.maxWidth = "clamp(5.45em, " + width + "px, 19em)";
+            }
+            let start = 0, end = base.width / scale;
+            const measured = groups.map((g) => {
+              const x = (rects[g.note.from].left - base.left) / scale;
+              const right = (rects[g.note.to].right - base.left) / scale;
+              const mid = (x + right) / 2;
+              const size = g.caption.getBoundingClientRect();
+              const radius = Math.max(right - x, size.width / scale + em * 0.1) / 2;
+              const left = mid - radius, last = mid + radius;
+              start = Math.min(start, left);
+              end = Math.max(end, last);
+              return {
+                note: g.note,
+                bracket: g.bracket,
+                x,
+                width: right - x,
+                left,
+                last,
+                height: size.height / scale,
+                level: g.note.level || 1
+              };
+            });
+            for (const side of ["top", "bottom"]) {
+              const rows = [];
+              const sorted = measured.filter((m) => m.note.position === side).sort((a, b) => a.level - b.level || a.left - b.left);
+              let height = em * 1.6;
+              for (const m of sorted) height = Math.max(height, m.height + em * 0.72);
+              for (const m of sorted) {
+                let lane = rows.findIndex((r) => r.level === m.level && r.end + em * 0.06 <= m.left);
+                if (lane < 0) lane = rows.push({ level: m.level, end: m.last }) - 1;
+                rows[lane].end = m.last;
+                Object.assign(m.bracket.style, {
+                  left: m.x + "px",
+                  width: m.width + "px",
+                  [side === "top" ? "bottom" : "top"]: "calc(100% + " + (lane * height + em * 0.12) + "px)"
+                });
+              }
+              paper.style[side === "top" ? "paddingTop" : "paddingBottom"] = rows.length * height + em * 0.3 + "px";
+            }
+            paper.style.paddingLeft = em * 0.4 - start + "px";
+            paper.style.paddingRight = end - base.width / scale + em * 0.4 + "px";
+          }
+          if (window.ResizeObserver) {
+            const obs = new ResizeObserver(layout);
+            [box, line, ...words, ...groups.map((g) => g.caption)].forEach((el) => obs.observe(el));
+          }
+          requestAnimationFrame(layout);
+        }
+      };
+
+      contentEl.querySelectorAll(".visual-slot").forEach((slot) => {
+        const idx = Number(slot.dataset.visualIdx);
+        const raw = (payload.visuals || [])[idx];
+        if (!raw) return;
+        const root = document.createElement("div");
+        root.className = "study-visual";
+        slot.replaceWith(root);
+        try {
+          const data = JSON.parse(raw);
+          if (!data || !svRegistry[data.type]) throw new Error("Tipo visual desconhecido");
+          if (data.title) svAdd(root, "heading", data.title);
+          svRegistry[data.type](root, data);
+        } catch (err) {
+          svAdd(root, "error", "Study Visual · " + (err && err.message ? err.message : "Erro no bloco"));
+        }
+      });
+    })();
 
     contentEl.querySelectorAll(".quiz-slot").forEach((slot) => {
       const idx = Number(slot.dataset.quizIdx);

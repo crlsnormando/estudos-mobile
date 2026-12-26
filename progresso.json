@@ -1,22 +1,5 @@
 {
-  "concluidas": {
-    "TI - Redes de Computadores/02 - Camada Física, Cabeamento e Redes Sem Fio/WLAN (Wireless - Redes Sem Fio).md": "2026-12-24",
-    "Gramática/Morfologia/Pronomes.md": "2026-12-25",
-    "TI - Segurança da Informação/01 - Gestão de Segurança, Normas ISO e Continuidade/SGSI, Controles e Estrutura das Normas da Família 27000 (ISO IEC 27001, 27002, etc.).md": "2026-12-26"
-  },
-  "marcadores": {
-    "Gramática/Morfologia/Pronomes.md": {
-      "idx": 34,
-      "label": "Tabela Comparativa dos Pronomes Relativos",
-      "pct": 82,
-      "ts": 1798222434367
-    },
-    "TI - Segurança da Informação/01 - Gestão de Segurança, Normas ISO e Continuidade/SGSI, Controles e Estrutura das Normas da Família 27000 (ISO IEC 27001, 27002, etc.).md": {
-      "idx": 36,
-      "label": "Os 4 Temas dos 93 Controles (Anexo A / ISO 27002:2022)",
-      "pct": 81,
-      "ts": 1798275754871
-    }
-  },
+  "concluidas": {},
+  "marcadores": {},
   "atualizado_em": "2026-12-26T09:05:37.075Z"
 }

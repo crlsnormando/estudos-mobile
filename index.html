@@ -431,6 +431,39 @@ body {
   background: #f8fafc;
   color: #0f172a;
 }
+.mermaid-wrap pre.mermaid {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+}
+/* Corrige bug do Mermaid v11 (11.17.x) que mantem white-space:nowrap em foreignObject sob DPI fracionario e corta palavras em 200px.
+   Regras globais em svg foreignObject precisam valer tanto na medicao temporaria no document.body quanto dentro de .mermaid-wrap. */
+svg foreignObject {
+  overflow: visible;
+}
+svg foreignObject > div {
+  display: inline-block !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  line-height: 1.38 !important;
+  padding: 2px 6px !important;
+  box-sizing: border-box !important;
+}
+svg .nodeLabel,
+svg .nodeLabel p,
+svg .edgeLabel,
+svg .edgeLabel p,
+svg .cluster-label,
+svg .cluster-label p {
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  margin: 0 !important;
+  line-height: 1.38 !important;
+}
 
 .quiz-box {
   margin: 18px 0;
@@ -798,7 +831,7 @@ body {
   </div>
 </div>
 
-  <script id="queue-payload" type="application/json">{"publicado_em": "2026-12-27", "entries": [{"title": "Algoritmos de Machine Learning (Classificação, Regressão e Clusterização)", "nota_path": "TI - Ciência de Dados e Inteligência Artificial/06 - Inteligência Artificial e Machine Learning/Algoritmos de Machine Learning (Classificação, Regressão e Clusterização).md", "publicado_em": "2026-12-26", "materia_label": "Ciência de Dados e Inteligência Artificial — Machine learning supervisionado e não supervisionado", "bloco": "Conhecimentos Específicos", "bloco_curto": "Peso 2 · Específicos", "motivo": "ainda não lida · ciclo 25d", "href": "algoritmos-de-machine-learning-classificacao-regressao-e-clusterizacao.html?v=1798373171"}, {"title": "Medidas de Dispersão", "nota_path": "Estatistica/Estatística descritiva/Medidas de Dispersão.md", "publicado_em": "2026-12-27", "materia_label": "Noções de Estatísticas — Medidas de dispersão", "bloco": "Conhecimentos Gerais", "bloco_curto": "Peso 1 · Gerais", "motivo": "27d sem ver · ciclo 26d", "href": "medidas-de-dispersao.html?v=1798373171"}, {"title": "Outras Ferramentas de Gerenciamento de Redes (MRTG, Cacti, etc.)", "nota_path": "TI - Redes de Computadores/07 - Gerenciamento, Monitoramento e Automação de Redes/Outras Ferramentas de Gerenciamento de Redes (MRTG, Cacti, etc.).md", "publicado_em": "2026-12-27", "materia_label": "Redes de Computadores — Ferramentas de gerenciamento de rede", "bloco": "Conhecimentos Específicos", "bloco_curto": "Peso 2 · Específicos", "motivo": "ainda não lida · ciclo 32d · TEC 84% (16/19)", "href": "outras-ferramentas-de-gerenciamento-de-redes-mrtg-cacti-etc.html?v=1798373171"}]}</script>
+  <script id="queue-payload" type="application/json">{"publicado_em": "2026-12-27", "entries": [{"title": "Algoritmos de Machine Learning (Classificação, Regressão e Clusterização)", "nota_path": "TI - Ciência de Dados e Inteligência Artificial/06 - Inteligência Artificial e Machine Learning/Algoritmos de Machine Learning (Classificação, Regressão e Clusterização).md", "publicado_em": "2026-12-26", "materia_label": "Ciência de Dados e Inteligência Artificial — Machine learning supervisionado e não supervisionado", "bloco": "Conhecimentos Específicos", "bloco_curto": "Peso 2 · Específicos", "motivo": "ainda não lida · ciclo 25d", "href": "algoritmos-de-machine-learning-classificacao-regressao-e-clusterizacao.html?v=1798374237"}, {"title": "Medidas de Dispersão", "nota_path": "Estatistica/Estatística descritiva/Medidas de Dispersão.md", "publicado_em": "2026-12-27", "materia_label": "Noções de Estatísticas — Medidas de dispersão", "bloco": "Conhecimentos Gerais", "bloco_curto": "Peso 1 · Gerais", "motivo": "27d sem ver · ciclo 26d", "href": "medidas-de-dispersao.html?v=1798374237"}, {"title": "Outras Ferramentas de Gerenciamento de Redes (MRTG, Cacti, etc.)", "nota_path": "TI - Redes de Computadores/07 - Gerenciamento, Monitoramento e Automação de Redes/Outras Ferramentas de Gerenciamento de Redes (MRTG, Cacti, etc.).md", "publicado_em": "2026-12-27", "materia_label": "Redes de Computadores — Ferramentas de gerenciamento de rede", "bloco": "Conhecimentos Específicos", "bloco_curto": "Peso 2 · Específicos", "motivo": "ainda não lida · ciclo 32d · TEC 84% (16/19)", "href": "outras-ferramentas-de-gerenciamento-de-redes-mrtg-cacti-etc.html?v=1798374237"}]}</script>
   <script>
     
 const GH_REPO = "crlsnormando/estudos-mobile";

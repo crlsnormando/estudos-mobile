@@ -432,6 +432,39 @@ body {
   background: #f8fafc;
   color: #0f172a;
 }
+.mermaid-wrap pre.mermaid {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+}
+/* Corrige bug do Mermaid v11 (11.17.x) que mantem white-space:nowrap em foreignObject sob DPI fracionario e corta palavras em 200px.
+   Regras globais em svg foreignObject precisam valer tanto na medicao temporaria no document.body quanto dentro de .mermaid-wrap. */
+svg foreignObject {
+  overflow: visible;
+}
+svg foreignObject > div {
+  display: inline-block !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  line-height: 1.38 !important;
+  padding: 2px 6px !important;
+  box-sizing: border-box !important;
+}
+svg .nodeLabel,
+svg .nodeLabel p,
+svg .edgeLabel,
+svg .edgeLabel p,
+svg .cluster-label,
+svg .cluster-label p {
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  margin: 0 !important;
+  line-height: 1.38 !important;
+}
 
 .quiz-box {
   margin: 18px 0;
@@ -904,7 +937,16 @@ async function fetchRemoteProgress() {
       slot.replaceWith(wrap);
     });
 
-    mermaid.initialize({ startOnLoad: false, theme: "default", securityLevel: "loose" });
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "default",
+      securityLevel: "loose",
+      flowchart: {
+        htmlLabels: true,
+        wrappingWidth: 240,
+        padding: 15
+      }
+    });
     mermaid.run({ querySelector: ".mermaid" });
 
     // Renderizador Study Visual (blocos ```visual)

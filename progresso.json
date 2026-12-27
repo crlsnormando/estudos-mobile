@@ -1,5 +1,12 @@
 {
   "concluidas": {},
-  "marcadores": {},
-  "atualizado_em": "2026-12-27T12:02:28.662Z"
+  "marcadores": {
+    "TI - Ciência de Dados e Inteligência Artificial/06 - Inteligência Artificial e Machine Learning/Algoritmos de Machine Learning (Classificação, Regressão e Clusterização).md": {
+      "idx": 5,
+      "label": "Algoritmos Supervisionados e Regras Técnicas que Caem em Prova",
+      "pct": 7,
+      "ts": 1798385855540
+    }
+  },
+  "atualizado_em": "2026-12-27T15:37:36.412Z"
 }

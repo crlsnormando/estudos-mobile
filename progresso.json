@@ -1,27 +1,5 @@
 {
-  "concluidas": {
-    "Gramática/Sintaxe/02 - Sujeito, núcleo e tipos de sujeito.md": "2026-12-27",
-    "LEIS/PDPJ-Todas/Portaria CNJ n 396 -2021.md": "2026-12-27"
-  },
-  "marcadores": {
-    "Gramática/Sintaxe/Sintaxe.md": {
-      "idx": 1,
-      "label": "1. Ordem Direta, Sujeito Posposto e Concordância com SE e Impessoais",
-      "pct": 0,
-      "ts": 1798303735322
-    },
-    "Gramática/Sintaxe/02 - Sujeito, núcleo e tipos de sujeito.md": {
-      "idx": 91,
-      "label": "Fixação do tópico",
-      "pct": 85,
-      "ts": 1798370422925
-    },
-    "LEIS/PDPJ-Todas/Portaria CNJ n 396 -2021.md": {
-      "idx": 7,
-      "label": "Visão vs. 4 Objetivos vs. 4 Ações vs. Infraestruturas Críticas",
-      "pct": 13,
-      "ts": 1798370701941
-    }
-  },
+  "concluidas": {},
+  "marcadores": {},
   "atualizado_em": "2026-12-27T12:02:28.662Z"
 }

@@ -1,5 +1,7 @@
 {
-  "concluidas": {},
+  "concluidas": {
+    "Gramática/Sintaxe/02 - Sujeito, núcleo e tipos de sujeito.md": "2026-12-27"
+  },
   "marcadores": {
     "Gramática/Sintaxe/Sintaxe.md": {
       "idx": 1,
@@ -14,5 +16,5 @@
       "ts": 1798370422925
     }
   },
-  "atualizado_em": "2026-12-27T11:20:23.560Z"
+  "atualizado_em": "2026-12-27T11:22:37.703Z"
 }

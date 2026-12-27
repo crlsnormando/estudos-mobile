@@ -877,22 +877,20 @@ async function fetchRemoteProgress() {
       const escHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       let mdSrc = payload.markdown;
       // 1. Protege blocos e spans de código antes de extrair LaTeX
-      mdSrc = mdSrc.replace(/```[\s\S]*?```|`[^`
-]+`/g, (m) => {
+      mdSrc = mdSrc.replace(/```[\s\S]*?```|`[^`\n]+`/g, (m) => {
         const id = codeSlots.length;
         codeSlots.push(m);
         return `@@CODESLOT${id}@@`;
       });
-      // 2. Protege cifrão escapado (\$ / R\$) para o KaTeX não confundir moeda com matemática
-      mdSrc = mdSrc.replace(/\\$/g, "@@ESCDOLLAR@@");
-      // 3. Protege blocos $$...$$ e inline $...$ contra corrupção de _ e \ pelo marked.js
+      // 2. Protege cifrão escapado (R$) para o KaTeX não confundir moeda com matemática
+      mdSrc = mdSrc.split("\\$").join("@@ESCDOLLAR@@");
+      // 3. Protege blocos $$...$$ e inline $...$ contra corrupção de subscritos pelo marked.js
       mdSrc = mdSrc.replace(/\$\$[\s\S]+?\$\$/g, (m) => {
         const id = mathSlots.length;
         mathSlots.push(escHtml(m));
         return `@@MATHSLOT${id}@@`;
       });
-      mdSrc = mdSrc.replace(/\$(?!\s)(?:\.|[^$
-])+?\$/g, (m) => {
+      mdSrc = mdSrc.replace(/\$(?!\s)(?:\\.|[^$\n])+?\$/g, (m) => {
         const id = mathSlots.length;
         mathSlots.push(escHtml(m));
         return `@@MATHSLOT${id}@@`;

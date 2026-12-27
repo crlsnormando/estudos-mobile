@@ -871,7 +871,40 @@ async function fetchRemoteProgress() {
 
     const contentEl = document.getElementById("content");
     marked.setOptions({ gfm: true, breaks: true });
-    contentEl.innerHTML = marked.parse(payload.markdown);
+    (function renderMarkdownSafely() {
+      const codeSlots = [];
+      const mathSlots = [];
+      const escHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      let mdSrc = payload.markdown;
+      // 1. Protege blocos e spans de código antes de extrair LaTeX
+      mdSrc = mdSrc.replace(/```[\s\S]*?```|`[^`
+]+`/g, (m) => {
+        const id = codeSlots.length;
+        codeSlots.push(m);
+        return `@@CODESLOT${id}@@`;
+      });
+      // 2. Protege cifrão escapado (\$ / R\$) para o KaTeX não confundir moeda com matemática
+      mdSrc = mdSrc.replace(/\\$/g, "@@ESCDOLLAR@@");
+      // 3. Protege blocos $$...$$ e inline $...$ contra corrupção de _ e \ pelo marked.js
+      mdSrc = mdSrc.replace(/\$\$[\s\S]+?\$\$/g, (m) => {
+        const id = mathSlots.length;
+        mathSlots.push(escHtml(m));
+        return `@@MATHSLOT${id}@@`;
+      });
+      mdSrc = mdSrc.replace(/\$(?!\s)(?:\.|[^$
+])+?\$/g, (m) => {
+        const id = mathSlots.length;
+        mathSlots.push(escHtml(m));
+        return `@@MATHSLOT${id}@@`;
+      });
+      // 4. Restaura código para o marked renderizar normalmente
+      mdSrc = mdSrc.replace(/@@CODESLOT(\d+)@@/g, (_, i) => codeSlots[Number(i)]);
+      let htmlParsed = marked.parse(mdSrc);
+      // 5. Restaura LaTeX intacto e cifrão de moeda ignorado pelo KaTeX
+      htmlParsed = htmlParsed.replace(/@@MATHSLOT(\d+)@@/g, (_, i) => mathSlots[Number(i)]);
+      htmlParsed = htmlParsed.replace(/@@ESCDOLLAR@@/g, '<span class="esc-dollar">$</span>');
+      contentEl.innerHTML = htmlParsed;
+    })();
 
     contentEl.querySelectorAll("table").forEach((tbl) => {
       const wrap = document.createElement("div");
@@ -1476,6 +1509,7 @@ async function fetchRemoteProgress() {
             { left: "$$", right: "$$", display: true },
             { left: "$", right: "$", display: false }
           ],
+          ignoredClasses: ["esc-dollar"],
           throwOnError: false
         });
       }
